@@ -46,8 +46,7 @@ public:
         require_nonnegative(concentration, "dimensionless equilibrium concentration");
         require_positive(temperature, "temperature in kelvin");
         if (concentration == 0.0) return 0.0;
-        // log(1 + 1/C) == log1p(C) - log(C), without reciprocal overflow.
-        const Real epsilon = gas_constant_ * temperature * (std::log1p(concentration) - std::log(concentration));
+        const Real epsilon = gas_constant_ * temperature * polanyi_log(concentration);
         return capacity_ * std::exp(-energy_coefficient_ * epsilon * epsilon);
     }
 
@@ -56,7 +55,7 @@ public:
         require_nonnegative(concentration, "dimensionless equilibrium concentration");
         require_positive(temperature, "temperature in kelvin");
         if (concentration == 0.0) return 0.0;
-        const Real epsilon = gas_constant_ * temperature * (std::log1p(concentration) - std::log(concentration));
+        const Real epsilon = gas_constant_ * temperature * polanyi_log(concentration);
         const Real value = evaluate(concentration, temperature);
         // Form the derivative from logarithmic uptake to avoid 0 * infinity.
         if (value == 0.0) return 0.0;
@@ -77,6 +76,12 @@ public:
     }
 
 private:
+    /** @brief log(1 + 1/C) without reciprocal overflow at small C and
+     *  without cancellation at large C. */
+    [[nodiscard]] static Real polanyi_log(Real concentration) {
+        return concentration < 1.0 ? std::log1p(concentration) - std::log(concentration)
+                                   : std::log1p(1.0 / concentration);
+    }
     gas_constant_unit energy_unit_;
     Real gas_constant_;
     Real capacity_;
