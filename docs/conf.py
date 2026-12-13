@@ -1,7 +1,7 @@
 #==============================================================================
 # Name        : conf.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
+# Version     : 2.1.0
 # Description : Shared Sphinx configuration for an HTML/CSS scientific manual.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -14,8 +14,8 @@
 from __future__ import annotations
 
 project = "Isotherm++"
-version = "2.0"
-release = "2.0.0-dev"
+version = "2.1"
+release = "2.1.0"
 author = "Joao Flavio Vasconcellos"
 copyright = "2026, Joao Flavio Vasconcellos"
 language = "en"

@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : Kiselev.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -50,13 +50,18 @@ Mathematical formulation
 The three adjustable parameters are ``q_max``, ``K`` and ``a``.
 All must be positive and finite. Equilibrium concentration must be non-negative.
 The unique admissible coverage is determined by a bracketed log-activity solver;
-the analytical derivative follows from implicit differentiation.
+the analytical derivative follows from implicit differentiation. The
+association constant :math:`a` may be zero, which gives the Langmuir isotherm;
+negative values have no physical meaning and are rejected.
+
+At :math:`C_e=0` the derivative is the limit of :math:`q/C_e`, :math:`q_{\max}K`, which
+the implementation returns instead of rejecting the point.
 
 The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad a>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K>0,\quad a\geq0,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -119,4 +124,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad a>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K>0,\quad a\geq0,\quad C_e\geq0.

@@ -2,7 +2,7 @@
    ============================================================================
    Name        : FloryHuggins.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Scientific equation, numerical domain and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -48,6 +48,9 @@ The implementation requires the following admissible parameter and input domain:
 .. math::
 
    q_{\mathrm{max}}>0,\quad K>0,\quad n>0,\quad C_e\geq0.
+
+At :math:`C_e=0` the derivative is the limit of :math:`q/C_e`, :math:`q_{\max}K`, which
+the implementation returns instead of rejecting the point.
 
 C++20 usage
 -----------

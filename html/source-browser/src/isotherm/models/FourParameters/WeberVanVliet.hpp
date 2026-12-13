@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : WeberVanVliet.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Implicit Weber–Van Vliet concentration-response law.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -51,7 +51,14 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
+        if (x == 0.0) {
+            // As q -> 0 the exponent tends to K4, so x ~ K1 q^K4.
+            if (k4_ < 1.0) return 0.0;
+            if (k4_ == 1.0) return 1.0 / k1_;
+            throw isotherm_error(error_code::outside_domain,
+                                 "WeberVanVliet derivative is unbounded at zero when K4 > 1");
+        }
         const Real log_activity = std::log(x) - std::log(k1_);
         const Real t = solve_log_uptake(log_activity);
         const Real power = k2_ * std::exp(k3_ * t);

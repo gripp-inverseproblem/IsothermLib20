@@ -46,11 +46,10 @@ public:
     [[nodiscard]] Real derivative(Real x) const {
         require_positive(x, "independent variable for derivative");
         
+        // Simplified numerator: the x^3 and x terms of N'D - ND' cancel
+        // exactly, so they are not formed in floating point.
         const Real d = 1.0 + ka_ * x + kb_ * x * x;
-        const Real n = x * (ka_ + 2.0 * kb_ * x);
-        const Real nd = ka_ + 4.0 * kb_ * x;
-        const Real dd = ka_ + 2.0 * kb_ * x;
-        return qmax_ * (nd * d - n * dd) / (d * d);
+        return qmax_ * (ka_ + 4.0 * kb_ * x + ka_ * kb_ * x * x) / (d * d);
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {

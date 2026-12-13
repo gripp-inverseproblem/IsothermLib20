@@ -61,11 +61,17 @@ strictly positive concentration.
 An analytical concentration derivative is implemented and checked against an
 independently calculated centred difference.
 
+The exponent must satisfy :math:`m\leq 1`. The derivative contains the
+factor :math:`1-mz/(1+z)`, which becomes negative at large concentration when
+:math:`m>1`; the uptake would then pass through a maximum and decrease, which
+is not admissible for an adsorption isotherm and makes the storage term of a
+transport model change sign. Such exponents are rejected.
+
 The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   Q>0,\quad K>0,\quad m>0,\quad C_e\geq0.
+   Q>0,\quad K>0,\quad 0<m\leq1,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -128,4 +134,4 @@ Validation and limitations
 
 .. math::
 
-   Q>0,\quad K>0,\quad m>0,\quad C_e\geq0.
+   Q>0,\quad K>0,\quad 0<m\leq1,\quad C_e\geq0.

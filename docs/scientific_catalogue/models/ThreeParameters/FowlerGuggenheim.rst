@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : FowlerGuggenheim.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -42,7 +42,7 @@ lateral-interaction term.
 The later studies concern generalised lateral-interaction models and charge
 regulation, respectively; they do not independently validate the precise
 parameter convention used here. The C++ implementation employs an implicit
-coverage equation with interaction parameter :math:`W\geq0` and a temperature
+coverage equation with interaction energy :math:`W` and a temperature
 input in kelvin, as specified below. The sign and normalisation of interaction
 parameters must be checked before comparing fitted coefficients across
 published formulations.
@@ -55,8 +55,14 @@ Mathematical formulation
    Kc_e=\frac{\theta}{1-\theta}\exp\left(\frac{W\theta}{RT}\right),\qquad q_e=q_{\max}\theta
 
 The three adjustable parameters are ``q_max`` (capacity), ``K`` (affinity)
-and ``W`` (interaction energy). Capacity and affinity must be strictly positive;
-interaction energy must be non-negative. All values must be finite. Equilibrium
+and ``W`` (interaction energy). Capacity and affinity must be strictly positive.
+With the sign used here, :math:`W>0` represents repulsion and :math:`W<0`
+attraction; forms written with :math:`\exp(2w\theta/RT)` correspond to
+:math:`W=2w`. The logarithm of the right-hand side has slope
+:math:`1/[\theta(1-\theta)]+W/(RT)\geq 4+W/(RT)`, so the relation has a unique
+root for :math:`W/(RT)>-4`, a condition checked at each evaluation because it
+depends on temperature. :math:`W=0` gives the Langmuir isotherm. All values must
+be finite. Equilibrium
 concentration must be non-negative, while the absolute temperature is a separate,
 strictly positive input **always in kelvin (K)**. By default, the gas
 constant is 8.31446261815324 J mol⁻¹ K⁻¹, so the interaction energy uses
@@ -67,11 +73,14 @@ A bracketed, monotonic log-activity solver determines the surface coverage
 :math:`0\leq\theta<1`; derivatives use implicit differentiation, rather
 than numerical differentiation of iterates.
 
+At :math:`C_e=0` the derivative is the limit of :math:`q/C_e`, :math:`q_{\max}K`, which
+the implementation returns instead of rejecting the point.
+
 The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad W\geq0,\quad C_e\geq0,\quad T>0\ \mathrm{K}.
+   q_{\mathrm{max}}>0,\quad K>0,\quad W/(RT)>-4,\quad C_e\geq0,\quad T>0\ \mathrm{K}.
 
 The temperature input :math:`T` **must always be supplied in kelvin (K)**. The interaction energy and selected value of :math:`R` must use compatible units.
 
@@ -142,4 +151,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad W\geq0,\quad C_e\geq0,\quad T>0\ \mathrm{K}.
+   q_{\mathrm{max}}>0,\quad K>0,\quad W/(RT)>-4,\quad C_e\geq0,\quad T>0\ \mathrm{K}.

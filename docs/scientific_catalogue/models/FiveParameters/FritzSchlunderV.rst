@@ -54,11 +54,19 @@ All five parameters strictly positive. Saturation and monotonicity depend on the
 
 This equation is also implemented by the other five-parameter class; these two identifiers should not be counted as distinct mathematical families.
 
+The derivative is :math:`(q/C_e)[K_3-K_4v/(K_1+v)]` with :math:`v=K_2C_e^{K_4}`,
+which tends to :math:`(q/C_e)(K_3-K_4)` at large concentration, so the isotherm
+increases for all concentrations only if :math:`K_4\leq K_3`. Only the ratios
+:math:`q_{\max}/K_1` and :math:`K_2/K_1` enter the uptake, so the five
+parameters are not all independent: a fit determines four combinations, and
+one of :math:`q_{\max}`, :math:`K_1` or :math:`K_2` should be fixed when the
+parameters are estimated.
+
 Parameter and concentration restrictions:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad K_{3}>0,\quad K_{4}>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad 0<K_4\leq K_3,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -125,4 +133,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad K_{3}>0,\quad K_{4}>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad 0<K_4\leq K_3,\quad C_e\geq0.

@@ -26,19 +26,19 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/isotherm.css?v=bd7ef4a9" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=66eba7f6"></script>
+    <script src="../../../_static/documentation_options.js?v=4217084a"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0" />
+  <meta name="docsearch:version" content="2.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -101,7 +101,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -210,7 +210,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -224,7 +224,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -305,6 +305,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/AntiLangmuir.html">Anti-Langmuir isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/DubininRadushkevich.html">Dubinin–Radushkevich isotherm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TwoParameters/DubininRadushkevichLiquid.html">Dubinin–Radushkevich isotherm, liquid-phase variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/Elovich.html">Elovich isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/Freundlich.html">Freundlich isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/Halsey.html">Halsey isotherm</a></li>
@@ -407,7 +408,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -466,17 +467,24 @@ mathematically distinct and represent different adsorption model families.</p>
 The independent variable is <code class="docutils literal notranslate"><span class="pre">concentration</span></code>.</p>
 <p>All five parameters strictly positive. Saturation and monotonicity depend on the relative powers; no universally bounded uptake is implied.</p>
 <p>This equation is also implemented by the other five-parameter class; these two identifiers should not be counted as distinct mathematical families.</p>
+<p>The derivative is <span class="math notranslate nohighlight">\((q/C_e)[K_3-K_4v/(K_1+v)]\)</span> with <span class="math notranslate nohighlight">\(v=K_2C_e^{K_4}\)</span>,
+which tends to <span class="math notranslate nohighlight">\((q/C_e)(K_3-K_4)\)</span> at large concentration, so the isotherm
+increases for all concentrations only if <span class="math notranslate nohighlight">\(K_4\leq K_3\)</span>. Only the ratios
+<span class="math notranslate nohighlight">\(q_{\max}/K_1\)</span> and <span class="math notranslate nohighlight">\(K_2/K_1\)</span> enter the uptake, so the five
+parameters are not all independent: a fit determines four combinations, and
+one of <span class="math notranslate nohighlight">\(q_{\max}\)</span>, <span class="math notranslate nohighlight">\(K_1\)</span> or <span class="math notranslate nohighlight">\(K_2\)</span> should be fixed when the
+parameters are estimated.</p>
 <p>Parameter and concentration restrictions:</p>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad K_{2}&gt;0,\quad K_{3}&gt;0,\quad K_{4}&gt;0,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad K_{2}&gt;0,\quad 0&lt;K_4\leq K_3,\quad C_e\geq0.\]</div>
 </section>
 <section id="c-20-usage">
 <h2>C++20 usage</h2>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;isotherm/isotherm.hpp&gt;</span>
 
-<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">models</span><span class="o">::</span><span class="n">FritzSchlunderV</span><span class="w"> </span><span class="n">model</span><span class="p">{</span><span class="mf">6.05758</span><span class="p">,</span><span class="w"> </span><span class="mf">0.217337</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0885359</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0169304</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0746286</span><span class="p">};</span>
-<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">uptake</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">evaluate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">);</span><span class="w">   </span><span class="c1">// 19.863038</span>
-<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">slope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">derivative</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">);</span><span class="w">  </span><span class="c1">// -0.15436923</span>
+<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">models</span><span class="o">::</span><span class="n">FritzSchlunderV</span><span class="w"> </span><span class="n">model</span><span class="p">{</span><span class="mf">6.05758</span><span class="p">,</span><span class="w"> </span><span class="mf">0.217337</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0885359</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0746286</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0169304</span><span class="p">};</span>
+<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">uptake</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">evaluate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">);</span><span class="w">   </span><span class="c1">// 18.869561</span>
+<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">slope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">derivative</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">);</span><span class="w">  </span><span class="c1">// 2.6330133</span>
 </pre></div>
 </div>
 <div class="isotherm-source-tools" role="navigation" aria-label="Fritz–Schlunder V source code">
@@ -490,8 +498,8 @@ The independent variable is <code class="docutils literal notranslate"><span cla
 <a class="reference internal image-reference" href="../../../_images/fritz_schlunder_v_curve.svg"><img alt="Model uptake calculated from the compiled FritzSchlunderV example." src="../../../_images/fritz_schlunder_v_curve.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 163 </span><span class="caption-text">Fritz–Schlunder V uptake for <span class="math notranslate nohighlight">\(q_{\max}=6.05758\)</span>, <span class="math notranslate nohighlight">\(K_1=0.217337\)</span>,
-<span class="math notranslate nohighlight">\(K_2=0.0885359\)</span>, <span class="math notranslate nohighlight">\(K_3=0.0169304\)</span>, <span class="math notranslate nohighlight">\(K_4=0.0746286\)</span>.</span></p>
+<p><span class="caption-number">Fig. 166 </span><span class="caption-text">Fritz–Schlunder V uptake for <span class="math notranslate nohighlight">\(q_{\max}=6.05758\)</span>, <span class="math notranslate nohighlight">\(K_1=0.217337\)</span>,
+<span class="math notranslate nohighlight">\(K_2=0.0885359\)</span>, <span class="math notranslate nohighlight">\(K_3=0.0746286\)</span>, <span class="math notranslate nohighlight">\(K_4=0.0169304\)</span>.</span></p>
 </figcaption>
 </figure>
 </section>
@@ -501,9 +509,9 @@ The independent variable is <code class="docutils literal notranslate"><span cla
 <a class="reference internal image-reference" href="../../../_images/fritz_schlunder_v_derivative.svg"><img alt="Analytical model derivative calculated from the compiled C++20 example." src="../../../_images/fritz_schlunder_v_derivative.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 164 </span><span class="caption-text">Concentration derivative of Fritz–Schlunder V uptake for <span class="math notranslate nohighlight">\(q_{\max}=6.05758\)</span>,
-<span class="math notranslate nohighlight">\(K_1=0.217337\)</span>, <span class="math notranslate nohighlight">\(K_2=0.0885359\)</span>, <span class="math notranslate nohighlight">\(K_3=0.0169304\)</span>,
-<span class="math notranslate nohighlight">\(K_4=0.0746286\)</span>.</span></p>
+<p><span class="caption-number">Fig. 167 </span><span class="caption-text">Concentration derivative of Fritz–Schlunder V uptake for <span class="math notranslate nohighlight">\(q_{\max}=6.05758\)</span>,
+<span class="math notranslate nohighlight">\(K_1=0.217337\)</span>, <span class="math notranslate nohighlight">\(K_2=0.0885359\)</span>, <span class="math notranslate nohighlight">\(K_3=0.0746286\)</span>,
+<span class="math notranslate nohighlight">\(K_4=0.0169304\)</span>.</span></p>
 </figcaption>
 </figure>
 </section>
@@ -517,7 +525,7 @@ The independent variable is <code class="docutils literal notranslate"><span cla
 <a class="reference internal image-reference" href="../../../_images/fritz_schlunder_v_sensitivity.svg"><img alt="Numerically calculated parameter sensitivities of the Fritz–Schlunder V isotherm." src="../../../_images/fritz_schlunder_v_sensitivity.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 165 </span><span class="caption-text">Scaled sensitivities <span class="math notranslate nohighlight">\(\lambda_{q_{\max}}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K_1}\)</span>,
+<p><span class="caption-number">Fig. 168 </span><span class="caption-text">Scaled sensitivities <span class="math notranslate nohighlight">\(\lambda_{q_{\max}}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K_1}\)</span>,
 <span class="math notranslate nohighlight">\(\lambda_{K_2}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K_3}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K_4}\)</span> versus equilibrium
 concentration.</span></p>
 </figcaption>
@@ -526,7 +534,7 @@ concentration.</span></p>
 <section id="validation-and-limitations">
 <h2>Validation and limitations</h2>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad K_{2}&gt;0,\quad K_{3}&gt;0,\quad K_{4}&gt;0,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad K_{2}&gt;0,\quad 0&lt;K_4\leq K_3,\quad C_e\geq0.\]</div>
 </section>
 </section>
 
@@ -565,7 +573,7 @@ concentration.</span></p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -600,8 +608,8 @@ concentration.</span></p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -627,7 +635,7 @@ concentration.</span></p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

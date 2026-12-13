@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : BingelWalton.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : BingelWalton mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -26,13 +26,18 @@
 #include "isotherm/core/validation.hpp"
 
 namespace isotherm::models {
+/** @brief Bingel–Walton isotherm q = q_max (1 - e^{-(a+b)x}) / (1 + (b/a) e^{-(a+b)x}), a > 0, a + b > 0. */
 class BingelWalton final {
 public:
     BingelWalton(Real p1, Real p2, Real p3) : qmax_(p1), a_(p2), b_(p3) {
         require_positive(qmax_, "q_max");
         require_positive(a_, "a");
-        require_positive(b_, "b");
-        
+        // Bingel and Walton (2023) require a + b > 0; b = 0 gives Jovanovic
+        // and -a < b < 0 is admissible.
+        require_finite(b_, "b");
+        if (!(a_ + b_ > 0.0)) {
+            throw isotherm_error(error_code::outside_domain, "BingelWalton requires a + b > 0");
+        }
     }
 
     [[nodiscard]] Real evaluate(Real x) const {
@@ -44,8 +49,7 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "independent variable for derivative");
-        
+        require_nonnegative(x, "independent variable for derivative"); // q'(0) = q_max a
         const Real e = std::exp(-(a_ + b_) * x);
         const Real d = 1.0 + (b_ / a_) * e;
         return qmax_ * (a_ + b_) * (1.0 + b_ / a_) * e / (d * d);

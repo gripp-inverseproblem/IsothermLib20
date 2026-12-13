@@ -47,9 +47,12 @@ public:
         const Real x = std::exp(log_x);
         Real lower = 0.0;
         Real upper = 1.0;
-        // theta exp(theta) = x is strictly monotone for theta >= 0.
-        for (int iteration = 0; iteration < 75; ++iteration) {
+        // theta exp(theta) = x is strictly monotone for theta >= 0. Bisect to
+        // full double resolution: a fixed iteration count cannot resolve
+        // coverages far below the initial bracket width (e.g. K*C = 1e-20).
+        for (int iteration = 0; iteration < 2200; ++iteration) {
             const Real midpoint = 0.5 * (lower + upper);
+            if (midpoint == lower || midpoint == upper) break;
             if (midpoint * std::exp(midpoint) > x) upper = midpoint;
             else lower = midpoint;
         }

@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_volmer.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Mathematical and domain verification for Volmer.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -54,7 +54,9 @@ TEST(VolmerModel, RejectsNonPhysicalInputs) {
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, -0.1)), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<Real>::infinity())), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<Real>::quiet_NaN())), isotherm::isotherm_error);
-    EXPECT_THROW(static_cast<void>(isotherm::derivative(model, 0.0)), isotherm::isotherm_error);
+    // The derivative at zero is the Henry slope, the limit of q/x.
+    EXPECT_NEAR(isotherm::derivative(model, 0.0), 4.5 * 0.7, 1e-14 * (4.5 * 0.7));
+    EXPECT_NEAR((isotherm::evaluate(model, 1e-9)) / 1e-9, 4.5 * 0.7, 1e-7 * (4.5 * 0.7));
     EXPECT_THROW((Volmer{0.0, 0.7}), isotherm::isotherm_error);
 }
 TEST(VolmerModel, SpanBatchMatchesScalar) {

@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_flory_huggins_v_s_t.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Mathematical and domain verification for FloryHugginsVST.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -52,7 +52,9 @@ TEST(FloryHugginsVSTModel, RejectsNonPhysicalInputs) {
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, -0.1)), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<isotherm::Real>::infinity())), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<isotherm::Real>::quiet_NaN())), isotherm::isotherm_error);
-    EXPECT_THROW(static_cast<void>(isotherm::derivative(model, 0.0)), isotherm::isotherm_error);
+    // The derivative at zero is the Henry slope, the limit of q/x.
+    EXPECT_NEAR(isotherm::derivative(model, 0.0), 1.3, 1e-14 * (1.3));
+    EXPECT_NEAR((isotherm::evaluate(model, 1e-9)) / 1e-9, 1.3, 1e-7 * (1.3));
     EXPECT_THROW((FloryHugginsVST{0.0, 1.3, 0.35}), isotherm::isotherm_error);
 }
 TEST(FloryHugginsVSTModel, SpanBatchMatchesScalar) {

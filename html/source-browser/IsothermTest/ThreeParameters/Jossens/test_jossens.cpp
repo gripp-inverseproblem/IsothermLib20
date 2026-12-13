@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_jossens.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Independent reference, derivative and domain tests for Jossens.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -28,7 +28,6 @@
 namespace {
 using isotherm::Real;
 using isotherm::models::Jossens;
-using isotherm::models::RedlichPeterson;
 
 // Reference values: 50-digit mpmath solutions of C = (q/H) exp(F q^p),
 // cross-checked with the Lambert-W closed form q = [W(F p (H C)^p)/(F p)]^(1/p).
@@ -81,9 +80,11 @@ TEST(JossensModel, HenryLimitAtVerySmallConcentration) {
 TEST(JossensModel, IsNotRedlichPeterson) {
     // The original Jossens relation must not reduce to the Redlich-Peterson form
     // used by earlier versions of this class.
+    // The Redlich-Peterson form with the same numbers, H x / (1 + F x^P), is
+    // written out because RedlichPeterson itself rejects P > 1.
     const Jossens jossens{H, F, P};
-    const RedlichPeterson rp{H, F, P};
-    EXPECT_GT(std::abs(isotherm::evaluate(jossens, 2.0) - isotherm::evaluate(rp, 2.0)), 1e-3);
+    const Real rp = H * 2.0 / (1.0 + F * std::pow(2.0, P));
+    EXPECT_GT(std::abs(isotherm::evaluate(jossens, 2.0) - rp), 1e-3);
 }
 
 TEST(JossensModel, RejectsInvalidParametersAndInputs) {

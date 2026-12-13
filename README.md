@@ -2,7 +2,7 @@
 ==============================================================================
 Name        : README.md
 Authors     : Joao Flavio Vasconcellos
-Version     : 2.0.0
+Version     : 2.1.0
 Description : Overview, installation and use of the Isotherm++ 2.0 library.
 
 Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -76,7 +76,7 @@ temperature as an argument.
 | Parameters | Models |
 |---|---|
 | 1 | Henry |
-| 2 | Anti-Langmuir, Dubinin–Radushkevich (T), Elovich (I), Freundlich, Halsey, Harkins–Jura, Jovanovic, Langmuir, Temkin (T), Volmer (I) |
+| 2 | Anti-Langmuir, Dubinin–Radushkevich (T), Dubinin–Radushkevich liquid-phase variant (T), Elovich (I), Freundlich, Halsey, Harkins–Jura, Jovanovic, Langmuir, Temkin (T), Volmer (I) |
 | 3 | Aranovich, BET, Bingel–Walton, Brouers–Sotolongo, Dubinin–Astakhov, Flory–Huggins (I), Flory–Huggins VST (I), Fowler–Guggenheim (I, T), Frenkel–Halsey–Hill, Fritz–Schlünder, Frumkin (I), GAB, Henderson, Hill, Hill–de Boer (I, T), Holl–Krich, Jossens (I), Khan, Kiselev (I), Koble–Corrigan, Langmuir–Freundlich, MacMillan–Teller, O'Brien–Myers, Quadratic, Radke–Prausnitz I, II and III, Redlich–Peterson, Sips, Tóth, UNILAN, Valenzuela–Myers, Vieth–Sladek |
 | 4 | Baudu, Dual-site Langmuir, Fritz–Schlünder IV, Jensen–Seaton, Marczewski–Jaroniec, Oswin (T), Smith, Virial (I), Weber–van Vliet (I), Wilson VST (I) |
 | 5 | Fritz–Schlünder V |

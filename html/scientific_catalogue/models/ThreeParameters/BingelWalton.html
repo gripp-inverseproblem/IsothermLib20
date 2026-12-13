@@ -26,19 +26,19 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/isotherm.css?v=bd7ef4a9" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=66eba7f6"></script>
+    <script src="../../../_static/documentation_options.js?v=4217084a"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0" />
+  <meta name="docsearch:version" content="2.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -101,7 +101,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -210,7 +210,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -224,7 +224,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -305,6 +305,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/AntiLangmuir.html">Anti-Langmuir isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/DubininRadushkevich.html">Dubinin–Radushkevich isotherm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TwoParameters/DubininRadushkevichLiquid.html">Dubinin–Radushkevich isotherm, liquid-phase variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/Elovich.html">Elovich isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/Freundlich.html">Freundlich isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/Halsey.html">Halsey isotherm</a></li>
@@ -407,7 +408,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -473,11 +474,14 @@ concentration units, both <span class="math notranslate nohighlight">\(a\)</span
 units so that <span class="math notranslate nohighlight">\((a+b)C_e\)</span> is dimensionless. The published gas-phase
 formulation instead uses pressure and coefficients with inverse-pressure
 units; for relative pressure the independent variable is dimensionless.
-The class requires <span class="math notranslate nohighlight">\(a&gt;0\)</span> and <span class="math notranslate nohighlight">\(b&gt;0\)</span>, which is more restrictive
-than the original monotonicity condition <span class="math notranslate nohighlight">\(a+b&gt;0\)</span> (with <span class="math notranslate nohighlight">\(a&gt;0\)</span>).</p>
+The class accepts the condition of the original publication, <span class="math notranslate nohighlight">\(a&gt;0\)</span> and
+<span class="math notranslate nohighlight">\(a+b&gt;0\)</span>, so that the clustering coefficient <span class="math notranslate nohighlight">\(b\)</span> may be zero or
+negative. With <span class="math notranslate nohighlight">\(b=0\)</span> the equation reduces to the Jovanovic isotherm,
+which the test suite checks. The derivative at <span class="math notranslate nohighlight">\(C_e=0\)</span> is the Henry
+slope <span class="math notranslate nohighlight">\(q_{\max}a\)</span>.</p>
 <p>The implementation requires the following admissible parameter and input domain:</p>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad a&gt;0,\quad b&gt;0,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad a&gt;0,\quad a+b&gt;0,\quad C_e\geq0.\]</div>
 </section>
 <section id="c-20-usage">
 <h2>C++20 usage</h2>
@@ -499,7 +503,7 @@ than the original monotonicity condition <span class="math notranslate nohighlig
 <a class="reference internal image-reference" href="../../../_images/bingel_walton_curve.svg"><img alt="Model uptake calculated from the compiled BingelWalton example." src="../../../_images/bingel_walton_curve.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 37 </span><span class="caption-text">Bingel–Walton uptake for <span class="math notranslate nohighlight">\(q_{\max}=4\)</span>, <span class="math notranslate nohighlight">\(a=0.35\)</span>, <span class="math notranslate nohighlight">\(b=0.8\)</span>.</span></p>
+<p><span class="caption-number">Fig. 40 </span><span class="caption-text">Bingel–Walton uptake for <span class="math notranslate nohighlight">\(q_{\max}=4\)</span>, <span class="math notranslate nohighlight">\(a=0.35\)</span>, <span class="math notranslate nohighlight">\(b=0.8\)</span>.</span></p>
 </figcaption>
 </figure>
 </section>
@@ -509,7 +513,7 @@ than the original monotonicity condition <span class="math notranslate nohighlig
 <a class="reference internal image-reference" href="../../../_images/bingel_walton_derivative.svg"><img alt="Analytical model derivative calculated from the compiled C++20 example." src="../../../_images/bingel_walton_derivative.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 38 </span><span class="caption-text">Concentration derivative of Bingel–Walton uptake for <span class="math notranslate nohighlight">\(q_{\max}=4\)</span>, <span class="math notranslate nohighlight">\(a=0.35\)</span>,
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">Concentration derivative of Bingel–Walton uptake for <span class="math notranslate nohighlight">\(q_{\max}=4\)</span>, <span class="math notranslate nohighlight">\(a=0.35\)</span>,
 <span class="math notranslate nohighlight">\(b=0.8\)</span>.</span></p>
 </figcaption>
 </figure>
@@ -524,7 +528,7 @@ than the original monotonicity condition <span class="math notranslate nohighlig
 <a class="reference internal image-reference" href="../../../_images/bingel_walton_sensitivity.svg"><img alt="Comparative numerical parameter sensitivities for the BingelWalton model." src="../../../_images/bingel_walton_sensitivity.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 39 </span><span class="caption-text">Scaled sensitivities <span class="math notranslate nohighlight">\(\lambda_{q_{\max}}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{a}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{b}\)</span>
+<p><span class="caption-number">Fig. 42 </span><span class="caption-text">Scaled sensitivities <span class="math notranslate nohighlight">\(\lambda_{q_{\max}}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{a}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{b}\)</span>
 versus equilibrium concentration.</span></p>
 </figcaption>
 </figure>
@@ -532,7 +536,7 @@ versus equilibrium concentration.</span></p>
 <section id="validation-and-limitations">
 <h2>Validation and limitations</h2>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad a&gt;0,\quad b&gt;0,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad a&gt;0,\quad a+b&gt;0,\quad C_e\geq0.\]</div>
 </section>
 </section>
 
@@ -571,7 +575,7 @@ versus equilibrium concentration.</span></p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -606,8 +610,8 @@ versus equilibrium concentration.</span></p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -633,7 +637,7 @@ versus equilibrium concentration.</span></p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

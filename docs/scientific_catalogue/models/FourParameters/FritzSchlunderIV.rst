@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : FritzSchlunderIV.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Scientifically annotated four-parameter model equation and implementation.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -89,11 +89,16 @@ Finite and non-negative concentrations are accepted. The response at zero
 concentration is defined by its continuous zero limit. The derivative is
 analytical and is evaluated only for strictly positive concentration.
 
+The derivative is :math:`(q/C_e)[K_2-K_3z/(1+z)]` with :math:`z=K_1C_e^{K_3}`,
+which tends to :math:`(q/C_e)(K_2-K_3)` at large concentration. The isotherm
+therefore increases for all concentrations only if :math:`K_3\leq K_2`; other
+values would make the uptake decrease and are rejected.
+
 Parameter and concentration restrictions:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad K_{3}>0,\quad 0<K_3\leq1,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad 0<K_3\leq\min(1,K_2),\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -158,4 +163,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad K_{3}>0,\quad 0<K_3\leq1,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad 0<K_3\leq\min(1,K_2),\quad C_e\geq0.

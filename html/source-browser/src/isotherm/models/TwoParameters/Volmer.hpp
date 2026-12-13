@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : Volmer.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Volmer mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -54,8 +54,8 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "independent variable for derivative");
-        
+        require_nonnegative(x, "independent variable for derivative");
+        if (x == 0.0) return qmax_ * k_; // theta ~ K x as x -> 0
         const Real theta = evaluate(x) / qmax_;
         return qmax_ * theta * (1.0 - theta) * (1.0 - theta) / x;
     }

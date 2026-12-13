@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : main.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Generate independently reproducible DubininRadushkevich values as CSV.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -70,11 +70,11 @@ int main() {
     static_cast<void>(model_kj);
     static_cast<void>(model_latm);
     const isotherm::models::DubininRadushkevich model{capacity, beta};
-    std::cout << "concentration,uptake,derivative,sensitivity_qs,sensitivity_beta\n"
+    std::cout << "relative_pressure,uptake,derivative,sensitivity_qs,sensitivity_beta\n"
               << std::setprecision(17);
-    // Preserve the existing concentration range and its 81 samples.
+    // 81 relative pressures in (0, 1].
     for (int index = 0; index <= 80; ++index) {
-        const Real concentration = 0.04 + static_cast<Real>(index) / 65.0;
+        const Real concentration = static_cast<Real>(index + 1) / 81.0;
         std::cout << concentration << ','
                   << isotherm::evaluate(model, concentration, temperature) << ','
                   << isotherm::derivative(model, concentration, temperature) << ','

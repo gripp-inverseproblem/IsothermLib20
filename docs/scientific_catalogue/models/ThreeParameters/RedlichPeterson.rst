@@ -37,11 +37,17 @@ strictly positive concentration.
 An analytical concentration derivative is implemented and checked against an
 independently calculated centred difference.
 
+The exponent must satisfy :math:`n\leq 1`. The derivative contains the
+factor :math:`1+(1-n)BC_e^{n}`, which becomes negative at large concentration when
+:math:`n>1`; the uptake would then pass through a maximum and decrease, which
+is not admissible for an adsorption isotherm and makes the storage term of a
+transport model change sign. Such exponents are rejected.
+
 The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   A>0,\quad B>0,\quad n>0,\quad C_e\geq0.
+   A>0,\quad B>0,\quad 0<n\leq1,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -104,4 +110,4 @@ Validation and limitations
 
 .. math::
 
-   A>0,\quad B>0,\quad n>0,\quad C_e\geq0.
+   A>0,\quad B>0,\quad 0<n\leq1,\quad C_e\geq0.
