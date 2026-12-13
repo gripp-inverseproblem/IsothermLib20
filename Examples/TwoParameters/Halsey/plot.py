@@ -1,7 +1,7 @@
 #==============================================================================
 # Name        : plot.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
+# Version     : 2.1.0
 # Description : Plot C++20 model outputs without reimplementing any isotherm or sensitivity.
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
 # Licence     : MIT License (see LICENSE.txt)
@@ -42,22 +42,22 @@ def main():
     raw = subprocess.run([str(args.executable.resolve())], check=True,
                          capture_output=True, text=True).stdout
     records = list(csv.DictReader(io.StringIO(raw)))
-    expected = {"concentration", "uptake", "derivative", "sensitivity_1", "sensitivity_2"}
+    expected = {"relative_pressure", "uptake", "derivative", "sensitivity_1", "sensitivity_2"}
     if len(records) != 81 or set(records[0]) != expected:
         raise ValueError("Unexpected model CSV schema or number of rows")
     d = {key: [float(row[key]) for row in records] for key in expected}
     if not all(math.isfinite(v) for series in d.values() for v in series):
         raise ValueError("Non-finite compiled C++ model data")
-    xs = d["concentration"]
+    xs = d["relative_pressure"]
     (args.output / "halsey_data.csv").write_text(raw, encoding="utf-8")
     chart(args.output / "halsey_curve.svg", xs, d["uptake"],
-          "Equilibrium concentration, $C_e$", "Equilibrium uptake, $q_e$", "Halsey isotherm plot")
+          "Relative pressure, $p/p_s$", "Equilibrium uptake, $q$", "Halsey isotherm plot")
     chart(args.output / "halsey_derivative.svg", xs, d["derivative"],
-          "Equilibrium concentration, $C_e$", r"$\mathrm{d}q_e/\mathrm{d}C_e$", "Halsey — concentration derivative")
+          "Relative pressure, $p/p_s$", r"$\mathrm{d}q/\mathrm{d}(p/p_s)$", "Halsey — derivative")
     fig, axis = plt.subplots(figsize=(7.6, 4.3), layout="constrained")
-    axis.plot(xs, d["sensitivity_1"], linewidth=2.3, color="#087F82", label=r"$\lambda_{K_H}$")
+    axis.plot(xs, d["sensitivity_1"], linewidth=2.3, color="#087F82", label=r"$\lambda_{A}$")
     axis.plot(xs, d["sensitivity_2"], linewidth=2.3, color="#DF735F", label=r"$\lambda_{n}$")
-    axis.set(xlabel="Equilibrium concentration, $C_e$", ylabel=r"Scaled sensitivity, $\lambda_i$",
+    axis.set(xlabel="Relative pressure, $p/p_s$", ylabel=r"Scaled sensitivity, $\lambda_i$",
              title="Halsey — numerical parameter sensitivities")
     axis.grid(True, alpha=0.20)
     axis.legend(frameon=False)

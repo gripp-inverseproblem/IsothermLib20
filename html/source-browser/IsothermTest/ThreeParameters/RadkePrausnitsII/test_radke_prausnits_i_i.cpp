@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_radke_prausnits_i_i.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Independent reference, derivative and domain tests for RadkePrausnitsII.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -34,13 +34,13 @@ TEST(RadkePrausnitsIIModel, TraitsAndConcept) {
     static_assert(isotherm::model_traits<RadkePrausnitsII>::temperature_dependent == false);
 }
 TEST(RadkePrausnitsIIModel, IndependentReferenceValues) {
-    const RadkePrausnitsII model{5, 0.65, 1.15};
-    EXPECT_NEAR(isotherm::evaluate(model, 0.8), 1.7300084078508149, 1e-10 * (1.0 + std::abs(1.7300084078508149)));
-    EXPECT_NEAR(isotherm::evaluate(model, 2.0), 2.6612728112830308, 1e-10 * (1.0 + std::abs(2.6612728112830308)));
+    const RadkePrausnitsII model{5, 0.65, 0.85};
+    EXPECT_NEAR(isotherm::evaluate(model, 0.8), 1.6908372241765280, 1e-10 * (1.0 + std::abs(1.6908372241765280)));
+    EXPECT_NEAR(isotherm::evaluate(model, 2.0), 2.9931494617798355, 1e-10 * (1.0 + std::abs(2.9931494617798355)));
     EXPECT_DOUBLE_EQ(isotherm::evaluate(model, 0.0), 0.0);
 }
 TEST(RadkePrausnitsIIModel, DerivativeMatchesCentralDifference) {
-    const RadkePrausnitsII model{5, 0.65, 1.15};
+    const RadkePrausnitsII model{5, 0.65, 0.85};
     const isotherm::Real h = 1e-5;
     const isotherm::Real numerical = (isotherm::evaluate(model, 1.3 + h) -
                               isotherm::evaluate(model, 1.3 - h)) / (2.0 * h);
@@ -48,18 +48,18 @@ TEST(RadkePrausnitsIIModel, DerivativeMatchesCentralDifference) {
     EXPECT_NEAR(analytical, numerical, 2e-6 * (1.0 + std::abs(analytical)));
 }
 TEST(RadkePrausnitsIIModel, RejectsInvalidParametersAndInputs) {
-    EXPECT_THROW((RadkePrausnitsII{0.0, 0.65, 1.15}), isotherm::isotherm_error);
-    EXPECT_THROW((RadkePrausnitsII{5, -1.0, 1.15}), isotherm::isotherm_error);
-    const RadkePrausnitsII model{5, 0.65, 1.15};
+    EXPECT_THROW((RadkePrausnitsII{0.0, 0.65, 0.85}), isotherm::isotherm_error);
+    EXPECT_THROW((RadkePrausnitsII{5, -1.0, 0.85}), isotherm::isotherm_error);
+    const RadkePrausnitsII model{5, 0.65, 0.85};
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, -0.1)), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<isotherm::Real>::infinity())), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::derivative(model, 0.0)), isotherm::isotherm_error);
     
 }
 TEST(RadkePrausnitsIIModel, SpanEvaluation) {
-    const RadkePrausnitsII model{5, 0.65, 1.15};
+    const RadkePrausnitsII model{5, 0.65, 0.85};
     std::array<isotherm::Real,3> input{0.3,0.8,2.0}, output{-1.0,-1.0,-1.0};
     isotherm::evaluate_into(model, std::span<const isotherm::Real>(input), std::span<isotherm::Real>(output));
-    EXPECT_NEAR(output[1], 1.7300084078508149, 1e-10);
+    EXPECT_NEAR(output[1], 1.6908372241765280, 1e-10);
 }
 } // namespace

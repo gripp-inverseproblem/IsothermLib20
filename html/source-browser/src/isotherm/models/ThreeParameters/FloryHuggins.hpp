@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : FloryHuggins.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : FloryHuggins mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -52,10 +52,14 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "independent variable for derivative");
-        
+        require_nonnegative(x, "independent variable for derivative");
+        if (x == 0.0) return qmax_ * k_; // theta ~ K x as x -> 0
         const Real theta = evaluate(x) / qmax_;
-        return qmax_ * theta * (1.0 - theta) / (x * (1.0 + (n_ - 1.0) * theta));
+        // Near saturation 1 - theta is recovered from the equilibrium relation,
+        // because forming it by subtraction loses relative accuracy.
+        const Real complement = theta < 0.5 ? 1.0 - theta
+                                            : std::pow(theta / (k_ * x), 1.0 / n_);
+        return qmax_ * theta * complement / (x * (1.0 + (n_ - 1.0) * theta));
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {

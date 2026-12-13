@@ -2,7 +2,7 @@
    ============================================================================
    Name        : Virial.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Scientific equation, numerical domain and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -28,9 +28,8 @@ was originally proposed by Ruthven.
 The Isotherm++ class uses an *implicit* cubic virial expansion in
 adsorbed loading, where the independent input is equilibrium
 concentration and the numerical root provides equilibrium uptake.
-Its enforced strictly positive virial coefficients select a monotonic,
-uniquely invertible branch; they are restrictions of this implementation,
-not universal physical constraints on virial coefficients.
+The virial coefficients may have either sign; the implementation only
+requires that the relation be uniquely invertible, as stated below.
 
 Chu, K. H., Hashim, M. A., Mudhoo, A., and Debord, J. (2023), *Beyond
 Freundlich and Langmuir: the Ruthven–virial equilibrium isotherm for
@@ -61,7 +60,17 @@ Mathematical formulation
 The 4 adjustable parameters are: ``K_H``, ``A``, ``B``, ``C``.
 The independent variable is ``concentration``.
 
-K_H positive, A,B,C strictly positive in this release (restricted monotonic region). High-pressure inversion has a unique positive root.
+The relation defines a unique, increasing uptake for every :math:`x\geq0` if
+and only if
+
+.. math::
+
+   g(q)=1+Aq+2Bq^2+3Cq^3>0\quad\text{for all } q>0,
+
+because :math:`\mathrm{d}\ln x/\mathrm{d}\ln q=g(q)`. The constructor checks
+this condition at the positive stationary points of :math:`g` and from the
+signs of the leading coefficients. With :math:`A=B=C=0` the equation reduces
+to Henry's law. The derivative at :math:`x=0` is :math:`K_H`.
 
 Unlike the pressure-explicit literature equation, the public evaluate(x) returns uptake, so an inverse solution is necessary.
 
@@ -69,7 +78,7 @@ Parameter and concentration restrictions:
 
 .. math::
 
-   K_{\mathrm{H}}>0,\quad A>0,\quad B>0,\quad C>0,\quad C_e\geq0.
+   K_{\mathrm{H}}>0,\quad 1+Aq+2Bq^2+3Cq^3>0\ \ (q>0),\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -133,4 +142,4 @@ Validation and limitations
 
 .. math::
 
-   K_{\mathrm{H}}>0,\quad A>0,\quad B>0,\quad C>0,\quad C_e\geq0.
+   K_{\mathrm{H}}>0,\quad 1+Aq+2Bq^2+3Cq^3>0\ \ (q>0),\quad C_e\geq0.

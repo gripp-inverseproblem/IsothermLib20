@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : FritzSchlunder.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Three-parameter legacy Fritz–Schlunder formula, algebraically linked to Redlich–Peterson.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -32,6 +32,12 @@ public:
         require_positive(a_, "FritzSchlunder a");
         require_positive(b_, "FritzSchlunder b");
         require_positive(c_, "FritzSchlunder c");
+        // dq/dC is proportional to 1 - c z/(1 + z), z = a C^c, which tends to
+        // 1 - c: the uptake decreases at large concentration when c > 1.
+        if (c_ > 1.0) {
+            throw isotherm_error(error_code::outside_domain,
+                                 "FritzSchlunder requires exponent c <= 1 for an increasing isotherm");
+        }
     }
 
     [[nodiscard]] Real evaluate(Real x) const {

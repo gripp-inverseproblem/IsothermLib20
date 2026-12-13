@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : HillDeBoer.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -64,15 +64,23 @@ A bracketed, monotonic log-activity solver determines the surface coverage
 :math:`0\leq\theta<1`; derivatives use implicit differentiation, rather
 than numerical differentiation of iterates.
 
-The accepted branch requires :math:`W/(RT)\leq 4`, a conservative sufficient
-condition for a unique root. The library deliberately rejects stronger
-interaction branches rather than selecting one equilibrium root arbitrarily.
+The logarithm of the right-hand side has slope
+:math:`1/[\theta(1-\theta)^2]-W/(RT)` in :math:`\theta`. The first term has its
+minimum, :math:`27/4`, at :math:`\theta=1/3`, so the relation has a unique root
+with a finite derivative for :math:`W/(RT)<27/4`, which is checked at each
+evaluation because it depends on temperature. Stronger interactions produce a
+two-dimensional condensation, with several branches, and are rejected rather
+than one root being selected arbitrarily. :math:`W>0` represents attraction,
+:math:`W<0` repulsion, and :math:`W=0` gives the Volmer isotherm.
+
+At :math:`C_e=0` the derivative is the limit of :math:`q/C_e`, :math:`q_{\max}K`, which
+the implementation returns instead of rejecting the point.
 
 The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad W\geq0,\quad W/(RT)\leq 4,\quad C_e\geq0,\quad T>0\ \mathrm{K}.
+   q_{\mathrm{max}}>0,\quad K>0,\quad W/(RT)<27/4,\quad C_e\geq0,\quad T>0\ \mathrm{K}.
 
 The temperature input :math:`T` **must always be supplied in kelvin (K)**. The interaction energy and selected value of :math:`R` must use compatible units.
 
@@ -143,4 +151,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad W\geq0,\quad W/(RT)\leq 4,\quad C_e\geq0,\quad T>0\ \mathrm{K}.
+   q_{\mathrm{max}}>0,\quad K>0,\quad W/(RT)<27/4,\quad C_e\geq0,\quad T>0\ \mathrm{K}.

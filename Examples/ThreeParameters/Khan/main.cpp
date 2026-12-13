@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : main.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Generate reproducible CSV observations using compiled Khan.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -51,8 +51,8 @@ using Model = isotherm::models::Khan;
 } // namespace
 
 int main() {
-    const isotherm::models::Khan model{5, 0.65, 1.15};
-    const std::array<isotherm::Real, 3> nominal_parameters{5, 0.65, 1.15};
+    const isotherm::models::Khan model{5, 0.65, 0.85};
+    const std::array<isotherm::Real, 3> nominal_parameters{5, 0.65, 0.85};
     std::cout << "concentration,uptake,derivative,sensitivity_1,sensitivity_2,sensitivity_3\n";
     std::cout << std::setprecision(17);
     for (int index = 0; index <= 80; ++index) {

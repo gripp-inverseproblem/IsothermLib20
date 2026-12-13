@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : Frumkin.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Frumkin mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -31,8 +31,11 @@ public:
     Frumkin(Real p1, Real p2, Real p3) : qmax_(p1), k_(p2), g_(p3) {
         require_positive(qmax_, "q_max");
         require_positive(k_, "K");
-        require_positive(g_, "g");
-        if (g_ >= 4.0) throw isotherm_error(error_code::outside_domain, "Frumkin requires g<4 for unique root");
+        // g > 0 attractive, g < 0 repulsive, g = 0 Langmuir. The relation
+        // ln(theta/(1-theta)) - g theta has slope 1/(theta(1-theta)) - g >= 4 - g,
+        // so g < 4 gives one root with a finite derivative.
+        require_finite(g_, "g");
+        if (!(g_ < 4.0)) throw isotherm_error(error_code::outside_domain, "Frumkin requires g < 4 for a unique root");
     }
 
     [[nodiscard]] Real evaluate(Real x) const {
@@ -53,11 +56,16 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "independent variable for derivative");
-        
+        require_nonnegative(x, "independent variable for derivative");
+        if (x == 0.0) return qmax_ * k_; // theta ~ K x as x -> 0
+
         const Real theta = evaluate(x) / qmax_;
-        return qmax_ * theta * (1.0 - theta)
-               / (x * (1.0 - g_ * theta * (1.0 - theta)));
+        // Near saturation 1 - theta is recovered from the equilibrium relation,
+        // because forming it by subtraction loses relative accuracy.
+        const Real complement = theta < 0.5 ? 1.0 - theta
+                                            : theta * std::exp(-g_ * theta) / (k_ * x);
+        return qmax_ * theta * complement
+               / (x * (1.0 - g_ * theta * complement));
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {

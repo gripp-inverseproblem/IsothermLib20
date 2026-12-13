@@ -2,7 +2,7 @@
    ============================================================================
    Name        : Frumkin.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Scientific equation, numerical domain and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -53,15 +53,23 @@ Mathematical formulation
 The 3 adjustable parameters are: ``q_max``, ``K``, ``g``.
 The independent variable is ``concentration``.
 
-Positive q_max,K. Dimensionless g in [0,4); this subcritical range guarantees strictly increasing inverse and a unique equilibrium branch.
+The interaction parameter :math:`g` is dimensionless: :math:`g>0` represents
+attraction, :math:`g<0` repulsion and :math:`g=0` gives the Langmuir isotherm.
+The logarithm of the right-hand side has slope
+:math:`1/[\theta(1-\theta)]-g\geq 4-g` in :math:`\theta`, so every :math:`g<4`
+gives a strictly increasing relation with a unique root and a finite derivative.
+For :math:`g\geq 4` the derivative becomes singular or the relation has several
+branches, and these values are rejected rather than one branch being chosen
+silently.
 
-g >= 4 may permit multiple occupancy branches and is excluded rather than silently choosing one.
+At :math:`C_e=0` the derivative is the limit of :math:`q/C_e`, :math:`q_{\max}K`, which
+the implementation returns instead of rejecting the point.
 
 The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad g>0,\quad g<4,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K>0,\quad g<4,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -124,4 +132,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad g>0,\quad g<4,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K>0,\quad g<4,\quad C_e\geq0.

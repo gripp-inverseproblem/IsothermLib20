@@ -31,6 +31,7 @@ Temperature supplied to an evaluation function is not a stored parameter.
 
    models/TwoParameters/AntiLangmuir
    models/TwoParameters/DubininRadushkevich
+   models/TwoParameters/DubininRadushkevichLiquid
    models/TwoParameters/Elovich
    models/TwoParameters/Freundlich
    models/TwoParameters/Halsey

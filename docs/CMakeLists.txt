@@ -110,6 +110,10 @@ if(TARGET example_OneParameter_Henry AND TARGET example_TwoParameters_Langmuir)
                 "$<TARGET_FILE:example_TwoParameters_DubininRadushkevich>"
                 --output "${CMAKE_CURRENT_SOURCE_DIR}/_static/figures"
         COMMAND "${_isotherm_sphinx_python}"
+                "${PROJECT_SOURCE_DIR}/Examples/TwoParameters/DubininRadushkevichLiquid/plot.py"
+                "$<TARGET_FILE:example_TwoParameters_DubininRadushkevichLiquid>"
+                --output "${CMAKE_CURRENT_SOURCE_DIR}/_static/figures"
+        COMMAND "${_isotherm_sphinx_python}"
                 "${PROJECT_SOURCE_DIR}/Examples/TwoParameters/Elovich/plot.py"
                 "$<TARGET_FILE:example_TwoParameters_Elovich>"
                 --output "${CMAKE_CURRENT_SOURCE_DIR}/_static/figures"
@@ -137,7 +141,7 @@ if(TARGET example_OneParameter_Henry AND TARGET example_TwoParameters_Langmuir)
                 "${PROJECT_SOURCE_DIR}/Examples/TwoParameters/Volmer/plot.py"
                 "$<TARGET_FILE:example_TwoParameters_Volmer>"
                 --output "${CMAKE_CURRENT_SOURCE_DIR}/_static/figures"
-        DEPENDS example_TwoParameters_DubininRadushkevich example_TwoParameters_Elovich example_TwoParameters_Freundlich example_TwoParameters_Halsey example_TwoParameters_HarkinJura example_TwoParameters_Jovanovic example_TwoParameters_Temkin example_TwoParameters_Volmer
+        DEPENDS example_TwoParameters_DubininRadushkevich example_TwoParameters_DubininRadushkevichLiquid example_TwoParameters_Elovich example_TwoParameters_Freundlich example_TwoParameters_Halsey example_TwoParameters_HarkinJura example_TwoParameters_Jovanovic example_TwoParameters_Temkin example_TwoParameters_Volmer
         COMMENT "Regenerate the two-parameter model figures from compiled C++20 data"
         VERBATIM)
     add_dependencies(docs-figures docs-figures-2p)
@@ -527,6 +531,15 @@ if(ISOTHERM_BUILD_TESTS)
                     "$<TARGET_FILE:example_TwoParameters_DubininRadushkevich>")
         if(TARGET run_all_tests)
             add_dependencies(run_all_tests example_TwoParameters_DubininRadushkevich)
+        endif()
+    endif()
+    if(TARGET example_TwoParameters_DubininRadushkevichLiquid)
+        add_test(NAME dubinin_radushkevich_liquid_sensitivity_csv
+            COMMAND "${_isotherm_sphinx_python}"
+                    "${PROJECT_SOURCE_DIR}/tools/check_dubinin_radushkevich_liquid_sensitivity.py"
+                    "$<TARGET_FILE:example_TwoParameters_DubininRadushkevichLiquid>")
+        if(TARGET run_all_tests)
+            add_dependencies(run_all_tests example_TwoParameters_DubininRadushkevichLiquid)
         endif()
     endif()
     if(TARGET example_TwoParameters_Elovich)

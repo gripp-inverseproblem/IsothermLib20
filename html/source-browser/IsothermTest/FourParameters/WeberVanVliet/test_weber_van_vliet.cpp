@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_weber_van_vliet.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Independent mathematical and domain tests for WeberVanVliet.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -61,7 +61,10 @@ TEST(WeberVanVlietModel, InvalidParametersAndInputs) {
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, -0.001)), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<isotherm::Real>::infinity())), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<isotherm::Real>::quiet_NaN())), isotherm::isotherm_error);
-    EXPECT_THROW(static_cast<void>(isotherm::derivative(model, 0.0)), isotherm::isotherm_error);
+    // x ~ K1 q^K4 near zero: the slope at zero is 0 for K4 < 1 and unbounded for K4 > 1.
+    EXPECT_EQ(isotherm::derivative(model, 0.0), 0.0);
+    EXPECT_THROW(static_cast<void>(isotherm::derivative(WeberVanVliet{2, 0.7, 0.6, 1.5}, 0.0)), isotherm::isotherm_error);
+    EXPECT_NEAR(isotherm::derivative(WeberVanVliet{2, 0.7, 0.6, 1.0}, 0.0), 0.5, 1e-15);
 }
 TEST(WeberVanVlietModel, SpanEvaluation) {
     const WeberVanVliet model{2, 0.7, 0.6, 0.8};

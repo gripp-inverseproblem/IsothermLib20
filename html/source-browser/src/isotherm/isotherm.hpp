@@ -26,6 +26,7 @@
 #include "isotherm/models/OneParameter/Henry.hpp"
 #include "isotherm/models/TwoParameters/AntiLangmuir.hpp"
 #include "isotherm/models/TwoParameters/DubininRadushkevich.hpp"
+#include "isotherm/models/TwoParameters/DubininRadushkevichLiquid.hpp"
 #include "isotherm/models/TwoParameters/Elovich.hpp"
 #include "isotherm/models/TwoParameters/Freundlich.hpp"
 #include "isotherm/models/TwoParameters/Halsey.hpp"

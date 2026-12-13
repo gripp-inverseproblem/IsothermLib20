@@ -2,7 +2,7 @@
    ============================================================================
    Name        : BingelWalton.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Scientific equation, numerical domain and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -62,14 +62,17 @@ concentration units, both :math:`a` and :math:`b` must have the reciprocal
 units so that :math:`(a+b)C_e` is dimensionless. The published gas-phase
 formulation instead uses pressure and coefficients with inverse-pressure
 units; for relative pressure the independent variable is dimensionless.
-The class requires :math:`a>0` and :math:`b>0`, which is more restrictive
-than the original monotonicity condition :math:`a+b>0` (with :math:`a>0`).
+The class accepts the condition of the original publication, :math:`a>0` and
+:math:`a+b>0`, so that the clustering coefficient :math:`b` may be zero or
+negative. With :math:`b=0` the equation reduces to the Jovanovic isotherm,
+which the test suite checks. The derivative at :math:`C_e=0` is the Henry
+slope :math:`q_{\max}a`.
 
 The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad a>0,\quad b>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad a>0,\quad a+b>0,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -132,4 +135,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad a>0,\quad b>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad a>0,\quad a+b>0,\quad C_e\geq0.

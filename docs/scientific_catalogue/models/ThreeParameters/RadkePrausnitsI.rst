@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : RadkePrausnitsI.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -70,11 +70,17 @@ strictly positive concentration.
 An analytical concentration derivative is implemented and checked against an
 independently calculated centred difference.
 
+The exponent must satisfy :math:`n\leq 1`. The derivative contains the
+factor :math:`1+(1-n)KC_e`, which becomes negative at large concentration when
+:math:`n>1`; the uptake would then pass through a maximum and decrease, which
+is not admissible for an adsorption isotherm and makes the storage term of a
+transport model change sign. Such exponents are rejected.
+
 The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad n>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K>0,\quad 0<n\leq1,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -83,9 +89,9 @@ C++20 usage
 
    #include <isotherm/isotherm.hpp>
 
-   const isotherm::models::RadkePrausnitsI model{5, 0.65, 1.15};
-   const isotherm::Real uptake = isotherm::evaluate(model, 0.8);   // 1.6063982
-   const isotherm::Real slope = isotherm::derivative(model, 0.8);  // 1.2180092
+   const isotherm::models::RadkePrausnitsI model{5, 0.65, 0.85};
+   const isotherm::Real uptake = isotherm::evaluate(model, 0.8);   // 1.8214041
+   const isotherm::Real slope = isotherm::derivative(model, 0.8);  // 1.6146987
 
 .. raw:: html
 
@@ -102,7 +108,7 @@ RadkePrausnitsI isotherm plot
    :width: 95%
    :alt: Uptake curve computed with the compiled C++20 RadkePrausnitsI implementation.
 
-   Radke–Prausnitz I uptake for :math:`q_{\max}=5`, :math:`K=0.65`, :math:`n=1.15`.
+   Radke–Prausnitz I uptake for :math:`q_{\max}=5`, :math:`K=0.65`, :math:`n=0.85`.
 
 Concentration derivative
 ------------------------
@@ -112,7 +118,7 @@ Concentration derivative
    :alt: Analytical slope from the compiled C++20 RadkePrausnitsI model.
 
    Concentration derivative of Radke–Prausnitz I uptake for :math:`q_{\max}=5`,
-   :math:`K=0.65`, :math:`n=1.15`.
+   :math:`K=0.65`, :math:`n=0.85`.
 
 Numerical sensitivity
 ---------------------
@@ -137,4 +143,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad n>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K>0,\quad 0<n\leq1,\quad C_e\geq0.

@@ -26,19 +26,19 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/isotherm.css?v=bd7ef4a9" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=66eba7f6"></script>
+    <script src="../../../_static/documentation_options.js?v=4217084a"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -49,11 +49,11 @@
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="Freundlich isotherm" href="Freundlich.html" />
-    <link rel="prev" title="Dubinin–Radushkevich isotherm" href="DubininRadushkevich.html" />
+    <link rel="prev" title="Dubinin–Radushkevich isotherm, liquid-phase variant" href="DubininRadushkevichLiquid.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0" />
+  <meta name="docsearch:version" content="2.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -101,7 +101,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -210,7 +210,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -224,7 +224,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -305,6 +305,7 @@
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="AntiLangmuir.html">Anti-Langmuir isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="DubininRadushkevich.html">Dubinin–Radushkevich isotherm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DubininRadushkevichLiquid.html">Dubinin–Radushkevich isotherm, liquid-phase variant</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Elovich isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Freundlich.html">Freundlich isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="Halsey.html">Halsey isotherm</a></li>
@@ -407,7 +408,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -493,7 +494,7 @@ C++ implementation for <span class="math notranslate nohighlight">\(C_e&gt;0\)</
 <a class="reference internal image-reference" href="../../../_images/elovich_curve.svg"><img alt="Elovich uptake versus equilibrium concentration produced by compiled C++20 code." src="../../../_images/elovich_curve.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10 </span><span class="caption-text">Elovich uptake for <span class="math notranslate nohighlight">\(q_{\mathrm{ref}}=2.4\)</span>, <span class="math notranslate nohighlight">\(K_E=0.8\)</span>.</span></p>
+<p><span class="caption-number">Fig. 13 </span><span class="caption-text">Elovich uptake for <span class="math notranslate nohighlight">\(q_{\mathrm{ref}}=2.4\)</span>, <span class="math notranslate nohighlight">\(K_E=0.8\)</span>.</span></p>
 </figcaption>
 </figure>
 </section>
@@ -503,7 +504,7 @@ C++ implementation for <span class="math notranslate nohighlight">\(C_e&gt;0\)</
 <a class="reference internal image-reference" href="../../../_images/elovich_derivative.svg"><img alt="Elovich derivative with respect to equilibrium concentration, evaluated by the C++ model." src="../../../_images/elovich_derivative.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 11 </span><span class="caption-text">Concentration derivative of Elovich uptake for <span class="math notranslate nohighlight">\(q_{\mathrm{ref}}=2.4\)</span>,
+<p><span class="caption-number">Fig. 14 </span><span class="caption-text">Concentration derivative of Elovich uptake for <span class="math notranslate nohighlight">\(q_{\mathrm{ref}}=2.4\)</span>,
 <span class="math notranslate nohighlight">\(K_E=0.8\)</span>.</span></p>
 </figcaption>
 </figure>
@@ -518,7 +519,7 @@ C++ implementation for <span class="math notranslate nohighlight">\(C_e&gt;0\)</
 <a class="reference internal image-reference" href="../../../_images/elovich_sensitivity.svg"><img alt="Combined scaled numerical sensitivities of the Elovich parameters." src="../../../_images/elovich_sensitivity.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 12 </span><span class="caption-text">Scaled sensitivities <span class="math notranslate nohighlight">\(\lambda_{q_{\mathrm{ref}}}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K_E}\)</span> versus
+<p><span class="caption-number">Fig. 15 </span><span class="caption-text">Scaled sensitivities <span class="math notranslate nohighlight">\(\lambda_{q_{\mathrm{ref}}}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K_E}\)</span> versus
 equilibrium concentration.</span></p>
 </figcaption>
 </figure>
@@ -541,12 +542,12 @@ equilibrium concentration.</span></p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="DubininRadushkevich.html"
+       href="DubininRadushkevichLiquid.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Dubinin–Radushkevich isotherm</p>
+        <p class="prev-next-title">Dubinin–Radushkevich isotherm, liquid-phase variant</p>
       </div>
     </a>
     <a class="right-next"
@@ -565,7 +566,7 @@ equilibrium concentration.</span></p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -600,8 +601,8 @@ equilibrium concentration.</span></p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -627,7 +628,7 @@ equilibrium concentration.</span></p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

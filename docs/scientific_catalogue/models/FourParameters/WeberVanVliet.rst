@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : WeberVanVliet.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Scientifically annotated four-parameter model equation and implementation.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -72,7 +72,9 @@ All parameters are strictly positive and K4 > K2 exp(-2). This is a sufficient c
 
 Finite and non-negative concentrations are accepted. The response at zero
 concentration is defined by its continuous zero limit. The derivative is
-analytical and is evaluated only for strictly positive concentration.
+analytical. At zero concentration the relation behaves as :math:`x\approx K_1q^{K_4}`,
+so the derivative there is 0 for :math:`K_4<1`, :math:`1/K_1` for :math:`K_4=1`,
+and unbounded for :math:`K_4>1`, in which case it is rejected.
 
 Parameter and concentration restrictions:
 

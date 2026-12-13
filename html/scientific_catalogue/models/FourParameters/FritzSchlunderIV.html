@@ -26,19 +26,19 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../../_static/isotherm.css?v=bd7ef4a9" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=66eba7f6"></script>
+    <script src="../../../_static/documentation_options.js?v=4217084a"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
@@ -53,7 +53,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2.0" />
+  <meta name="docsearch:version" content="2.1" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -101,7 +101,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -210,7 +210,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -224,7 +224,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -305,6 +305,7 @@
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/AntiLangmuir.html">Anti-Langmuir isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/DubininRadushkevich.html">Dubinin–Radushkevich isotherm</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../TwoParameters/DubininRadushkevichLiquid.html">Dubinin–Radushkevich isotherm, liquid-phase variant</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/Elovich.html">Elovich isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/Freundlich.html">Freundlich isotherm</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../TwoParameters/Halsey.html">Halsey isotherm</a></li>
@@ -407,7 +408,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -490,9 +491,13 @@ No temperature parameter is required by this implementation.</p>
 <p>Finite and non-negative concentrations are accepted. The response at zero
 concentration is defined by its continuous zero limit. The derivative is
 analytical and is evaluated only for strictly positive concentration.</p>
+<p>The derivative is <span class="math notranslate nohighlight">\((q/C_e)[K_2-K_3z/(1+z)]\)</span> with <span class="math notranslate nohighlight">\(z=K_1C_e^{K_3}\)</span>,
+which tends to <span class="math notranslate nohighlight">\((q/C_e)(K_2-K_3)\)</span> at large concentration. The isotherm
+therefore increases for all concentrations only if <span class="math notranslate nohighlight">\(K_3\leq K_2\)</span>; other
+values would make the uptake decrease and are rejected.</p>
 <p>Parameter and concentration restrictions:</p>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad K_{2}&gt;0,\quad K_{3}&gt;0,\quad 0&lt;K_3\leq1,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad K_{2}&gt;0,\quad 0&lt;K_3\leq\min(1,K_2),\quad C_e\geq0.\]</div>
 </section>
 <section id="c-20-usage">
 <h2>C++20 usage</h2>
@@ -514,7 +519,7 @@ analytical and is evaluated only for strictly positive concentration.</p>
 <a class="reference internal image-reference" href="../../../_images/fritz_schlunder_i_v_curve.svg"><img alt="Uptake curve from the compiled FritzSchlunderIV C++20 model." src="../../../_images/fritz_schlunder_i_v_curve.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 139 </span><span class="caption-text">Fritz–Schlunder IV uptake for <span class="math notranslate nohighlight">\(q_{\max}=5\)</span>, <span class="math notranslate nohighlight">\(K_1=0.7\)</span>, <span class="math notranslate nohighlight">\(K_2=0.9\)</span>,
+<p><span class="caption-number">Fig. 142 </span><span class="caption-text">Fritz–Schlunder IV uptake for <span class="math notranslate nohighlight">\(q_{\max}=5\)</span>, <span class="math notranslate nohighlight">\(K_1=0.7\)</span>, <span class="math notranslate nohighlight">\(K_2=0.9\)</span>,
 <span class="math notranslate nohighlight">\(K_3=0.6\)</span>.</span></p>
 </figcaption>
 </figure>
@@ -525,7 +530,7 @@ analytical and is evaluated only for strictly positive concentration.</p>
 <a class="reference internal image-reference" href="../../../_images/fritz_schlunder_i_v_derivative.svg"><img alt="Analytical concentration derivative of FritzSchlunderIV." src="../../../_images/fritz_schlunder_i_v_derivative.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 140 </span><span class="caption-text">Concentration derivative of Fritz–Schlunder IV uptake for <span class="math notranslate nohighlight">\(q_{\max}=5\)</span>,
+<p><span class="caption-number">Fig. 143 </span><span class="caption-text">Concentration derivative of Fritz–Schlunder IV uptake for <span class="math notranslate nohighlight">\(q_{\max}=5\)</span>,
 <span class="math notranslate nohighlight">\(K_1=0.7\)</span>, <span class="math notranslate nohighlight">\(K_2=0.9\)</span>, <span class="math notranslate nohighlight">\(K_3=0.6\)</span>.</span></p>
 </figcaption>
 </figure>
@@ -540,7 +545,7 @@ analytical and is evaluated only for strictly positive concentration.</p>
 <a class="reference internal image-reference" href="../../../_images/fritz_schlunder_i_v_sensitivity.svg"><img alt="Numerically calculated parameter sensitivities of the Fritz–Schlunder IV isotherm." src="../../../_images/fritz_schlunder_i_v_sensitivity.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 141 </span><span class="caption-text">Scaled sensitivities <span class="math notranslate nohighlight">\(\lambda_{q_{\max}}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K_1}\)</span>,
+<p><span class="caption-number">Fig. 144 </span><span class="caption-text">Scaled sensitivities <span class="math notranslate nohighlight">\(\lambda_{q_{\max}}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K_1}\)</span>,
 <span class="math notranslate nohighlight">\(\lambda_{K_2}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K_3}\)</span> versus equilibrium concentration.</span></p>
 </figcaption>
 </figure>
@@ -548,7 +553,7 @@ analytical and is evaluated only for strictly positive concentration.</p>
 <section id="validation-and-limitations">
 <h2>Validation and limitations</h2>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad K_{2}&gt;0,\quad K_{3}&gt;0,\quad 0&lt;K_3\leq1,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad K_{2}&gt;0,\quad 0&lt;K_3\leq\min(1,K_2),\quad C_e\geq0.\]</div>
 </section>
 </section>
 
@@ -587,7 +592,7 @@ analytical and is evaluated only for strictly positive concentration.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -622,8 +627,8 @@ analytical and is evaluated only for strictly positive concentration.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -649,7 +654,7 @@ analytical and is evaluated only for strictly positive concentration.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

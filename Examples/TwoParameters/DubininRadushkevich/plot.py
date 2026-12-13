@@ -1,7 +1,7 @@
 #==============================================================================
 # Name        : plot.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
+# Version     : 2.1.0
 # Description : Plot DubininRadushkevich compiled CSV data and linearised identity.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -47,7 +47,7 @@ def draw_sensitivities(path, concentrations, lambda_qs, lambda_beta):
             label=r"$\lambda_{q_s}$")
     ax.plot(concentrations, lambda_beta, color="#DF735F", linewidth=2.4,
             label=r"$\lambda_{\beta}$")
-    ax.set(xlabel=r"Equilibrium concentration, $C_e$ (dimensionless)",
+    ax.set(xlabel=r"Relative pressure, $p/p_s$",
            ylabel=r"Scaled sensitivity, $\lambda_i$",
            title="Dubinin–Radushkevich — numerical parameter sensitivities")
     ax.legend(frameon=False)
@@ -66,10 +66,10 @@ def main():
     raw = subprocess.run([str(args.executable.resolve())], check=True,
                          capture_output=True, text=True).stdout
     records = list(csv.DictReader(io.StringIO(raw)))
-    expected = {"concentration", "uptake", "derivative", "sensitivity_qs", "sensitivity_beta"}
+    expected = {"relative_pressure", "uptake", "derivative", "sensitivity_qs", "sensitivity_beta"}
     if len(records) != 81 or set(records[0]) != expected:
         raise ValueError("Unexpected Dubinin–Radushkevich compiled CSV data")
-    xx = [float(row["concentration"]) for row in records]
+    xx = [float(row["relative_pressure"]) for row in records]
     qq = [float(row["uptake"]) for row in records]
     dy = [float(row["derivative"]) for row in records]
     sq = [float(row["sensitivity_qs"]) for row in records]
@@ -79,12 +79,12 @@ def main():
     prefix = "dubinin_radushkevich"
     (args.output / f"{prefix}_data.csv").write_text(raw, encoding="utf-8")
     draw(args.output / f"{prefix}_curve.svg", xx, qq,
-         r"Equilibrium concentration, $C_e$ (dimensionless)",
+         r"Relative pressure, $p/p_s$",
          r"Equilibrium uptake, $q_e$", "Dubinin–Radushkevich isotherm plot")
     draw(args.output / f"{prefix}_derivative.svg", xx, dy,
-         r"Equilibrium concentration, $C_e$ (dimensionless)",
-         r"Concentration derivative, $\mathrm{d}q_e/\mathrm{d}C_e$",
-         "Dubinin–Radushkevich — concentration derivative")
+         r"Relative pressure, $p/p_s$",
+         r"Derivative, $\mathrm{d}q/\mathrm{d}(p/p_s)$",
+         "Dubinin–Radushkevich — derivative")
     draw_sensitivities(args.output / f"{prefix}_sensitivity.svg", xx, sq, sb)
 
 

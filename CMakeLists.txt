@@ -1,7 +1,7 @@
 #==============================================================================
 # Name        : CMakeLists.txt
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
+# Version     : 2.1.0
 # Description : Build configuration and dependency discovery.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -10,7 +10,7 @@
 #==============================================================================
 
 cmake_minimum_required(VERSION 3.28)
-project(IsothermPP VERSION 2.0.0 DESCRIPTION "Adsorption isotherm models and scientific catalogue" LANGUAGES CXX)
+project(IsothermPP VERSION 2.1.0 DESCRIPTION "Adsorption isotherm models and scientific catalogue" LANGUAGES CXX)
 
 list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(ConfigUtils)

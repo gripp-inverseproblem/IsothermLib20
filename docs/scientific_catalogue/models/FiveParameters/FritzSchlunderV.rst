@@ -2,7 +2,7 @@
    ============================================================================
    Name        : FritzSchlunderV.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Scientific equation, numerical domain and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -54,11 +54,19 @@ All five parameters strictly positive. Saturation and monotonicity depend on the
 
 This equation is also implemented by the other five-parameter class; these two identifiers should not be counted as distinct mathematical families.
 
+The derivative is :math:`(q/C_e)[K_3-K_4v/(K_1+v)]` with :math:`v=K_2C_e^{K_4}`,
+which tends to :math:`(q/C_e)(K_3-K_4)` at large concentration, so the isotherm
+increases for all concentrations only if :math:`K_4\leq K_3`. Only the ratios
+:math:`q_{\max}/K_1` and :math:`K_2/K_1` enter the uptake, so the five
+parameters are not all independent: a fit determines four combinations, and
+one of :math:`q_{\max}`, :math:`K_1` or :math:`K_2` should be fixed when the
+parameters are estimated.
+
 Parameter and concentration restrictions:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad K_{3}>0,\quad K_{4}>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad 0<K_4\leq K_3,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -67,9 +75,9 @@ C++20 usage
 
    #include <isotherm/isotherm.hpp>
 
-   const isotherm::models::FritzSchlunderV model{6.05758, 0.217337, 0.0885359, 0.0169304, 0.0746286};
-   const isotherm::Real uptake = isotherm::evaluate(model, 0.5);   // 19.863038
-   const isotherm::Real slope = isotherm::derivative(model, 0.5);  // -0.15436923
+   const isotherm::models::FritzSchlunderV model{6.05758, 0.217337, 0.0885359, 0.0746286, 0.0169304};
+   const isotherm::Real uptake = isotherm::evaluate(model, 0.5);   // 18.869561
+   const isotherm::Real slope = isotherm::derivative(model, 0.5);  // 2.6330133
 
 .. raw:: html
 
@@ -87,7 +95,7 @@ Fritz–Schlunder V isotherm plot
    :alt: Model uptake calculated from the compiled FritzSchlunderV example.
 
    Fritz–Schlunder V uptake for :math:`q_{\max}=6.05758`, :math:`K_1=0.217337`,
-   :math:`K_2=0.0885359`, :math:`K_3=0.0169304`, :math:`K_4=0.0746286`.
+   :math:`K_2=0.0885359`, :math:`K_3=0.0746286`, :math:`K_4=0.0169304`.
 
 Concentration derivative
 ------------------------
@@ -97,8 +105,8 @@ Concentration derivative
    :alt: Analytical model derivative calculated from the compiled C++20 example.
 
    Concentration derivative of Fritz–Schlunder V uptake for :math:`q_{\max}=6.05758`,
-   :math:`K_1=0.217337`, :math:`K_2=0.0885359`, :math:`K_3=0.0169304`,
-   :math:`K_4=0.0746286`.
+   :math:`K_1=0.217337`, :math:`K_2=0.0885359`, :math:`K_3=0.0746286`,
+   :math:`K_4=0.0169304`.
 
 Numerical sensitivity
 ---------------------
@@ -125,4 +133,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad K_{3}>0,\quad K_{4}>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad 0<K_4\leq K_3,\quad C_e\geq0.
