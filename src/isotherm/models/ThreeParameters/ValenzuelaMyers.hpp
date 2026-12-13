@@ -47,7 +47,10 @@ public:
     [[nodiscard]] Real derivative(Real x) const {
         require_positive(x, "concentration for the derivative");
         const Real q = a_, k = b_, n = c_;
-        return (q / (2.0 * n)) * (std::exp(n) / (k + x * std::exp(n)) - std::exp(-n) / (k + x * std::exp(-n)));
+        // Difference of the two fractions written as one quotient to avoid
+        // cancellation at high concentration.
+        return (q / n) * k * std::sinh(n)
+               / ((k + x * std::exp(n)) * (k + x * std::exp(-n)));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */
