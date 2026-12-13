@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : FowlerGuggenheim.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Implicit Fowler–Guggenheim branch with non-negative interaction energy. Temperature is an independent input.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -27,7 +27,7 @@
 #include "isotherm/models/ThreeParameters/detail/coverage_solver.hpp"
 
 namespace isotherm::models {
-/** @brief Implicit Fowler–Guggenheim branch with non-negative interaction energy. Temperature is an independent input. */
+/** @brief Implicit Fowler–Guggenheim equation K x = theta/(1-theta) exp(W theta/(RT)). W > 0 is repulsive, W < 0 attractive; W/(RT) > -4 gives a unique root. Temperature is an independent input. */
 class FowlerGuggenheim final {
 public:
     FowlerGuggenheim(Real p1, Real p2, Real p3,
@@ -35,16 +35,17 @@ public:
         : energy_unit_(energy_unit), gas_constant_(molar_gas_constant(energy_unit)), a_(p1), b_(p2), c_(p3) {
         require_positive(a_, "FowlerGuggenheim a");
         require_positive(b_, "FowlerGuggenheim b");
-        require_nonnegative(c_, "FowlerGuggenheim interaction energy");
+        require_finite(c_, "FowlerGuggenheim interaction energy");
     }
 
     [[nodiscard]] Real evaluate(Real x, Real temperature) const {
         return a_ * coverage(x, temperature);
     }
     [[nodiscard]] Real derivative(Real x, Real temperature) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
         require_positive(temperature, "temperature in kelvin");
-        const Real interaction = c_ / (gas_constant_ * temperature);
+        const Real interaction = checked_interaction(temperature);
+        if (x == 0.0) return a_ * b_; // theta ~ K x as x -> 0
         const Real theta = coverage(x, temperature);
         // Near saturation 1 - theta is recovered from the equilibrium relation,
         // because forming it by subtraction loses relative accuracy.
@@ -68,12 +69,21 @@ private:
     [[nodiscard]] Real coverage(Real x, Real temperature) const {
         require_nonnegative(x, "equilibrium concentration");
         require_positive(temperature, "temperature in kelvin");
+        const Real interaction = checked_interaction(temperature);
         if (x == 0.0) return 0.0;
-        const Real interaction = c_ / (gas_constant_ * temperature);
         const Real log_activity = std::log(b_) + std::log(x);
         return detail::solve_coverage(log_activity, [&](Real theta) {
             return std::log(theta) - std::log1p(-theta) + theta * interaction;
         });
+    }
+    // The slope of the log relation is 1/(theta(1-theta)) + W/(RT) >= 4 + W/(RT).
+    [[nodiscard]] Real checked_interaction(Real temperature) const {
+        const Real interaction = c_ / (gas_constant_ * temperature);
+        if (!(interaction > -4.0)) {
+            throw isotherm_error(error_code::outside_domain,
+                                 "Fowler-Guggenheim requires W/(RT) > -4 for a unique root");
+        }
+        return interaction;
     }
     gas_constant_unit energy_unit_;
     Real gas_constant_;

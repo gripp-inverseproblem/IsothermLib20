@@ -1,8 +1,8 @@
 //==============================================================================
 // Name        : DubininRadushkevich.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
-// Description : Two-parameter DubininRadushkevich formulation with strict domain validation.
+// Version     : 2.1.0
+// Description : Classical Dubinin–Radushkevich equation in relative pressure.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
 // Licence     : MIT License (see LICENSE.txt)
@@ -29,7 +29,16 @@
 
 namespace isotherm::models {
 
-/** @brief Dubinin–Radushkevich pore-filling formulation with temperature as an independent input, not a fitted parameter. The standard concentration-based Polanyi potential is meaningful only with a dimensionless concentration ratio. */
+/**
+ * @brief Classical Dubinin–Radushkevich pore-filling equation.
+ *
+ * q = q_s exp(-beta epsilon^2),  epsilon = RT ln(1/x),  0 <= x <= 1,
+ *
+ * with x = p/p_s the relative pressure and temperature an independent input in
+ * kelvin. q(1) = q_s. The liquid-phase variant with epsilon = RT ln(1 + 1/C)
+ * is provided separately as DubininRadushkevichLiquid. With n = 2 and
+ * D = beta (RT)^2, DubininAstakhov reproduces this equation.
+ */
 class DubininRadushkevich final {
 public:
     explicit DubininRadushkevich(
@@ -41,27 +50,28 @@ public:
         require_positive(energy_coefficient_, "DubininRadushkevich energy coefficient");
     }
 
-    /** @brief Evaluate the model on its documented mathematical domain. */
-    [[nodiscard]] Real evaluate(Real concentration, Real temperature) const {
-        require_nonnegative(concentration, "dimensionless equilibrium concentration");
+    /** @brief Uptake at relative pressure x, 0 <= x <= 1. */
+    [[nodiscard]] Real evaluate(Real relative_pressure, Real temperature) const {
+        require_nonnegative(relative_pressure, "relative pressure");
         require_positive(temperature, "temperature in kelvin");
-        if (concentration == 0.0) return 0.0;
-        const Real epsilon = gas_constant_ * temperature * polanyi_log(concentration);
+        if (relative_pressure == 0.0) return 0.0;
+        const Real epsilon = gas_constant_ * temperature * minus_log(relative_pressure);
         return capacity_ * std::exp(-energy_coefficient_ * epsilon * epsilon);
     }
 
-    /** @brief Analytical derivative with respect to concentration. */
-    [[nodiscard]] Real derivative(Real concentration, Real temperature) const {
-        require_nonnegative(concentration, "dimensionless equilibrium concentration");
+    /** @brief dq/dx = 2 beta epsilon RT q / x; zero at x = 0 and at x = 1. */
+    [[nodiscard]] Real derivative(Real relative_pressure, Real temperature) const {
+        require_nonnegative(relative_pressure, "relative pressure");
         require_positive(temperature, "temperature in kelvin");
-        if (concentration == 0.0) return 0.0;
-        const Real epsilon = gas_constant_ * temperature * polanyi_log(concentration);
-        const Real value = evaluate(concentration, temperature);
+        if (relative_pressure == 0.0) return 0.0;
+        const Real log_term = minus_log(relative_pressure);
+        if (log_term == 0.0) return 0.0;
+        const Real value = evaluate(relative_pressure, temperature);
         // Form the derivative from logarithmic uptake to avoid 0 * infinity.
         if (value == 0.0) return 0.0;
+        const Real rt = gas_constant_ * temperature;
         const Real log_slope = std::log(2.0) + std::log(energy_coefficient_) +
-            std::log(epsilon) + std::log(gas_constant_) + std::log(temperature) -
-            std::log(concentration) - std::log1p(concentration);
+            2.0 * std::log(rt) + std::log(log_term) - std::log(relative_pressure);
         return std::exp(std::log(value) + log_slope);
     }
 
@@ -76,11 +86,12 @@ public:
     }
 
 private:
-    /** @brief log(1 + 1/C) without reciprocal overflow at small C and
-     *  without cancellation at large C. */
-    [[nodiscard]] static Real polanyi_log(Real concentration) {
-        return concentration < 1.0 ? std::log1p(concentration) - std::log(concentration)
-                                   : std::log1p(1.0 / concentration);
+    [[nodiscard]] static Real minus_log(Real relative_pressure) {
+        if (relative_pressure > 1.0) {
+            throw isotherm_error(error_code::outside_domain,
+                                 "DubininRadushkevich requires relative pressure not above 1");
+        }
+        return -std::log(relative_pressure);
     }
     gas_constant_unit energy_unit_;
     Real gas_constant_;
@@ -92,12 +103,12 @@ private:
 
 namespace isotherm {
 
-/** @brief Compile-time traits for the DubininRadushkevich formulation. */
+/** @brief Compile-time traits for the classical Dubinin–Radushkevich equation. */
 template<> struct model_traits<models::DubininRadushkevich> {
     static constexpr std::size_t parameter_count = 2;
     static constexpr std::array<std::string_view, 2> parameter_names{"q_s", "beta"};
     static constexpr std::string_view identifier = "dubinin_radushkevich";
-    static constexpr independent_variable variable = independent_variable::concentration;
+    static constexpr independent_variable variable = independent_variable::relative_pressure;
     static constexpr equation_type equation = equation_type::explicit_equation;
     static constexpr bool temperature_dependent = true;
 };

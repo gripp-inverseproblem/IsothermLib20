@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_hill_de_boer.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Independent reference, derivative and domain tests for HillDeBoer.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -54,7 +54,9 @@ TEST(HillDeBoerModel, RejectsInvalidParametersAndInputs) {
     const HillDeBoer model{5, 0.8, 900};
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, -0.1, 298.15)), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<Real>::infinity(), 298.15)), isotherm::isotherm_error);
-    EXPECT_THROW(static_cast<void>(isotherm::derivative(model, 0.0, 298.15)), isotherm::isotherm_error);
+    // The derivative at zero is the Henry slope, the limit of q/x.
+    EXPECT_NEAR(isotherm::derivative(model, 0.0, 298.15), 4.0, 1e-14 * (4.0));
+    EXPECT_NEAR((isotherm::evaluate(model, 1e-9, 298.15)) / 1e-9, 4.0, 1e-7 * (4.0));
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, 1.0, 0.0)), isotherm::isotherm_error);
 }
 TEST(HillDeBoerModel, EnergyUnitsAndKelvin) {

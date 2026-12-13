@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : verify_driver.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.1
+// Version     : 2.1.0
 // Description : Prints library uptake and derivative for the verification grids.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -43,6 +43,7 @@ int main() {
     r["Henry"] = scalar(m::Henry{1.25});
     r["AntiLangmuir"] = scalar(m::AntiLangmuir{1.6, 0.12});
     r["DubininRadushkevich"] = thermal(m::DubininRadushkevich{2.7, 1e-6});
+    r["DubininRadushkevichLiquid"] = thermal(m::DubininRadushkevichLiquid{2.7, 1e-6});
     r["Elovich"] = scalar(m::Elovich{2.4, 0.8});
     r["Freundlich"] = scalar(m::Freundlich{1.4, 2.0});
     r["Halsey"] = scalar(m::Halsey{3.0, 2.3});
@@ -53,6 +54,7 @@ int main() {
     r["Volmer"] = scalar(m::Volmer{4.5, 0.7});
     r["Aranovich"] = scalar(m::Aranovich{3.5, 0.8, 0.5});
     r["BingelWalton"] = scalar(m::BingelWalton{4, 0.35, 0.8});
+    r["BingelWaltonNegativeB"] = scalar(m::BingelWalton{4, 0.35, -0.2});
     r["BrouersSotolongo"] = scalar(m::BrouersSotolongo{5, 0.65, 1.3});
     r["BrunauerEmmettTeller"] = scalar(m::BrunauerEmmettTeller{5, 2, 8});
     r["DubininAstakhov"] = scalar(m::DubininAstakhov{4.8, 0.3, 2});
@@ -60,7 +62,7 @@ int main() {
     r["FloryHugginsVST"] = scalar(m::FloryHugginsVST{4.2, 1.3, 0.35});
     r["FowlerGuggenheim"] = thermal(m::FowlerGuggenheim{5, 0.8, 900});
     r["FrenkelHalseyHill"] = scalar(m::FrenkelHalseyHill{2.4, 1.2, 2.5});
-    r["FritzSchlunder"] = scalar(m::FritzSchlunder{0.9, 0.65, 1.15});
+    r["FritzSchlunder"] = scalar(m::FritzSchlunder{0.9, 0.65, 0.85});
     r["Frumkin"] = scalar(m::Frumkin{4.1, 0.7, 1});
     r["GAB"] = scalar(m::GAB{3.4, 1.8, 0.72});
     r["Henderson"] = scalar(m::Henderson{0.015, 1.7, 0.65});
@@ -68,17 +70,22 @@ int main() {
     r["HillDeBoer"] = thermal(m::HillDeBoer{5, 0.8, 900});
     r["HollKrich"] = scalar(m::HollKrich{5, 0.65, 1.3});
     r["Jossens"] = scalar(m::Jossens{5, 0.65, 1.15});
-    r["Khan"] = scalar(m::Khan{5, 0.65, 1.15});
+    r["Khan"] = scalar(m::Khan{5, 0.65, 0.85});
     r["Kiselev"] = scalar(m::Kiselev{5, 0.8, 0.6});
+    r["FrumkinRepulsive"] = scalar(m::Frumkin{4.1, 0.7, -1.5});
+    r["FowlerGuggenheimAttractive"] = thermal(m::FowlerGuggenheim{5, 0.8, -6000});
+    r["HillDeBoerStrong"] = thermal(m::HillDeBoer{5, 0.8, 14000});
+    r["KiselevNoAssociation"] = scalar(m::Kiselev{5, 0.8, 0});
+    r["VirialSigned"] = scalar(m::Virial{1, -0.3, 0.05, 0.01});
     r["KobleCorrigan"] = scalar(m::KobleCorrigan{5, 0.65, 1.3});
     r["LangmuirFreundlich"] = scalar(m::LangmuirFreundlich{5, 0.65, 1.3});
     r["MacMillanTeller"] = scalar(m::MacMillanTeller{5, 0.7, 8});
     r["OBrienMyers"] = scalar(m::OBrienMyers{4.5, 0.7, 0.5});
     r["Quadratic"] = scalar(m::Quadratic{4, 0.8, 0.16});
-    r["RadkePrausnitsI"] = scalar(m::RadkePrausnitsI{5, 0.65, 1.15});
-    r["RadkePrausnitsII"] = scalar(m::RadkePrausnitsII{5, 0.65, 1.15});
+    r["RadkePrausnitsI"] = scalar(m::RadkePrausnitsI{5, 0.65, 0.85});
+    r["RadkePrausnitsII"] = scalar(m::RadkePrausnitsII{5, 0.65, 0.85});
     r["RadkePrausnitsIII"] = scalar(m::RadkePrausnitsIII{5, 0.65, 1.3});
-    r["RedlichPeterson"] = scalar(m::RedlichPeterson{5, 0.65, 1.15});
+    r["RedlichPeterson"] = scalar(m::RedlichPeterson{5, 0.65, 0.85});
     r["Sips"] = scalar(m::Sips{5, 0.65, 1.3});
     r["Toth"] = scalar(m::Toth{5, 0.65, 1.3});
     r["Unilan"] = scalar(m::Unilan{5, 0.65, 0.7});
@@ -94,7 +101,7 @@ int main() {
     r["Virial"] = scalar(m::Virial{1, 0.25, 0.045, 0.01});
     r["WeberVanVliet"] = scalar(m::WeberVanVliet{0.087093, 3.19814, 0.0647897, 0.769393});
     r["WilsonVST"] = scalar(m::WilsonVST{4, 1.2, 0.9, 1.1});
-    r["FritzSchlunderV"] = scalar(m::FritzSchlunderV{6.05758, 0.217337, 0.0885359, 0.0169304, 0.0746286});
+    r["FritzSchlunderV"] = scalar(m::FritzSchlunderV{6.05758, 0.217337, 0.0885359, 0.0746286, 0.0169304});
     r["TripleSiteLangmuir"] = scalar(m::TripleSiteLangmuir{1.5, 0.9, 2.1, 0.3, 0.7, 0.08});
 
     std::string line;

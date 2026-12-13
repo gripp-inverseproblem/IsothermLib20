@@ -324,6 +324,7 @@ def generate(output: Path) -> None:
                 display_names = {
                     "AntiLangmuir": "Anti-Langmuir",
                     "DubininRadushkevich": "Dubinin–Radushkevich",
+                    "DubininRadushkevichLiquid": "Dubinin–Radushkevich (liquid phase)",
                     "HarkinJura": "Harkins–Jura",
                 }
                 model_label = display_names.get(model_name, model_name)

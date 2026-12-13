@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : Halsey.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Halsey scientific documentation and numerical parameter sensitivities.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -46,38 +46,40 @@ mathematically equivalent to a reparameterised Freundlich relation.
 Their terminology refers to that specific liquid-phase formulation;
 it should not be treated as a replacement for comparing actual equations.
 
-The C++ class documented here evaluates :math:`q_e=(K_H/C_e)^{1/n}`.
-For positive :math:`K_H` and :math:`n`, this function decreases with
-increasing :math:`C_e`, diverges as :math:`C_e\to0^+`, and tends to zero as
-:math:`C_e\to\infty`. Its mathematical behaviour is therefore distinct from
-the original Halsey multilayer relation, and the 1948 publication does not
-establish the physical validity of this particular expression.
-
-The implementation describes its concentration argument as dimensionless.
-A reference concentration for converting a dimensional :math:`C_e` to this
-input has not been established here. Its physical interpretation therefore
-requires an explicit normalisation convention.
+Version 2.1.0 implements the original relation. Solving
+:math:`\ln x=-a/\theta^r` for the uptake and writing :math:`A=a\,q_m^{\,r}`,
+:math:`n=r` gives the form below, in which :math:`x=p/p_0`. Earlier versions
+implemented the reciprocal-concentration law :math:`q_e=(K_H/C_e)^{1/n}`,
+which decreases with concentration and is not an adsorption isotherm in the
+usual sense; it is no longer provided.
 
 Mathematical formulation
 ------------------------
 
 .. math::
 
-   q_e=\left(\frac{K_H}{C_e}\right)^{1/n}.
+   q=\left(\frac{A}{-\ln x}\right)^{1/n},\qquad x=\frac{p}{p_0}.
 
 The admissible parameter and input domain is
 
 .. math::
 
-   K_H>0,\quad n>0,\quad C_e>0.
+   A>0,\quad n>0,\quad 0\leq x<1.
 
-Here :math:`C_e` is required by the C++ class to be positive and
-dimensionless. No reference concentration has been specified for a
-normalisation :math:`c^*=C_e/C_{\mathrm{ref}}`; hence physical
-concentration data cannot be converted into model inputs without an
-additional, explicit definition of :math:`C_{\mathrm{ref}}`.
+The uptake increases from :math:`q=0` at :math:`x=0` and diverges as
+:math:`x\to1^-`. The derivative,
 
-The adjustable parameters are :math:`K_H`, :math:`n`.
+.. math::
+
+   \frac{\mathrm{d}q}{\mathrm{d}x}=\frac{q}{n\,x\,(-\ln x)},
+
+is positive for :math:`0<x<1` and unbounded as :math:`x\to0^+`, so the
+derivative is not evaluated at :math:`x=0`. The equation is the special case
+:math:`C_s=1`, :math:`q_m=A^{1/n}`, :math:`s=n` of
+:doc:`../ThreeParameters/FrenkelHalseyHill`; the test suite checks this
+identity.
+
+The adjustable parameters are :math:`A`, :math:`n`.
 
 C++20 usage
 -----------
@@ -87,8 +89,8 @@ C++20 usage
    #include <isotherm/isotherm.hpp>
 
    const isotherm::models::Halsey model{3.0, 2.3};
-   const isotherm::Real uptake = isotherm::evaluate(model, 0.5);   // 2.1793482
-   const isotherm::Real slope = isotherm::derivative(model, 0.5);  // -1.8950854
+   const isotherm::Real uptake = isotherm::evaluate(model, 0.5);   // 1.8908207
+   const isotherm::Real slope = isotherm::derivative(model, 0.5);  // 2.3720675
 
 .. raw:: html
 
@@ -105,16 +107,16 @@ Halsey isotherm plot
    :width: 95%
    :alt: Equilibrium uptake computed by the compiled Halsey C++ example.
 
-   Halsey uptake for :math:`K_H=3.0`, :math:`n=2.3`.
+   Halsey uptake for :math:`A=3.0`, :math:`n=2.3`.
 
-Concentration derivative
-------------------------
+Derivative
+----------
 
 .. figure:: ../../../_static/figures/halsey_derivative.svg
    :width: 95%
-   :alt: Derivative with respect to equilibrium concentration, obtained from the compiled C++ model.
+   :alt: Derivative with respect to relative pressure, obtained from the compiled C++ model.
 
-   Concentration derivative of Halsey uptake for :math:`K_H=3.0`, :math:`n=2.3`.
+   Derivative of Halsey uptake for :math:`A=3.0`, :math:`n=2.3`.
 
 Numerical sensitivity
 ---------------------
@@ -123,7 +125,7 @@ For each parameter :math:`k_i`, the scaled parameter sensitivity is
 
 .. math::
 
-   \lambda_i(x)=k_i\frac{\partial q_e(x)}{\partial k_i}.
+   \lambda_i(x)=k_i\frac{\partial q(x)}{\partial k_i}.
 
 Numerical values are obtained by perturbing individual parameters and evaluating new instances of the C++ model. The accompanying C++20 example performs this procedure.
 
@@ -131,12 +133,12 @@ Numerical values are obtained by perturbing individual parameters and evaluating
    :width: 95%
    :alt: Numerical scaled sensitivities of both Halsey parameters in one plot.
 
-   Scaled sensitivities :math:`\lambda_{K_H}`, :math:`\lambda_{n}` versus equilibrium
-   concentration.
+   Scaled sensitivities :math:`\lambda_{A}`, :math:`\lambda_{n}` versus relative
+   pressure.
 
 Validation and limitations
 --------------------------
 
 .. math::
 
-   K_H>0,\quad n>0,\quad C_e>0.
+   A>0,\quad n>0,\quad 0\leq x<1.

@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : Kiselev.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Implicit Kiselev occupancy relation solved with a bracketed method.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -32,14 +32,15 @@ public:
     Kiselev(Real p1, Real p2, Real p3) : a_(p1), b_(p2), c_(p3) {
         require_positive(a_, "Kiselev a");
         require_positive(b_, "Kiselev b");
-        require_positive(c_, "Kiselev c");
+        require_nonnegative(c_, "Kiselev association constant"); // 0 gives Langmuir
     }
 
     [[nodiscard]] Real evaluate(Real x) const {
         return a_ * coverage(x);
     }
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
+        if (x == 0.0) return a_ * b_; // theta ~ K x as x -> 0
         const Real theta = coverage(x);
         const Real n = c_;
         // Near saturation 1 - theta is recovered from the equilibrium relation,

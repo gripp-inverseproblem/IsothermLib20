@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : FritzSchlunderIV.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Legacy four-parameter Fritz–Schlunder response.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -33,6 +33,12 @@ public:
         require_positive(k1_, "FritzSchlunderIV K1");
         require_positive(k2_, "FritzSchlunderIV K2");
         require_positive(k3_, "FritzSchlunderIV K3");
+        // dq/dC = (q/C)(K2 - K3 z/(1 + z)) tends to (q/C)(K2 - K3): the uptake
+        // decreases at large concentration unless K3 <= K2.
+        if (k3_ > k2_) {
+            throw isotherm_error(error_code::outside_domain,
+                                 "FritzSchlunderIV requires K3 <= K2 for an increasing isotherm");
+        }
         if (k3_ > 1.0) {
             throw isotherm_error(error_code::outside_domain,
                                  "FritzSchlunderIV requires K3 <= 1");

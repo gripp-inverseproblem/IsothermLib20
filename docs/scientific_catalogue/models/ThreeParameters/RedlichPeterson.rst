@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : RedlichPeterson.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -50,9 +50,9 @@ C++20 usage
 
    #include <isotherm/isotherm.hpp>
 
-   const isotherm::models::RedlichPeterson model{5, 0.65, 1.15};
-   const isotherm::Real uptake = isotherm::evaluate(model, 0.8);   // 2.6615514
-   const isotherm::Real slope = isotherm::derivative(model, 0.8);  // 2.0467198
+   const isotherm::models::RedlichPeterson model{5, 0.65, 0.85};
+   const isotherm::Real uptake = isotherm::evaluate(model, 0.8);   // 2.601288
+   const isotherm::Real slope = isotherm::derivative(model, 0.8);  // 2.285146
 
 .. raw:: html
 
@@ -69,7 +69,7 @@ Redlich–Peterson isotherm plot
    :width: 95%
    :alt: Uptake curve computed with the compiled C++20 RedlichPeterson implementation.
 
-   Redlich–Peterson uptake for :math:`A=5`, :math:`B=0.65`, :math:`n=1.15`.
+   Redlich–Peterson uptake for :math:`A=5`, :math:`B=0.65`, :math:`n=0.85`.
 
 Concentration derivative
 ------------------------
@@ -79,7 +79,7 @@ Concentration derivative
    :alt: Analytical slope from the compiled C++20 RedlichPeterson model.
 
    Concentration derivative of Redlich–Peterson uptake for :math:`A=5`, :math:`B=0.65`,
-   :math:`n=1.15`.
+   :math:`n=0.85`.
 
 Numerical sensitivity
 ---------------------

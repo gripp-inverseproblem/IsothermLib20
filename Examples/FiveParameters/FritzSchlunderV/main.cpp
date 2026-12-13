@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : main.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Compiled numerical response of FritzSchlunderV.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -70,8 +70,8 @@ using Parameters = std::array<Real, parameter_count>;
 } // namespace
 
 int main() {
-    const isotherm::models::FritzSchlunderV model{6.05758, 0.217337, 0.0885359, 0.0169304, 0.0746286};
-    const std::array<isotherm::Real, 5> parameters{6.05758, 0.217337, 0.0885359, 0.0169304, 0.0746286};
+    const isotherm::models::FritzSchlunderV model{6.05758, 0.217337, 0.0885359, 0.0746286, 0.0169304};
+    const std::array<isotherm::Real, 5> parameters{6.05758, 0.217337, 0.0885359, 0.0746286, 0.0169304};
     std::cout << "concentration,uptake,derivative,sensitivity_1,sensitivity_2,sensitivity_3,sensitivity_4,sensitivity_5\n" << std::setprecision(17);
     for(int i=0;i<=80;++i) {
         const isotherm::Real x = 0.1 + i * 0.04;

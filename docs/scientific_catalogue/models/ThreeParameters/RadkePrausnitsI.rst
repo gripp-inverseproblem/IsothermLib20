@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : RadkePrausnitsI.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -83,9 +83,9 @@ C++20 usage
 
    #include <isotherm/isotherm.hpp>
 
-   const isotherm::models::RadkePrausnitsI model{5, 0.65, 1.15};
-   const isotherm::Real uptake = isotherm::evaluate(model, 0.8);   // 1.6063982
-   const isotherm::Real slope = isotherm::derivative(model, 0.8);  // 1.2180092
+   const isotherm::models::RadkePrausnitsI model{5, 0.65, 0.85};
+   const isotherm::Real uptake = isotherm::evaluate(model, 0.8);   // 1.8214041
+   const isotherm::Real slope = isotherm::derivative(model, 0.8);  // 1.6146987
 
 .. raw:: html
 
@@ -102,7 +102,7 @@ RadkePrausnitsI isotherm plot
    :width: 95%
    :alt: Uptake curve computed with the compiled C++20 RadkePrausnitsI implementation.
 
-   Radke–Prausnitz I uptake for :math:`q_{\max}=5`, :math:`K=0.65`, :math:`n=1.15`.
+   Radke–Prausnitz I uptake for :math:`q_{\max}=5`, :math:`K=0.65`, :math:`n=0.85`.
 
 Concentration derivative
 ------------------------
@@ -112,7 +112,7 @@ Concentration derivative
    :alt: Analytical slope from the compiled C++20 RadkePrausnitsI model.
 
    Concentration derivative of Radke–Prausnitz I uptake for :math:`q_{\max}=5`,
-   :math:`K=0.65`, :math:`n=1.15`.
+   :math:`K=0.65`, :math:`n=0.85`.
 
 Numerical sensitivity
 ---------------------

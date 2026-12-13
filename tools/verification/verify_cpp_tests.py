@@ -62,6 +62,7 @@ out.append("""//================================================================
 #pragma once
 
 #include <functional>
+#include <ostream>
 #include <span>
 #include <string_view>
 #include <vector>
@@ -83,6 +84,9 @@ struct Case {
     std::function<double(double, double)> dqdx;
     std::span<const Point> points;
 };
+
+// Lets GoogleTest print a case by its model name instead of its bytes.
+inline void PrintTo(const Case& c, std::ostream* os) { *os << c.name; }
 """)
 for name, kind, _ in registry:
     pts = points[name]

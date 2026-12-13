@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_dubinin_radushkevich.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Independent numerical and domain tests of DubininRadushkevich.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -92,9 +92,32 @@ TEST(DubininRadushkevichModel, ZeroConcentrationLimit) {
 
 TEST(DubininRadushkevichModel, IndependentIdentity) {
     const Model model{2.7, 0.000001};
-    constexpr isotherm::Real x = 1.0;
-    const isotherm::Real q = isotherm::evaluate(model, x, 298.15);
-    const isotherm::Real e = 8.31446261815324*298.15*std::log1p(1.0/x);
-    EXPECT_NEAR(q, 2.7*std::exp(-0.000001*e*e), 1e-13);
+    for (const isotherm::Real x : {1e-6, 0.1, 0.5, 0.9}) {
+        const isotherm::Real q = isotherm::evaluate(model, x, 298.15);
+        const isotherm::Real e = 8.31446261815324*298.15*std::log(1.0/x);
+        EXPECT_NEAR(q, 2.7*std::exp(-0.000001*e*e), 1e-13);
+    }
+}
+
+/** @brief Saturation: epsilon = 0 at x = 1 gives q = q_s and a zero slope; x > 1 is rejected. */
+TEST(DubininRadushkevichModel, SaturationLimit) {
+    const Model model{2.7, 0.000001};
+    EXPECT_DOUBLE_EQ(isotherm::evaluate(model, 1.0, 298.15), 2.7);
+    EXPECT_DOUBLE_EQ(isotherm::derivative(model, 1.0, 298.15), 0.0);
+    EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, 1.01, 298.15)), isotherm::isotherm_error);
+}
+
+/** @brief DubininAstakhov with n = 2 and D = beta (RT)^2 reproduces the classical equation. */
+TEST(DubininRadushkevichModel, DubininAstakhovWithExponentTwo) {
+    constexpr isotherm::Real beta = 0.000001, temperature = 298.15;
+    const isotherm::Real rt = isotherm::molar_gas_constant() * temperature;
+    const Model dr{2.7, beta};
+    const isotherm::models::DubininAstakhov da{2.7, beta * rt * rt, 2.0};
+    for (const isotherm::Real x : {1e-3, 0.05, 0.3, 0.8, 0.999}) {
+        EXPECT_NEAR(isotherm::evaluate(dr, x, temperature), isotherm::evaluate(da, x),
+                    1e-13 * isotherm::evaluate(da, x));
+        EXPECT_NEAR(isotherm::derivative(dr, x, temperature), isotherm::derivative(da, x),
+                    1e-12 * isotherm::derivative(da, x) + 1e-300);
+    }
 }
 }

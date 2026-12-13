@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : FritzSchlunderV.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : FritzSchlunderV mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -34,6 +34,14 @@ public:
         require_positive(k2_, "K2");
         require_positive(k3_, "K3");
         require_positive(k4_, "K4");
+        // dq/dC = (q/C)(K3 - K4 v/(K1 + v)) tends to (q/C)(K3 - K4): the uptake
+        // decreases at large concentration unless K4 <= K3. Only the ratios
+        // q_max/K1 and K2/K1 affect q, so the five parameters are not all
+        // independent in a fit.
+        if (k4_ > k3_) {
+            throw isotherm_error(error_code::outside_domain,
+                                 "FritzSchlunderV requires K4 <= K3 for an increasing isotherm");
+        }
         
     }
 

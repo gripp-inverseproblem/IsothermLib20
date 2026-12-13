@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : FritzSchlunder.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -74,9 +74,9 @@ C++20 usage
 
    #include <isotherm/isotherm.hpp>
 
-   const isotherm::models::FritzSchlunder model{0.9, 0.65, 1.15};
-   const isotherm::Real uptake = isotherm::evaluate(model, 0.8);   // 0.2758947
-   const isotherm::Real slope = isotherm::derivative(model, 0.8);  // 0.18207201
+   const isotherm::models::FritzSchlunder model{0.9, 0.65, 0.85};
+   const isotherm::Real uptake = isotherm::evaluate(model, 0.8);   // 0.26827058
+   const isotherm::Real slope = isotherm::derivative(model, 0.8);  // 0.21369213
 
 .. raw:: html
 
@@ -93,7 +93,7 @@ Fritz–Schlunder isotherm plot
    :width: 95%
    :alt: Uptake curve computed with the compiled C++20 FritzSchlunder implementation.
 
-   Fritz–Schlunder uptake for :math:`Q=0.9`, :math:`K=0.65`, :math:`m=1.15`.
+   Fritz–Schlunder uptake for :math:`Q=0.9`, :math:`K=0.65`, :math:`m=0.85`.
 
 Concentration derivative
 ------------------------
@@ -103,7 +103,7 @@ Concentration derivative
    :alt: Analytical slope from the compiled C++20 FritzSchlunder model.
 
    Concentration derivative of Fritz–Schlunder uptake for :math:`Q=0.9`, :math:`K=0.65`,
-   :math:`m=1.15`.
+   :math:`m=0.85`.
 
 Numerical sensitivity
 ---------------------

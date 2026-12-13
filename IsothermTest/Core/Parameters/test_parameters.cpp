@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_parameters.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Read and replace access to the parameters of every model.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -72,6 +72,7 @@ void check_parameter_api(const Model& model) {
 ISOTHERM_PARAMETER_TEST(Henry, 2.5)
 ISOTHERM_PARAMETER_TEST(AntiLangmuir, 1.6, 0.12)
 ISOTHERM_PARAMETER_TEST(DubininRadushkevich, 2.7, 1.0e-6)
+ISOTHERM_PARAMETER_TEST(DubininRadushkevichLiquid, 2.7, 1.0e-6)
 ISOTHERM_PARAMETER_TEST(Elovich, 2.4, 0.8)
 ISOTHERM_PARAMETER_TEST(Freundlich, 1.4, 2.0)
 ISOTHERM_PARAMETER_TEST(Halsey, 3.0, 2.3)
@@ -89,7 +90,7 @@ ISOTHERM_PARAMETER_TEST(FloryHuggins, 4.2, 0.55, 1.4)
 ISOTHERM_PARAMETER_TEST(FloryHugginsVST, 4.2, 1.3, 0.35)
 ISOTHERM_PARAMETER_TEST(FowlerGuggenheim, 5.0, 0.8, 900.0)
 ISOTHERM_PARAMETER_TEST(FrenkelHalseyHill, 2.4, 1.2, 2.5)
-ISOTHERM_PARAMETER_TEST(FritzSchlunder, 0.9, 0.65, 1.15)
+ISOTHERM_PARAMETER_TEST(FritzSchlunder, 0.9, 0.65, 0.85)
 ISOTHERM_PARAMETER_TEST(Frumkin, 4.1, 0.7, 1.0)
 ISOTHERM_PARAMETER_TEST(GAB, 3.4, 1.8, 0.72)
 ISOTHERM_PARAMETER_TEST(Henderson, 0.015, 1.7, 0.65)
@@ -97,17 +98,17 @@ ISOTHERM_PARAMETER_TEST(Hill, 5.0, 1.2, 1.4)
 ISOTHERM_PARAMETER_TEST(HillDeBoer, 5.0, 0.8, 900.0)
 ISOTHERM_PARAMETER_TEST(HollKrich, 5.0, 0.65, 1.3)
 ISOTHERM_PARAMETER_TEST(Jossens, 5.0, 0.65, 1.15)
-ISOTHERM_PARAMETER_TEST(Khan, 5.0, 0.65, 1.15)
+ISOTHERM_PARAMETER_TEST(Khan, 5.0, 0.65, 0.85)
 ISOTHERM_PARAMETER_TEST(Kiselev, 5.0, 0.8, 0.6)
 ISOTHERM_PARAMETER_TEST(KobleCorrigan, 5.0, 0.65, 1.3)
 ISOTHERM_PARAMETER_TEST(LangmuirFreundlich, 5.0, 0.65, 1.3)
 ISOTHERM_PARAMETER_TEST(MacMillanTeller, 5.0, 0.7, 8.0)
 ISOTHERM_PARAMETER_TEST(OBrienMyers, 4.5, 0.7, 0.5)
 ISOTHERM_PARAMETER_TEST(Quadratic, 4.0, 0.8, 0.16)
-ISOTHERM_PARAMETER_TEST(RadkePrausnitsI, 5.0, 0.65, 1.15)
-ISOTHERM_PARAMETER_TEST(RadkePrausnitsII, 5.0, 0.65, 1.15)
+ISOTHERM_PARAMETER_TEST(RadkePrausnitsI, 5.0, 0.65, 0.85)
+ISOTHERM_PARAMETER_TEST(RadkePrausnitsII, 5.0, 0.65, 0.85)
 ISOTHERM_PARAMETER_TEST(RadkePrausnitsIII, 5.0, 0.65, 1.3)
-ISOTHERM_PARAMETER_TEST(RedlichPeterson, 5.0, 0.65, 1.15)
+ISOTHERM_PARAMETER_TEST(RedlichPeterson, 5.0, 0.65, 0.85)
 ISOTHERM_PARAMETER_TEST(Sips, 5.0, 0.65, 1.3)
 ISOTHERM_PARAMETER_TEST(Toth, 5.0, 0.65, 1.3)
 ISOTHERM_PARAMETER_TEST(Unilan, 5.0, 0.65, 0.7)
@@ -123,7 +124,7 @@ ISOTHERM_PARAMETER_TEST(Smith, 0.3, 0.002, 0.1, 0.4)
 ISOTHERM_PARAMETER_TEST(Virial, 1.0, 0.25, 0.045, 0.01)
 ISOTHERM_PARAMETER_TEST(WeberVanVliet, 2.0, 0.7, 0.6, 0.8)
 ISOTHERM_PARAMETER_TEST(WilsonVST, 4.0, 1.2, 0.9, 1.1)
-ISOTHERM_PARAMETER_TEST(FritzSchlunderV, 6.05758, 0.217337, 0.0885359, 0.0169304, 0.0746286)
+ISOTHERM_PARAMETER_TEST(FritzSchlunderV, 6.05758, 0.217337, 0.0885359, 0.0746286, 0.0169304)
 ISOTHERM_PARAMETER_TEST(TripleSiteLangmuir, 1.5, 0.9, 2.1, 0.3, 0.7, 0.08)
 
 TEST(ParameterAccess, ReplacementChangesTheModel) {

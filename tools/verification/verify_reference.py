@@ -2,7 +2,7 @@
 #==============================================================================
 # Name        : verify_reference.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.1
+# Version     : 2.1.0
 # Description : Independent 160-digit reference and point-by-point comparison.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -45,33 +45,35 @@ EXPL = {
     "Henry": (lambda x: L(1.25) * x, POS),
     "AntiLangmuir": (lambda x: L(1.6) * x / (1 - L(0.12) * x), bounded(1 / 0.12)),
     "Freundlich": (lambda x: L(1.4) * x ** (1 / L(2.0)), POS),
-    "Halsey": (lambda x: (L(3.0) / x) ** (1 / L(2.3)), POS),
+    "Halsey": (lambda x: (L(3.0) / (-log(x))) ** (1 / L(2.3)), bounded(1.0)),
     "HarkinJura": (lambda x: sqrt(L(1.7) / (L(1.2) - log10(x))), bounded(10 ** 1.2)),
     "Jovanovic": (lambda x: L(2.5) * (1 - exp(-L(0.35) * x)), POS),
     "Langmuir": (lambda x: L(1.87902) * L(0.698076) * x / (1 + L(0.698076) * x), POS),
     "Aranovich": (lambda x: L(3.5) * L(0.8) * x / ((1 + L(0.8) * x) * (1 - x) ** L(0.5)), bounded(1.0)),
     "BingelWalton": (lambda x: L(4) * (1 - exp(-(L(0.35) + L(0.8)) * x)) /
                      (1 + (L(0.8) / L(0.35)) * exp(-(L(0.35) + L(0.8)) * x)), POS),
+    "BingelWaltonNegativeB": (lambda x: L(4) * (1 - exp(-(L(0.35) + L(-0.2)) * x)) /
+                              (1 + (L(-0.2) / L(0.35)) * exp(-(L(0.35) + L(-0.2)) * x)), POS),
     "BrouersSotolongo": (lambda x: L(5) * (1 - exp(-L(0.65) * x ** L(1.3))), POS),
     "BrunauerEmmettTeller": (lambda x: L(5) * L(2) * x / ((L(8) - x) * (1 + (L(2) - 1) * x / L(8))), bounded(8.0)),
     "DubininAstakhov": (lambda x: L(4.8) * exp(-L(0.3) * (-log(x)) ** L(2)), bounded(1.0)),
     "FrenkelHalseyHill": (lambda x: L(2.4) * log(L(1.2) / x) ** (-1 / L(2.5)), bounded(1.2)),
-    "FritzSchlunder": (lambda x: L(0.9) * L(0.65) * x / (1 + L(0.9) * x ** L(1.15)), POS),
+    "FritzSchlunder": (lambda x: L(0.9) * L(0.65) * x / (1 + L(0.9) * x ** L(0.85)), POS),
     "GAB": (lambda x: L(3.4) * L(1.8) * L(0.72) * x /
             ((1 - L(0.72) * x) * (1 - L(0.72) * x + L(1.8) * L(0.72) * x)), bounded(1.0)),
     "Hill": (lambda x: L(5) * x ** L(1.4) / (L(1.2) + x ** L(1.4)), POS),
     "HollKrich": (lambda x: L(5) * L(0.65) * x ** L(1.3) / (1 + L(0.65) * x ** L(1.3)), POS),
-    "Khan": (lambda x: L(5) * L(0.65) * x / (1 + L(0.65) * x) ** L(1.15), POS),
+    "Khan": (lambda x: L(5) * L(0.65) * x / (1 + L(0.65) * x) ** L(0.85), POS),
     "KobleCorrigan": (lambda x: L(5) * x ** L(1.3) / (1 + L(0.65) * x ** L(1.3)), POS),
     "LangmuirFreundlich": (lambda x: L(5) * L(0.65) * x ** L(1.3) / (1 + L(0.65) * x ** L(1.3)), POS),
     "MacMillanTeller": (lambda x: L(5) * (L(0.7) / log(L(8) / x)) ** (1 / mpf(3)), bounded(8.0)),
     "OBrienMyers": (lambda x: L(4.5) * (L(0.7) * x / (1 + L(0.7) * x) + L(0.5) ** 2 * L(0.7) * x *
                     (1 - L(0.7) * x) / (2 * (1 + L(0.7) * x) ** 3)), POS),
     "Quadratic": (lambda x: L(4) * x * (L(0.8) + 2 * L(0.16) * x) / (1 + L(0.8) * x + L(0.16) * x ** 2), POS),
-    "RadkePrausnitsI": (lambda x: L(5) * L(0.65) * x / (1 + L(0.65) * x) ** L(1.15), POS),
-    "RadkePrausnitsII": (lambda x: L(5) * L(0.65) * x / (1 + L(0.65) * x ** L(1.15)), POS),
+    "RadkePrausnitsI": (lambda x: L(5) * L(0.65) * x / (1 + L(0.65) * x) ** L(0.85), POS),
+    "RadkePrausnitsII": (lambda x: L(5) * L(0.65) * x / (1 + L(0.65) * x ** L(0.85)), POS),
     "RadkePrausnitsIII": (lambda x: L(5) * L(0.65) * x ** L(1.3) / (1 + L(0.65) * x ** (L(1.3) - 1)), POS),
-    "RedlichPeterson": (lambda x: L(5) * x / (1 + L(0.65) * x ** L(1.15)), POS),
+    "RedlichPeterson": (lambda x: L(5) * x / (1 + L(0.65) * x ** L(0.85)), POS),
     "Sips": (lambda x: L(5) * (L(0.65) * x) ** (1 / L(1.3)) / (1 + (L(0.65) * x) ** (1 / L(1.3))), POS),
     "Toth": (lambda x: L(5) * x / (1 / L(0.65) + x ** L(1.3)) ** (1 / L(1.3)), POS),
     "Unilan": (lambda x: L(5) / (2 * L(0.7)) * log((1 + L(0.65) * x * exp(L(0.7))) /
@@ -87,7 +89,7 @@ EXPL = {
     "JensenSeaton": (lambda x: L(1.4) * x * (1 + (L(1.4) * x / (L(3) * (1 + L(0.18) * x))) ** L(1.4)) ** (-1 / L(1.4)), POS),
     "MarczewskiJaroniec": (lambda x: L(4.99159) * ((L(0.240965) * x) ** L(0.0686414) /
                            (1 + (L(0.240965) * x) ** L(0.0686414))) ** (L(0.0818727) / L(0.0686414)), POS),
-    "FritzSchlunderV": (lambda x: L(6.05758) * x ** L(0.0169304) / (L(0.217337) + L(0.0885359) * x ** L(0.0746286)), POS),
+    "FritzSchlunderV": (lambda x: L(6.05758) * x ** L(0.0746286) / (L(0.217337) + L(0.0885359) * x ** L(0.0169304)), POS),
     "TripleSiteLangmuir": (lambda x: sum(qi * ki * x / (1 + ki * x) for qi, ki in
                            ((L(1.5), L(0.9)), (L(2.1), L(0.3)), (L(0.7), L(0.08)))), POS),
     # Temperature is the independent variable (water activity is stored).
@@ -97,7 +99,8 @@ EXPL = {
 
 # Thermal explicit models: f(x, T)
 THERMAL_EXPL = {
-    "DubininRadushkevich": (lambda x, t: L(2.7) * exp(-L(1e-6) * (R * t * log(1 + 1 / x)) ** 2), POS),
+    "DubininRadushkevich": (lambda x, t: L(2.7) * exp(-L(1e-6) * (R * t * log(1 / x)) ** 2), bounded(1.0) + ["1.0"]),
+    "DubininRadushkevichLiquid": (lambda x, t: L(2.7) * exp(-L(1e-6) * (R * t * log(1 + 1 / x)) ** 2), POS),
     "Temkin": (lambda x, t: R * t / L(1800.0) * log(L(4.0) * x),
                [repr(0.25 * f) for f in (1.001, 1.01, 1.1, 2, 10, 1e2, 1e3, 1e6, 1e9)]),
     "Oswin": (lambda x, t: (L(2.0) + L(-0.002) * t) * (x / (1 - x)) ** (1 / (L(1.7) + L(0.001) * t)), bounded(1.0)),
@@ -123,6 +126,15 @@ IMPL = {
     "HillDeBoer": (lambda th, t: th / (L(0.8) * (1 - th)) * exp(th / (1 - th) - L(900) * th / (R * t)),
                    lambda th: L(5) * th, "theta", POS),
     "Kiselev": (lambda th, t: th / (L(0.8) * (1 + L(0.6) * th) * (1 - th)), lambda th: L(5) * th, "theta", POS),
+    # Parameter sets admitted by the domains of version 2.1.0.
+    "FrumkinRepulsive": (lambda th, t: th / (L(0.7) * (1 - th)) * exp(L(1.5) * th), lambda th: L(4.1) * th, "theta", POS),
+    "FowlerGuggenheimAttractive": (lambda th, t: th / ((1 - th) * L(0.8)) * exp(L(-6000) * th / (R * t)),
+                                   lambda th: L(5) * th, "theta", POS),
+    "HillDeBoerStrong": (lambda th, t: th / (L(0.8) * (1 - th)) * exp(th / (1 - th) - L(14000) * th / (R * t)),
+                         lambda th: L(5) * th, "theta", POS),
+    "KiselevNoAssociation": (lambda th, t: th / (L(0.8) * (1 - th)), lambda th: L(5) * th, "theta", POS),
+    "VirialSigned": (lambda lq, t: exp(lq) * exp(L(-0.3) * exp(lq) + L(0.05) * exp(2 * lq) + L(0.01) * exp(3 * lq)),
+                     lambda lq: exp(lq), "logq", POS),
     "Jossens": (lambda lq, t: exp(lq) / L(5) * exp(L(0.65) * exp(L(1.15) * lq)), lambda lq: exp(lq), "logq", POS),
     "Virial": (lambda lq, t: exp(lq) / L(1) * exp(L(0.25) * exp(lq) + L(0.045) * exp(2 * lq) + L(0.01) * exp(3 * lq)),
                lambda lq: exp(lq), "logq", POS),
@@ -141,7 +153,8 @@ def wilson_x(th, t):
 
 IMPL["WilsonVST"] = (wilson_x, lambda th: L(4) * th, "theta", POS)
 
-THERMAL = {"DubininRadushkevich", "Temkin", "Oswin", "FowlerGuggenheim", "HillDeBoer"}
+THERMAL = {"DubininRadushkevich", "DubininRadushkevichLiquid", "Temkin", "Oswin", "FowlerGuggenheim",
+           "HillDeBoer", "FowlerGuggenheimAttractive", "HillDeBoerStrong"}
 
 
 def solve(xfun, x, t, kind):
