@@ -10,11 +10,11 @@
 # SPDX-License-Identifier: MIT
 #==============================================================================
 
-"""Independent 50-digit reference for Isotherm++ uptake and dq/dx.
+"""Independent 160-digit reference for Isotherm++ uptake and dq/dx.
 
 Every model is written from the equation printed in the scientific manual,
 not from the C++ source. Explicit models are evaluated directly and
-differentiated numerically in 50-digit arithmetic (mpmath.diff). Implicit
+differentiated numerically in 160-digit arithmetic (mpmath.diff). Implicit
 models are solved by bisection on a logistic or logarithmic variable and
 polished by Newton iterations; their derivative is (dq/dv)/(dx/dv), with
 dx/dv obtained by mpmath.diff of the explicit inverse relation x(v).
