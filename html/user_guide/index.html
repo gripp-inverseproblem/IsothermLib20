@@ -41,6 +41,7 @@
     <script src="../_static/documentation_options.js?v=4217084a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external_links.js?v=22565783"></script>
@@ -369,6 +370,26 @@ and links <code class="docutils literal notranslate"><span class="pre">Isotherm:
 reference and the accompanying runnable examples. The independent GoogleTest
 suites verify the principal identities and domains of both models.</p>
 </section>
+<section id="derivative-at-zero-concentration">
+<h2>Derivative at zero concentration</h2>
+<p>Transport calculations often start from a clean adsorbent, so the derivative
+is frequently requested at <span class="math notranslate nohighlight">\(x=0\)</span>. Every model applies the same rule:
+<code class="docutils literal notranslate"><span class="pre">derivative(model,</span> <span class="pre">0)</span></code> returns the right derivative when it is finite and
+throws <code class="docutils literal notranslate"><span class="pre">isotherm_error</span></code> with <code class="docutils literal notranslate"><span class="pre">error_code::outside_domain</span></code> when it is
+unbounded, so that a real singularity is never replaced by a number. For
+Langmuir-type models the finite value is the Henry slope; for uptakes that
+behave as <span class="math notranslate nohighlight">\(c\,x^e\)</span> near zero it is 0 for <span class="math notranslate nohighlight">\(e&gt;1\)</span> and <span class="math notranslate nohighlight">\(c\)</span> for
+<span class="math notranslate nohighlight">\(e=1\)</span>.</p>
+<p>The derivative is unbounded at zero, and therefore rejected, for Freundlich
+with <span class="math notranslate nohighlight">\(n&gt;1\)</span>, Halsey, Harkins–Jura, Frenkel–Halsey–Hill and MacMillan–Teller,
+and for power-law forms whose exponent at low concentration is below one
+(Sips, Hill, Langmuir–Freundlich, Holl–Krich, Koble–Corrigan,
+Brouers–Sotolongo, Baudu, Fritz–Schlünder IV and V, Marczewski–Jaroniec with
+<span class="math notranslate nohighlight">\(K_3&lt;1\)</span>, Oswin with <span class="math notranslate nohighlight">\(C+DT&gt;1\)</span> and Weber–Van Vliet with <span class="math notranslate nohighlight">\(K_4&gt;1\)</span>).
+Temkin is not defined at zero, and Henderson and Smith take temperature as the
+independent variable. The test suite checks each finite value against the
+limit of <span class="math notranslate nohighlight">\(q(x)/x\)</span>.</p>
+</section>
 <section id="building-the-manuals">
 <h2>Building the manuals</h2>
 <p>Activate the WSL virtual environment where you installed Sphinx and run:</p>
@@ -432,6 +453,7 @@ suites verify the principal identities and domains of both models.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-the-c-20-interface">Installing the C++20 interface</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivative-at-zero-concentration">Derivative at zero concentration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-the-manuals">Building the manuals</a></li>
 </ul>
   </nav></div>

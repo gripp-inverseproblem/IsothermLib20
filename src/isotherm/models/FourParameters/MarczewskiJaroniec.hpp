@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : MarczewskiJaroniec.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Legacy Marczewski–Jaroniec heterogeneous-surface equation.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -33,9 +33,11 @@ public:
         require_positive(k1_, "MarczewskiJaroniec K1");
         require_positive(k2_, "MarczewskiJaroniec K2");
         require_positive(k3_, "MarczewskiJaroniec K3");
-        if (k3_ >= 1.0) {
+        // Heterogeneity exponents of the generalised Langmuir form: 0 < n, m <= 1
+        // (K2 = n, K3 = m). m = 1 gives Toth, m = n = 1 gives Langmuir.
+        if (k2_ > 1.0 || k3_ > 1.0) {
             throw isotherm_error(error_code::outside_domain,
-                                 "MarczewskiJaroniec requires K3 < 1");
+                                 "MarczewskiJaroniec requires 0 < K2, K3 <= 1");
         }
     }
 
@@ -47,7 +49,13 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
+        if (x == 0.0) {
+            // q ~ q_max (K1 C)^K3 near zero.
+            if (k3_ == 1.0) return qmax_ * k1_;
+            throw isotherm_error(error_code::outside_domain,
+                                 "MarczewskiJaroniec derivative is unbounded at zero when K3 < 1");
+        }
         const Real z = std::pow(k1_ * x, k2_);
         return evaluate(x) * k3_ / (x * (1.0 + z));
     }

@@ -502,9 +502,13 @@ independently calculated centred difference.</p>
 <p>For numerical stability the implemented heterogeneity spread is restricted
 to <span class="math notranslate nohighlight">\(a\leq 50\)</span>, avoiding unsafe intermediate exponentials. This is an
 explicit implementation restriction, not a physical upper bound.</p>
+<p>The heterogeneity parameter <span class="math notranslate nohighlight">\(a\)</span> may be zero, which gives the Langmuir
+isotherm; the uptake is evaluated as
+<span class="math notranslate nohighlight">\(\ln[(1+ue^{a})/(1+ue^{-a})]=\operatorname{log1p}[2u\sinh a/(1+ue^{-a})]\)</span>,
+which has no cancellation for small <span class="math notranslate nohighlight">\(a\)</span>.</p>
 <p>The implementation requires the following admissible parameter and input domain:</p>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K&gt;0,\quad a&gt;0,\quad a\leq 50,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad K&gt;0,\quad 0\leq a\leq 50,\quad C_e\geq0.\]</div>
 </section>
 <section id="c-20-usage">
 <h2>C++20 usage</h2>
@@ -559,7 +563,7 @@ versus equilibrium concentration.</span></p>
 <section id="validation-and-limitations">
 <h2>Validation and limitations</h2>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K&gt;0,\quad a&gt;0,\quad a\leq 50,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad K&gt;0,\quad 0\leq a\leq 50,\quad C_e\geq0.\]</div>
 </section>
 </section>
 

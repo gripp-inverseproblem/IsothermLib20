@@ -50,6 +50,13 @@ statistical agreement does not alone establish mechanistic validity.
 Mathematical formulation
 ------------------------
 
+.. note::
+
+   The uptake appears in a variable exponent, :math:`q^{K_2q^{K_3}+K_4}`, so the
+   equation is not invariant under a change of the units of :math:`q`. The
+   coefficients are tied to the units used in the fit, which must be reported
+   with them.
+
 .. math::
 
    c_e=K_1 q_e^{K_2q_e^{K_3}+K_4}

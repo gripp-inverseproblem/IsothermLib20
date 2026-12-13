@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : TripleSiteLangmuir.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : TripleSiteLangmuir mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -48,7 +48,8 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "independent variable for derivative");
+        require_nonnegative(x, "independent variable for derivative");
+        if (x == 0.0) return q1_ * k1_ + q2_ * k2_ + q3_ * k3_;
         
         return q1_ * k1_ / std::pow(1.0 + k1_ * x, 2.0)
              + q2_ * k2_ / std::pow(1.0 + k2_ * x, 2.0)

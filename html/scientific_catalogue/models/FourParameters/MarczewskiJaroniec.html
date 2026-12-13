@@ -467,13 +467,19 @@ convention and admissible parameter ranges must be compared first.</p>
 <p>The four independently adjustable parameters are <code class="docutils literal notranslate"><span class="pre">q_max</span></code>,
 <code class="docutils literal notranslate"><span class="pre">K1</span></code>, <code class="docutils literal notranslate"><span class="pre">K2</span></code> and <code class="docutils literal notranslate"><span class="pre">K3</span></code>.
 No temperature parameter is required by this implementation.</p>
-<p>All parameters are strictly positive and 0 &lt; K3 &lt; 1. The model is saturating and approaches q_max as concentration tends to infinity.</p>
+<p>All parameters are strictly positive, and the heterogeneity exponents satisfy
+<span class="math notranslate nohighlight">\(0&lt;K_2\leq1\)</span> and <span class="math notranslate nohighlight">\(0&lt;K_3\leq1\)</span>, the range given for the generalised
+Langmuir form. <span class="math notranslate nohighlight">\(K_3=1\)</span> gives the Tóth isotherm and <span class="math notranslate nohighlight">\(K_2=K_3=1\)</span> the
+Langmuir isotherm. The model is saturating and approaches <span class="math notranslate nohighlight">\(q_{\max}\)</span> as
+concentration tends to infinity. The derivative at <span class="math notranslate nohighlight">\(C_e=0\)</span> is
+<span class="math notranslate nohighlight">\(q_{\max}K_1\)</span> for <span class="math notranslate nohighlight">\(K_3=1\)</span> and unbounded for <span class="math notranslate nohighlight">\(K_3&lt;1\)</span>, in which
+case it is rejected.</p>
 <p>Finite and non-negative concentrations are accepted. The response at zero
 concentration is defined by its continuous zero limit. The derivative is
 analytical and is evaluated only for strictly positive concentration.</p>
 <p>Parameter and concentration restrictions:</p>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad K_{2}&gt;0,\quad K_{3}&gt;0,\quad 0&lt;K_3&lt;1,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad 0&lt;K_{2}\leq1,\quad 0&lt;K_{3}\leq1,\quad C_e\geq0.\]</div>
 </section>
 <section id="c-20-usage">
 <h2>C++20 usage</h2>
@@ -529,7 +535,7 @@ analytical and is evaluated only for strictly positive concentration.</p>
 <section id="validation-and-limitations">
 <h2>Validation and limitations</h2>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad K_{2}&gt;0,\quad K_{3}&gt;0,\quad 0&lt;K_3&lt;1,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad K_{1}&gt;0,\quad 0&lt;K_{2}\leq1,\quad 0&lt;K_{3}\leq1,\quad C_e\geq0.\]</div>
 </section>
 </section>
 

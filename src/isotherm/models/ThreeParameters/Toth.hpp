@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : Toth.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Toth heterogeneous-surface model in the legacy parameter convention.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -41,7 +41,8 @@ public:
         return q * x / std::pow(1.0 / k + std::pow(x, n), 1.0 / n);
     }
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
+        if (x == 0.0) return a_ * std::pow(b_, 1.0 / c_);
         const Real q = a_, k = b_, n = c_;
         return q / k / std::pow(1.0 / k + std::pow(x, n), 1.0 + 1.0 / n);
     }

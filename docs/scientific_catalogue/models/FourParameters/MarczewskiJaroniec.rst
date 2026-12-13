@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : MarczewskiJaroniec.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Scientifically annotated four-parameter model equation and implementation.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -58,7 +58,13 @@ The four independently adjustable parameters are ``q_max``,
 ``K1``, ``K2`` and ``K3``.
 No temperature parameter is required by this implementation.
 
-All parameters are strictly positive and 0 < K3 < 1. The model is saturating and approaches q_max as concentration tends to infinity.
+All parameters are strictly positive, and the heterogeneity exponents satisfy
+:math:`0<K_2\leq1` and :math:`0<K_3\leq1`, the range given for the generalised
+Langmuir form. :math:`K_3=1` gives the Tóth isotherm and :math:`K_2=K_3=1` the
+Langmuir isotherm. The model is saturating and approaches :math:`q_{\max}` as
+concentration tends to infinity. The derivative at :math:`C_e=0` is
+:math:`q_{\max}K_1` for :math:`K_3=1` and unbounded for :math:`K_3<1`, in which
+case it is rejected.
 
 Finite and non-negative concentrations are accepted. The response at zero
 concentration is defined by its continuous zero limit. The derivative is
@@ -68,7 +74,7 @@ Parameter and concentration restrictions:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad K_{3}>0,\quad 0<K_3<1,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad 0<K_{2}\leq1,\quad 0<K_{3}\leq1,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -133,4 +139,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad K_{2}>0,\quad K_{3}>0,\quad 0<K_3<1,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K_{1}>0,\quad 0<K_{2}\leq1,\quad 0<K_{3}\leq1,\quad C_e\geq0.

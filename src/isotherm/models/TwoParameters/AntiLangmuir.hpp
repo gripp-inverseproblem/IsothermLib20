@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : AntiLangmuir.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : AntiLangmuir mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -30,7 +30,7 @@ class AntiLangmuir final {
 public:
     AntiLangmuir(Real p1, Real p2) : h_(p1), b_(p2) {
         require_positive(h_, "H");
-        require_positive(b_, "b");
+        require_nonnegative(b_, "b"); // b = 0 gives Henry
         
     }
 

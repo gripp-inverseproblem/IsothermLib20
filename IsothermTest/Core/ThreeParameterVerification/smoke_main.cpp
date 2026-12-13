@@ -43,7 +43,7 @@ int main() {
     check("MacMillanTeller", isotherm::evaluate(isotherm::models::MacMillanTeller{5.0, 0.7, 8.0}, 0.8), 3.3619980311644495);
     check("RadkePrausnitsI", isotherm::evaluate(isotherm::models::RadkePrausnitsI{5.0, 0.65, 0.85}, 0.8), 1.8214040512468947);
     check("RadkePrausnitsII", isotherm::evaluate(isotherm::models::RadkePrausnitsII{5.0, 0.65, 0.85}, 0.8), 1.6908372241765280);
-    check("RadkePrausnitsIII", isotherm::evaluate(isotherm::models::RadkePrausnitsIII{5.0, 0.65, 1.3}, 0.8), 1.5123008808764822);
+    check("RadkePrausnitsIII", isotherm::evaluate(isotherm::models::RadkePrausnitsIII{5.0, 0.65, 0.7}, 0.8), 1.6401214608165461);
     check("RedlichPeterson", isotherm::evaluate(isotherm::models::RedlichPeterson{5.0, 0.65, 0.85}, 0.8), 2.6012880371946585);
     check("Sips", isotherm::evaluate(isotherm::models::Sips{5.0, 0.65, 1.3}, 0.8), 1.8841556803417239);
     check("Toth", isotherm::evaluate(isotherm::models::Toth{5.0, 0.65, 1.3}, 0.8), 2.1171470751873813);

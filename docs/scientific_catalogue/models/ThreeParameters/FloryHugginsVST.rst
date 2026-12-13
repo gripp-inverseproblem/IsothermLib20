@@ -38,7 +38,12 @@ Mathematical formulation
 The 3 adjustable parameters are: ``q_max``, ``K_H``, ``alpha``.
 The independent variable is ``concentration``.
 
-Positive q_max, K_H and alpha. The implicit forward relation is monotone for alpha>0; bisection returns the unique theta in (0,1).
+Positive :math:`q_{\max}` and :math:`K_H`. The parameter :math:`\alpha` is the
+ratio of the sizes of adsorbate and vacancy minus one, so :math:`\alpha>-1`;
+:math:`\alpha=0` gives the Langmuir isotherm. The logarithm of the forward
+relation has slope :math:`1/[\theta(1-\theta)]+\alpha^2/(1+\alpha\theta)^2>0` for
+every :math:`\alpha>-1`, and bisection returns the unique :math:`\theta` in
+:math:`(0,1)`.
 
 FH-VST is not equivalent to the coverage-only FloryHuggins model; the activity coefficient is part of vacancy solution theory.
 
@@ -46,7 +51,7 @@ The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K_{\mathrm{H}}>0,\quad \alpha>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K_{\mathrm{H}}>0,\quad \alpha>-1,\quad C_e\geq0.
 
 At :math:`C_e=0` the derivative is the limit of :math:`q/C_e`, :math:`K_H`, which
 the implementation returns instead of rejecting the point.
@@ -112,4 +117,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K_{\mathrm{H}}>0,\quad \alpha>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K_{\mathrm{H}}>0,\quad \alpha>-1,\quad C_e\geq0.

@@ -459,28 +459,32 @@ constant</em>, <em>Journal of Environmental Management</em>, <strong>325</strong
 nonlinear forms and errors in the dimensional interpretation of adsorption
 equilibrium constants.</p>
 <p>The implemented form III is
-<span class="math notranslate nohighlight">\(q_e=q_{\max}KC_e^n/(1+KC_e^{n-1})\)</span>. For <span class="math notranslate nohighlight">\(0&lt;n&lt;1\)</span>, its
-low-concentration limit is <span class="math notranslate nohighlight">\(q_e\sim q_{\max}C_e\)</span> (Henry law),
+<span class="math notranslate nohighlight">\(q_e=AKC_e^n/(1+KC_e^{n-1})\)</span>. For <span class="math notranslate nohighlight">\(0&lt;n&lt;1\)</span>, its
+low-concentration limit is <span class="math notranslate nohighlight">\(q_e\sim AC_e\)</span> (Henry law),
 whereas the high-concentration limit is
-<span class="math notranslate nohighlight">\(q_e\sim q_{\max}KC_e^n\)</span> (Freundlich-type growth). At
+<span class="math notranslate nohighlight">\(q_e\sim AKC_e^n\)</span> (Freundlich-type growth). At
 <span class="math notranslate nohighlight">\(n=1\)</span> it is linear, not Langmuir; the Langmuir expression arises
 in the limiting case <span class="math notranslate nohighlight">\(n\to0\)</span> at positive concentration, after
 identifying the corresponding saturation capacity and affinity.
-The C++ class admits <span class="math notranslate nohighlight">\(n&gt;0\)</span>, including values above unity; in that
-range the stated Henry-to-Freundlich asymptotes do not apply. In
-particular, the illustrated case <span class="math notranslate nohighlight">\(n=1.3\)</span> does not have them.</p>
+The C++ class follows Tran et al. (2023) and accepts <span class="math notranslate nohighlight">\(0\leq n\leq 1\)</span>.
+With <span class="math notranslate nohighlight">\(n=0\)</span> the equation is a Langmuir isotherm and with <span class="math notranslate nohighlight">\(n=1\)</span> it is
+linear. For <span class="math notranslate nohighlight">\(n&gt;1\)</span> the Henry and Freundlich limits at low and high
+concentration would be interchanged, and such exponents are rejected. The
+derivative at <span class="math notranslate nohighlight">\(C_e=0\)</span> is <span class="math notranslate nohighlight">\(A\)</span> for <span class="math notranslate nohighlight">\(n&lt;1\)</span> and <span class="math notranslate nohighlight">\(AK/(1+K)\)</span>
+for <span class="math notranslate nohighlight">\(n=1\)</span>.</p>
 <p>The algebraically equivalent alternative
 <span class="math notranslate nohighlight">\(q_e=A B C_e^\beta/(A+B C_e^{\beta-1})\)</span> uses
-<span class="math notranslate nohighlight">\(q_{\max}=A\)</span>, <span class="math notranslate nohighlight">\(K=B/A\)</span> and <span class="math notranslate nohighlight">\(n=\beta\)</span>. This
-identity does not make <code class="docutils literal notranslate"><span class="pre">q_max</span></code> a saturation capacity. For dimensional
+the same <span class="math notranslate nohighlight">\(A\)</span>, with <span class="math notranslate nohighlight">\(K=B/A\)</span> and <span class="math notranslate nohighlight">\(n=\beta\)</span>. <span class="math notranslate nohighlight">\(A\)</span> is the
+Henry coefficient of the dilute limit, not a saturation capacity, which is
+why the parameter is named <code class="docutils literal notranslate"><span class="pre">A</span></code> rather than <code class="docutils literal notranslate"><span class="pre">q_max</span></code>. For dimensional
 concentration, consistency of the implemented expression requires
-<span class="math notranslate nohighlight">\([K]=[C_e]^{1-n}\)</span> and <span class="math notranslate nohighlight">\([q_{\max}]=[q_e]/[C_e]\)</span>.</p>
+<span class="math notranslate nohighlight">\([K]=[C_e]^{1-n}\)</span> and <span class="math notranslate nohighlight">\([A]=[q_e]/[C_e]\)</span>.</p>
 </section>
 <section id="mathematical-formulation">
 <h2>Mathematical formulation</h2>
 <div class="math notranslate nohighlight">
-\[q_e=\frac{q_{\max}Kc_e^n}{1+Kc_e^{n-1}}\]</div>
-<p>The three adjustable parameters are <code class="docutils literal notranslate"><span class="pre">q_max</span></code>, <code class="docutils literal notranslate"><span class="pre">K</span></code> and <code class="docutils literal notranslate"><span class="pre">n</span></code>.
+\[q_e=\frac{AKc_e^n}{1+Kc_e^{n-1}}\]</div>
+<p>The three adjustable parameters are <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">K</span></code> and <code class="docutils literal notranslate"><span class="pre">n</span></code>.
 All must be strictly positive and finite. The model accepts finite,
 non-negative equilibrium concentrations, while the derivative requires
 strictly positive concentration.</p>
@@ -488,15 +492,15 @@ strictly positive concentration.</p>
 independently calculated centred difference.</p>
 <p>The implementation requires the following admissible parameter and input domain:</p>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K&gt;0,\quad n&gt;0,\quad C_e\geq0.\]</div>
+\[A&gt;0,\quad K&gt;0,\quad 0\leq n\leq1,\quad C_e\geq0.\]</div>
 </section>
 <section id="c-20-usage">
 <h2>C++20 usage</h2>
 <div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;isotherm/isotherm.hpp&gt;</span>
 
-<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">models</span><span class="o">::</span><span class="n">RadkePrausnitsIII</span><span class="w"> </span><span class="n">model</span><span class="p">{</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.65</span><span class="p">,</span><span class="w"> </span><span class="mf">1.3</span><span class="p">};</span>
-<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">uptake</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">evaluate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">);</span><span class="w">   </span><span class="c1">// 1.5123009</span>
-<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">slope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">derivative</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">);</span><span class="w">  </span><span class="c1">// 2.2430776</span>
+<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">models</span><span class="o">::</span><span class="n">RadkePrausnitsIII</span><span class="w"> </span><span class="n">model</span><span class="p">{</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.65</span><span class="p">,</span><span class="w"> </span><span class="mf">0.7</span><span class="p">};</span>
+<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">uptake</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">evaluate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">);</span><span class="w">   </span><span class="c1">// 1.6401215</span>
+<span class="k">const</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">slope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">derivative</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="mf">0.8</span><span class="p">);</span><span class="w">  </span><span class="c1">// 1.6872936</span>
 </pre></div>
 </div>
 <div class="isotherm-source-tools" role="navigation" aria-label="RadkePrausnitsIII source code">
@@ -510,7 +514,7 @@ independently calculated centred difference.</p>
 <a class="reference internal image-reference" href="../../../_images/radke_prausnits_i_i_i_curve.svg"><img alt="Uptake curve computed with the compiled C++20 RadkePrausnitsIII implementation." src="../../../_images/radke_prausnits_i_i_i_curve.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 115 </span><span class="caption-text">Radke–Prausnitz III uptake for <span class="math notranslate nohighlight">\(q_{\max}=5\)</span>, <span class="math notranslate nohighlight">\(K=0.65\)</span>, <span class="math notranslate nohighlight">\(n=1.3\)</span>.</span></p>
+<p><span class="caption-number">Fig. 115 </span><span class="caption-text">Radke–Prausnitz III uptake for <span class="math notranslate nohighlight">\(A=5\)</span>, <span class="math notranslate nohighlight">\(K=0.65\)</span>, <span class="math notranslate nohighlight">\(n=0.7\)</span>.</span></p>
 </figcaption>
 </figure>
 </section>
@@ -520,8 +524,8 @@ independently calculated centred difference.</p>
 <a class="reference internal image-reference" href="../../../_images/radke_prausnits_i_i_i_derivative.svg"><img alt="Analytical slope from the compiled C++20 RadkePrausnitsIII model." src="../../../_images/radke_prausnits_i_i_i_derivative.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 116 </span><span class="caption-text">Concentration derivative of Radke–Prausnitz III uptake for <span class="math notranslate nohighlight">\(q_{\max}=5\)</span>,
-<span class="math notranslate nohighlight">\(K=0.65\)</span>, <span class="math notranslate nohighlight">\(n=1.3\)</span>.</span></p>
+<p><span class="caption-number">Fig. 116 </span><span class="caption-text">Concentration derivative of Radke–Prausnitz III uptake for <span class="math notranslate nohighlight">\(A=5\)</span>,
+<span class="math notranslate nohighlight">\(K=0.65\)</span>, <span class="math notranslate nohighlight">\(n=0.7\)</span>.</span></p>
 </figcaption>
 </figure>
 </section>
@@ -535,7 +539,7 @@ independently calculated centred difference.</p>
 <a class="reference internal image-reference" href="../../../_images/radke_prausnits_i_i_i_sensitivity.svg"><img alt="Comparative numerical parameter sensitivities for the RadkePrausnitsIII model." src="../../../_images/radke_prausnits_i_i_i_sensitivity.svg" style="width: 95%;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 117 </span><span class="caption-text">Scaled sensitivities <span class="math notranslate nohighlight">\(\lambda_{q_{\max}}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{n}\)</span>
+<p><span class="caption-number">Fig. 117 </span><span class="caption-text">Scaled sensitivities <span class="math notranslate nohighlight">\(\lambda_{A}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{K}\)</span>, <span class="math notranslate nohighlight">\(\lambda_{n}\)</span>
 versus equilibrium concentration.</span></p>
 </figcaption>
 </figure>
@@ -543,7 +547,7 @@ versus equilibrium concentration.</span></p>
 <section id="validation-and-limitations">
 <h2>Validation and limitations</h2>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K&gt;0,\quad n&gt;0,\quad C_e\geq0.\]</div>
+\[A&gt;0,\quad K&gt;0,\quad 0\leq n\leq1,\quad C_e\geq0.\]</div>
 </section>
 </section>
 

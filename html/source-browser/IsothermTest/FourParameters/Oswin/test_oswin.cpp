@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_oswin.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Four-parameter Oswin numerical and domain regression tests.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -92,8 +92,10 @@ TEST(OswinModel, AllParametersAffectIndependentPredictions) {
 
 TEST(OswinModel, RejectsInvalidParametersAndDomain) {
     const Oswin model{2.0, -0.002, 1.7, 0.001};
-    EXPECT_THROW((Oswin{0.0, 0.0, 2.0, 0.0}), isotherm::isotherm_error);
-    EXPECT_THROW((Oswin{2.0, 0.0, 0.0, 0.0}), isotherm::isotherm_error);
+    // A and C may take any finite value; A + B T and C + D T are checked at evaluation.
+    EXPECT_THROW(static_cast<void>(isotherm::evaluate(Oswin{0.0, 0.0, 2.0, 0.0}, 0.5, 298.15)), isotherm::isotherm_error);
+    EXPECT_THROW(static_cast<void>(isotherm::evaluate(Oswin{2.0, 0.0, 0.0, 0.0}, 0.5, 298.15)), isotherm::isotherm_error);
+    EXPECT_NO_THROW(static_cast<void>(isotherm::evaluate(Oswin{-1.0, 0.01, 2.0, 0.0}, 0.5, 298.15)));
     EXPECT_THROW((Oswin{2.0, 0.0, 2.0,
                         std::numeric_limits<Real>::infinity()}),
                  isotherm::isotherm_error);

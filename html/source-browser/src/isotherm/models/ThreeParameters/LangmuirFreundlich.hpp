@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : LangmuirFreundlich.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Langmuir–Freundlich heterogeneity law; equivalent response family to Hill, Sips and Holl–Krich under parameter mappings.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +22,7 @@
 //==============================================================================
 #include "isotherm/core/traits.hpp"
 #include "isotherm/core/type.hpp"
+#include "isotherm/core/origin.hpp"
 #include "isotherm/core/validation.hpp"
 
 namespace isotherm::models {
@@ -41,7 +42,8 @@ public:
         return q * (k * std::pow(x, n)) / (1.0 + k * std::pow(x, n));
     }
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
+        if (x == 0.0) return power_law_slope_at_zero(a_ * b_, c_, "LangmuirFreundlich");
         const Real q = a_, k = b_, n = c_;
         return q * k * n * std::pow(x, n - 1.0) / std::pow(1.0 + k * std::pow(x, n), 2.0);
     }

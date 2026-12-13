@@ -2,7 +2,7 @@
    ============================================================================
    Name        : OBrienMyers.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Scientific equation, numerical domain and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -45,7 +45,7 @@ Mathematical formulation
 The 3 adjustable parameters are: ``q_max``, ``b``, ``sigma``.
 The independent variable is ``concentration``.
 
-All parameters strictly positive and 0<sigma<1 in this implementation; sigma is a width measure, and the truncation is not justified for arbitrarily broad energy distributions.
+q_max and b strictly positive and 0 <= sigma < 1 in this implementation (sigma = 0 gives the Langmuir isotherm); sigma is a width measure, and the truncation is not justified for arbitrarily broad energy distributions.
 
 The width term is the square of sigma, not an independently fitted sigma-squared parameter.
 

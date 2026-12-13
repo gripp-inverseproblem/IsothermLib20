@@ -53,7 +53,9 @@ TEST(RedlichPetersonModel, RejectsInvalidParametersAndInputs) {
     const RedlichPeterson model{5, 0.65, 0.85};
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, -0.1)), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<isotherm::Real>::infinity())), isotherm::isotherm_error);
-    EXPECT_THROW(static_cast<void>(isotherm::derivative(model, 0.0)), isotherm::isotherm_error);
+    // At zero the derivative is the finite limit of q(x)/x.
+    EXPECT_NEAR(isotherm::derivative(model, 0.0), isotherm::evaluate(model, 1e-30) / 1e-30,
+                1e-6 * (1.0 + std::abs(isotherm::derivative(model, 0.0))));
     
 }
 TEST(RedlichPetersonModel, SpanEvaluation) {

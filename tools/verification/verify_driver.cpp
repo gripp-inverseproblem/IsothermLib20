@@ -55,6 +55,8 @@ int main() {
     r["Aranovich"] = scalar(m::Aranovich{3.5, 0.8, 0.5});
     r["BingelWalton"] = scalar(m::BingelWalton{4, 0.35, 0.8});
     r["BingelWaltonNegativeB"] = scalar(m::BingelWalton{4, 0.35, -0.2});
+    r["MarczewskiJaroniecToth"] = scalar(m::MarczewskiJaroniec{5, 0.65, 0.6, 1.0});
+    r["RadkePrausnitsIIILangmuir"] = scalar(m::RadkePrausnitsIII{5, 0.65, 0.0});
     r["BrouersSotolongo"] = scalar(m::BrouersSotolongo{5, 0.65, 1.3});
     r["BrunauerEmmettTeller"] = scalar(m::BrunauerEmmettTeller{5, 2, 8});
     r["DubininAstakhov"] = scalar(m::DubininAstakhov{4.8, 0.3, 2});
@@ -76,6 +78,7 @@ int main() {
     r["FowlerGuggenheimAttractive"] = thermal(m::FowlerGuggenheim{5, 0.8, -6000});
     r["HillDeBoerStrong"] = thermal(m::HillDeBoer{5, 0.8, 14000});
     r["KiselevNoAssociation"] = scalar(m::Kiselev{5, 0.8, 0});
+    r["FloryHugginsVSTNegativeAlpha"] = scalar(m::FloryHugginsVST{4.2, 1.3, -0.5});
     r["VirialSigned"] = scalar(m::Virial{1, -0.3, 0.05, 0.01});
     r["KobleCorrigan"] = scalar(m::KobleCorrigan{5, 0.65, 1.3});
     r["LangmuirFreundlich"] = scalar(m::LangmuirFreundlich{5, 0.65, 1.3});
@@ -84,7 +87,7 @@ int main() {
     r["Quadratic"] = scalar(m::Quadratic{4, 0.8, 0.16});
     r["RadkePrausnitsI"] = scalar(m::RadkePrausnitsI{5, 0.65, 0.85});
     r["RadkePrausnitsII"] = scalar(m::RadkePrausnitsII{5, 0.65, 0.85});
-    r["RadkePrausnitsIII"] = scalar(m::RadkePrausnitsIII{5, 0.65, 1.3});
+    r["RadkePrausnitsIII"] = scalar(m::RadkePrausnitsIII{5, 0.65, 0.7});
     r["RedlichPeterson"] = scalar(m::RedlichPeterson{5, 0.65, 0.85});
     r["Sips"] = scalar(m::Sips{5, 0.65, 1.3});
     r["Toth"] = scalar(m::Toth{5, 0.65, 1.3});

@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : Unilan.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -98,11 +98,16 @@ For numerical stability the implemented heterogeneity spread is restricted
 to :math:`a\leq 50`, avoiding unsafe intermediate exponentials. This is an
 explicit implementation restriction, not a physical upper bound.
 
+The heterogeneity parameter :math:`a` may be zero, which gives the Langmuir
+isotherm; the uptake is evaluated as
+:math:`\ln[(1+ue^{a})/(1+ue^{-a})]=\operatorname{log1p}[2u\sinh a/(1+ue^{-a})]`,
+which has no cancellation for small :math:`a`.
+
 The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad a>0,\quad a\leq 50,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K>0,\quad 0\leq a\leq 50,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -165,4 +170,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad a>0,\quad a\leq 50,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K>0,\quad 0\leq a\leq 50,\quad C_e\geq0.

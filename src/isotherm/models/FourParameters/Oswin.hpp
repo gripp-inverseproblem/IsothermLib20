@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : Oswin.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Four-parameter temperature-dependent extension of Oswin.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -42,9 +42,9 @@ class Oswin final {
 public:
     Oswin(Real a, Real b, Real c, Real d)
         : a_(a), b_(b), c_(c), d_(d) {
-        require_positive(a_, "Oswin A");
+        require_finite(a_, "Oswin A"); // A + B T > 0 is checked at each evaluation
         require_finite(b_, "Oswin B");
-        require_positive(c_, "Oswin C");
+        require_finite(c_, "Oswin C"); // C + D T > 0 is checked at each evaluation
         require_finite(d_, "Oswin D");
     }
 
@@ -64,7 +64,16 @@ public:
 
     [[nodiscard]] Real derivative(Real water_activity,
                                   Real temperature_k) const {
-        require_positive(water_activity, "water activity for derivative");
+        require_nonnegative(water_activity, "water activity for derivative");
+        if (water_activity == Real{0}) {
+            // q ~ (A + B T) a_w^(1/(C + D T)) near zero.
+            const Real exponent = Real{1} / denominator_at(temperature_k);
+            const Real amplitude = amplitude_at(temperature_k);
+            if (exponent > Real{1}) return Real{0};
+            if (exponent == Real{1}) return amplitude;
+            throw isotherm_error(error_code::outside_domain,
+                                 "Oswin derivative is unbounded at zero water activity when C + D T > 1");
+        }
         const Real value = evaluate(water_activity, temperature_k);
         const Real exponent_denom = denominator_at(temperature_k);
         return value / (exponent_denom * water_activity

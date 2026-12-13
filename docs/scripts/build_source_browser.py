@@ -50,6 +50,7 @@ BASE_FILES = (
     "src/isotherm/core/validation.hpp",
     "src/isotherm/core/evaluation.hpp",
     "src/isotherm/core/parameters.hpp",
+    "src/isotherm/core/origin.hpp",
     "src/isotherm/models/OneParameter/Henry.hpp",
     "Examples/OneParameter/Henry/main.cpp",
     "IsothermTest/OneParameter/Henry/test_henry.cpp",

@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : Oswin.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Four-parameter temperature-dependent extension of the Oswin isotherm.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -74,7 +74,7 @@ The admissible parameter and input domain is
 
 .. math::
 
-   A>0,\quad B,D\in\mathbb{R},\quad C>0,\quad
+   A,B,C,D\in\mathbb{R},\quad
    T>0\;\mathrm{K},\quad A+BT>0,\quad C+DT>0,\quad
    0\leq a_w<1.
 
@@ -165,7 +165,7 @@ Validation and limitations
 
 .. math::
 
-   A>0,\quad B,D\in\mathbb{R},\quad C>0,\quad
+   A,B,C,D\in\mathbb{R},\quad
    T>0\;\mathrm{K},\quad A+BT>0,\quad C+DT>0,\quad
    0\leq a_w<1.
 
