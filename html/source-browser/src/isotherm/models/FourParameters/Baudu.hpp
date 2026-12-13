@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : Baudu.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Legacy Baudu expression with a positive low-concentration limit.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +22,7 @@
 //==============================================================================
 #include "isotherm/core/traits.hpp"
 #include "isotherm/core/type.hpp"
+#include "isotherm/core/origin.hpp"
 #include "isotherm/core/validation.hpp"
 
 namespace isotherm::models {
@@ -48,7 +49,8 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
+        if (x == 0.0) return baudu_slope_at_zero();
         const Real z = k1_ * std::pow(x, 1.0 - k2_);
         return evaluate(x) / x * (k3_ + (1.0 - k2_) / (1.0 + z));
     }
@@ -64,6 +66,13 @@ public:
     }
 
 private:
+    // q = q_max K1 C^(1-K2+K3)/(1 + K1 C^(1-K2)). Near zero the denominator
+    // tends to 1 when 1 - K2 > 0, so q ~ q_max K1 C^(1-K2+K3); otherwise
+    // q ~ q_max C^K3 (times K1/(1+K1) when K2 = 1), with K3 < 1.
+    [[nodiscard]] Real baudu_slope_at_zero() const {
+        if (1.0 - k2_ > 0.0) return power_law_slope_at_zero(qmax_ * k1_, 1.0 - k2_ + k3_, "Baudu");
+        return power_law_slope_at_zero(qmax_, k3_, "Baudu");
+    }
     Real qmax_, k1_, k2_, k3_;
 };
 } // namespace isotherm::models

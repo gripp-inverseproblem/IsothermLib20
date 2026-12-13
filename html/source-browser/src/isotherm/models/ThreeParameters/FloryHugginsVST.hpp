@@ -31,7 +31,12 @@ public:
     FloryHugginsVST(Real p1, Real p2, Real p3) : qmax_(p1), kh_(p2), alpha_(p3) {
         require_positive(qmax_, "q_max");
         require_positive(kh_, "K_H");
-        require_positive(alpha_, "alpha");
+        // alpha is the ratio of adsorbate to vacancy size minus one, so alpha > -1;
+        // alpha = 0 gives Langmuir. d ln x / d theta > 0 for every alpha > -1.
+        require_finite(alpha_, "alpha");
+        if (!(alpha_ > -1.0)) {
+            throw isotherm_error(error_code::outside_domain, "FloryHugginsVST requires alpha > -1");
+        }
         
     }
 

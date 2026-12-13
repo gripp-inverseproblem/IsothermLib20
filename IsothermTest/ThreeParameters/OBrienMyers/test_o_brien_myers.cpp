@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_o_brien_myers.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Mathematical and domain verification for OBrienMyers.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -52,7 +52,9 @@ TEST(OBrienMyersModel, RejectsNonPhysicalInputs) {
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, -0.1)), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<isotherm::Real>::infinity())), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<isotherm::Real>::quiet_NaN())), isotherm::isotherm_error);
-    EXPECT_THROW(static_cast<void>(isotherm::derivative(model, 0.0)), isotherm::isotherm_error);
+    // At zero the derivative is the finite limit of q(x)/x.
+    EXPECT_NEAR(isotherm::derivative(model, 0.0), isotherm::evaluate(model, 1e-30) / 1e-30,
+                1e-6 * (1.0 + std::abs(isotherm::derivative(model, 0.0))));
     EXPECT_THROW((OBrienMyers{0.0, 0.7, 0.5}), isotherm::isotherm_error);
 }
 TEST(OBrienMyersModel, SpanBatchMatchesScalar) {

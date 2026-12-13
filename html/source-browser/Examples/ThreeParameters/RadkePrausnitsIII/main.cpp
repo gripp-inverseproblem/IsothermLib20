@@ -51,8 +51,8 @@ using Model = isotherm::models::RadkePrausnitsIII;
 } // namespace
 
 int main() {
-    const isotherm::models::RadkePrausnitsIII model{5, 0.65, 1.3};
-    const std::array<isotherm::Real, 3> nominal_parameters{5, 0.65, 1.3};
+    const isotherm::models::RadkePrausnitsIII model{5, 0.65, 0.7};
+    const std::array<isotherm::Real, 3> nominal_parameters{5, 0.65, 0.7};
     std::cout << "concentration,uptake,derivative,sensitivity_1,sensitivity_2,sensitivity_3\n";
     std::cout << std::setprecision(17);
     for (int index = 0; index <= 80; ++index) {

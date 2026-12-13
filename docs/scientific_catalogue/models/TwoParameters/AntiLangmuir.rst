@@ -2,7 +2,7 @@
    ============================================================================
    Name        : AntiLangmuir.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Scientific equation, numerical domain and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -49,7 +49,7 @@ The admissible parameter and input domain is
 
 .. math::
 
-   H>0,\quad b>0,\quad 0\leq C_e<\frac{1}{b}.
+   H>0,\quad b\geq0,\quad 0\leq C_e<\frac{1}{b}\ \ (b>0).
 
 Here :math:`q_e` denotes equilibrium uptake and :math:`C_e` equilibrium
 concentration. The coefficient :math:`H` has units of uptake divided by
@@ -130,7 +130,7 @@ Validation and limitations
 
 .. math::
 
-   H>0,\quad b>0,\quad 0\leq C_e<\frac{1}{b}.
+   H>0,\quad b\geq0,\quad 0\leq C_e<\frac{1}{b}\ \ (b>0).
 
 .. raw:: html
 

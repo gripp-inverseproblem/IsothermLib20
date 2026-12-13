@@ -47,7 +47,8 @@ public:
         return q * (k * x) / std::pow(1.0 + k * x, n);
     }
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
+        if (x == 0.0) return a_ * b_;
         const Real q = a_, k = b_, n = c_;
         return q * k * (1.0 + (1.0 - n) * k * x) / std::pow(1.0 + k * x, n + 1.0);
     }

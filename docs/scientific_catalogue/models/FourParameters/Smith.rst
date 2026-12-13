@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : Smith.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Modified Smith fixed-water-activity temperature section.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -34,6 +34,13 @@ independently fitted material coefficients.
 
 Mathematical formulation
 ------------------------
+
+.. note::
+
+   At fixed water activity the uptake is :math:`[A-C\ln(1-a_w)]+BT`, so only
+   :math:`B` and the combination :math:`A-C\ln(1-a_w)` can be estimated from
+   data at one activity; :math:`A` and :math:`C` are not separately
+   identifiable without data at several activities.
 
 .. math::
 

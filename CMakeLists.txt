@@ -87,4 +87,6 @@ install(FILES
 
 message(STATUS "Isotherm++ C++ minimum: 20")
 message(STATUS "Isotherm++ examples/tests/docs: ${ISOTHERM_BUILD_EXAMPLES}/${ISOTHERM_BUILD_TESTS}/${ISOTHERM_BUILD_DOCS}")
-message(STATUS "Isotherm++ scientific models: 56 identifiers across one, two, three, four, five and six parameters")
+file(GLOB _isotherm_model_headers "${CMAKE_CURRENT_SOURCE_DIR}/src/isotherm/models/*Parameter*/*.hpp")
+list(LENGTH _isotherm_model_headers _isotherm_model_count)
+message(STATUS "Isotherm++ scientific models: ${_isotherm_model_count} identifiers across one, two, three, four, five and six parameters")

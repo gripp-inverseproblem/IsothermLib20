@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : test_brunauer_emmett_teller.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Independent reference, derivative and domain tests for BrunauerEmmettTeller.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -53,7 +53,9 @@ TEST(BrunauerEmmettTellerModel, RejectsInvalidParametersAndInputs) {
     const BrunauerEmmettTeller model{5, 2, 8};
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, -0.1)), isotherm::isotherm_error);
     EXPECT_THROW(static_cast<void>(isotherm::evaluate(model, std::numeric_limits<isotherm::Real>::infinity())), isotherm::isotherm_error);
-    EXPECT_THROW(static_cast<void>(isotherm::derivative(model, 0.0)), isotherm::isotherm_error);
+    // At zero the derivative is the finite limit of q(x)/x.
+    EXPECT_NEAR(isotherm::derivative(model, 0.0), isotherm::evaluate(model, 1e-30) / 1e-30,
+                1e-6 * (1.0 + std::abs(isotherm::derivative(model, 0.0))));
     
 }
 TEST(BrunauerEmmettTellerModel, SpanEvaluation) {

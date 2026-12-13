@@ -483,7 +483,13 @@ Chu (2021) and Mudhoo (2025). The logarithm requires <span class="math notransla
 dimensionless, but this condition alone does not establish the dimensional
 consistency of the loading: the prefactor <span class="math notranslate nohighlight">\(RT/b_T\)</span> must also have
 units consistent with <span class="math notranslate nohighlight">\(q_e\)</span>. In particular, if <span class="math notranslate nohighlight">\(b_T\)</span> is an
-energy per mole, <span class="math notranslate nohighlight">\(RT/b_T\)</span> is dimensionless. The implemented expression
+energy per mole, <span class="math notranslate nohighlight">\(RT/b_T\)</span> is dimensionless. For the uptake returned by
+this class to have the units of <span class="math notranslate nohighlight">\(q_e\)</span>, <span class="math notranslate nohighlight">\(b_T\)</span> must be expressed as
+an energy per mole divided by a unit of uptake (for example J mol⁻¹ per
+mol kg⁻¹); the energy part must match the units selected for <span class="math notranslate nohighlight">\(R\)</span>. If a
+fractional coverage is intended instead, the returned value must be
+multiplied by a capacity and is only meaningful where it remains below one.
+The implemented expression
 has neither a linear low-concentration limit nor a finite saturation
 limit. The historical papers supply context and must not be read as
 verification of the particular parameter convention used in this class.</p>

@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : Henderson.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Three-input temperature-section formulation and compiled numerical sensitivity.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -49,6 +49,12 @@ best-fitting model for every material or water-activity interval.
 
 Mathematical formulation
 ------------------------
+
+.. note::
+
+   At fixed water activity the uptake depends on :math:`A` and :math:`a_w` only
+   through :math:`-\ln(1-a_w)/A`, so these two quantities cannot be estimated
+   separately from data at one activity.
 
 .. math::
 

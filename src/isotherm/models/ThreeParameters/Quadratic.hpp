@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : Quadratic.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Quadratic mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -44,7 +44,8 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "independent variable for derivative");
+        require_nonnegative(x, "independent variable for derivative");
+        if (x == 0.0) return qmax_ * ka_;
         
         // Simplified numerator: the x^3 and x terms of N'D - ND' cancel
         // exactly, so they are not formed in floating point.

@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : WilsonVST.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : WilsonVST mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -53,7 +53,8 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "independent variable for derivative");
+        require_nonnegative(x, "independent variable for derivative");
+        if (x == 0.0) return kh_; // q ~ K_H x as x -> 0
         
         const Real theta = evaluate(x) / qmax_;
         // Near saturation 1 - theta is recovered from the equilibrium relation,

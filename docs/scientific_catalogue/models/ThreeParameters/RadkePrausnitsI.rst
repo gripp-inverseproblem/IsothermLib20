@@ -58,6 +58,12 @@ forms II or III.
 Mathematical formulation
 ------------------------
 
+.. note::
+
+   This form coincides with the Khan isotherm; the general reciprocal form of
+   Radke and Prausnitz corresponds to Redlich–Peterson and Radke–Prausnitz II
+   and III. The model is kept under this name because it is cited as such.
+
 .. math::
 
    q_e=\frac{q_{\max}Kc_e}{(1+Kc_e)^n}

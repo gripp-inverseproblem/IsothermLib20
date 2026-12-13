@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : Sips.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Legacy Sips expression; equivalent to Langmuir–Freundlich after exponent and affinity reparameterisation.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +22,7 @@
 //==============================================================================
 #include "isotherm/core/traits.hpp"
 #include "isotherm/core/type.hpp"
+#include "isotherm/core/origin.hpp"
 #include "isotherm/core/validation.hpp"
 
 namespace isotherm::models {
@@ -41,7 +42,8 @@ public:
         return q * std::pow(k * x, 1.0 / n) / (1.0 + std::pow(k * x, 1.0 / n));
     }
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
+        if (x == 0.0) return power_law_slope_at_zero(a_ * std::pow(b_, 1.0 / c_), 1.0 / c_, "Sips");
         const Real q = a_, k = b_, n = c_;
         return q * std::pow(k * x, 1.0 / n) / (n * x * std::pow(1.0 + std::pow(k * x, 1.0 / n), 2.0));
     }

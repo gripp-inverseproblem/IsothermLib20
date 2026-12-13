@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : ViethSladek.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -82,7 +82,7 @@ The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad H>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K>0,\quad H\geq0,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -145,4 +145,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad H>0,\quad C_e\geq0.
+   q_{\mathrm{max}}>0,\quad K>0,\quad H\geq0,\quad C_e\geq0.

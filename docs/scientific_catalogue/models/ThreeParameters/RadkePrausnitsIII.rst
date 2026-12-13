@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : RadkePrausnitsIII.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -45,23 +45,27 @@ nonlinear forms and errors in the dimensional interpretation of adsorption
 equilibrium constants.
 
 The implemented form III is
-:math:`q_e=q_{\max}KC_e^n/(1+KC_e^{n-1})`. For :math:`0<n<1`, its
-low-concentration limit is :math:`q_e\sim q_{\max}C_e` (Henry law),
+:math:`q_e=AKC_e^n/(1+KC_e^{n-1})`. For :math:`0<n<1`, its
+low-concentration limit is :math:`q_e\sim AC_e` (Henry law),
 whereas the high-concentration limit is
-:math:`q_e\sim q_{\max}KC_e^n` (Freundlich-type growth). At
+:math:`q_e\sim AKC_e^n` (Freundlich-type growth). At
 :math:`n=1` it is linear, not Langmuir; the Langmuir expression arises
 in the limiting case :math:`n\to0` at positive concentration, after
 identifying the corresponding saturation capacity and affinity.
-The C++ class admits :math:`n>0`, including values above unity; in that
-range the stated Henry-to-Freundlich asymptotes do not apply. In
-particular, the illustrated case :math:`n=1.3` does not have them.
+The C++ class follows Tran et al. (2023) and accepts :math:`0\leq n\leq 1`.
+With :math:`n=0` the equation is a Langmuir isotherm and with :math:`n=1` it is
+linear. For :math:`n>1` the Henry and Freundlich limits at low and high
+concentration would be interchanged, and such exponents are rejected. The
+derivative at :math:`C_e=0` is :math:`A` for :math:`n<1` and :math:`AK/(1+K)`
+for :math:`n=1`.
 
 The algebraically equivalent alternative
 :math:`q_e=A B C_e^\beta/(A+B C_e^{\beta-1})` uses
-:math:`q_{\max}=A`, :math:`K=B/A` and :math:`n=\beta`. This
-identity does not make ``q_max`` a saturation capacity. For dimensional
+the same :math:`A`, with :math:`K=B/A` and :math:`n=\beta`. :math:`A` is the
+Henry coefficient of the dilute limit, not a saturation capacity, which is
+why the parameter is named ``A`` rather than ``q_max``. For dimensional
 concentration, consistency of the implemented expression requires
-:math:`[K]=[C_e]^{1-n}` and :math:`[q_{\max}]=[q_e]/[C_e]`.
+:math:`[K]=[C_e]^{1-n}` and :math:`[A]=[q_e]/[C_e]`.
 
 
 Mathematical formulation
@@ -69,9 +73,9 @@ Mathematical formulation
 
 .. math::
 
-   q_e=\frac{q_{\max}Kc_e^n}{1+Kc_e^{n-1}}
+   q_e=\frac{AKc_e^n}{1+Kc_e^{n-1}}
 
-The three adjustable parameters are ``q_max``, ``K`` and ``n``.
+The three adjustable parameters are ``A``, ``K`` and ``n``.
 All must be strictly positive and finite. The model accepts finite,
 non-negative equilibrium concentrations, while the derivative requires
 strictly positive concentration.
@@ -83,7 +87,7 @@ The implementation requires the following admissible parameter and input domain:
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad n>0,\quad C_e\geq0.
+   A>0,\quad K>0,\quad 0\leq n\leq1,\quad C_e\geq0.
 
 C++20 usage
 -----------
@@ -92,9 +96,9 @@ C++20 usage
 
    #include <isotherm/isotherm.hpp>
 
-   const isotherm::models::RadkePrausnitsIII model{5, 0.65, 1.3};
-   const isotherm::Real uptake = isotherm::evaluate(model, 0.8);   // 1.5123009
-   const isotherm::Real slope = isotherm::derivative(model, 0.8);  // 2.2430776
+   const isotherm::models::RadkePrausnitsIII model{5, 0.65, 0.7};
+   const isotherm::Real uptake = isotherm::evaluate(model, 0.8);   // 1.6401215
+   const isotherm::Real slope = isotherm::derivative(model, 0.8);  // 1.6872936
 
 .. raw:: html
 
@@ -111,7 +115,7 @@ RadkePrausnitsIII isotherm plot
    :width: 95%
    :alt: Uptake curve computed with the compiled C++20 RadkePrausnitsIII implementation.
 
-   Radke–Prausnitz III uptake for :math:`q_{\max}=5`, :math:`K=0.65`, :math:`n=1.3`.
+   Radke–Prausnitz III uptake for :math:`A=5`, :math:`K=0.65`, :math:`n=0.7`.
 
 Concentration derivative
 ------------------------
@@ -120,8 +124,8 @@ Concentration derivative
    :width: 95%
    :alt: Analytical slope from the compiled C++20 RadkePrausnitsIII model.
 
-   Concentration derivative of Radke–Prausnitz III uptake for :math:`q_{\max}=5`,
-   :math:`K=0.65`, :math:`n=1.3`.
+   Concentration derivative of Radke–Prausnitz III uptake for :math:`A=5`,
+   :math:`K=0.65`, :math:`n=0.7`.
 
 Numerical sensitivity
 ---------------------
@@ -138,7 +142,7 @@ Numerical values are obtained by perturbing individual parameters and evaluating
    :width: 95%
    :alt: Comparative numerical parameter sensitivities for the RadkePrausnitsIII model.
 
-   Scaled sensitivities :math:`\lambda_{q_{\max}}`, :math:`\lambda_{K}`, :math:`\lambda_{n}`
+   Scaled sensitivities :math:`\lambda_{A}`, :math:`\lambda_{K}`, :math:`\lambda_{n}`
    versus equilibrium concentration.
 
 Validation and limitations
@@ -146,4 +150,4 @@ Validation and limitations
 
 .. math::
 
-   q_{\mathrm{max}}>0,\quad K>0,\quad n>0,\quad C_e\geq0.
+   A>0,\quad K>0,\quad 0\leq n\leq1,\quad C_e\geq0.

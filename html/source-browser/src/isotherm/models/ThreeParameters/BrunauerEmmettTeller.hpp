@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : BrunauerEmmettTeller.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : BET form using an adjustable saturation concentration; c_e must remain below c_s.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -45,7 +45,8 @@ public:
         return q * k * x / ((n - x) * (1.0 + (k - 1.0) * x / n));
     }
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
+        if (x == 0.0) return a_ * b_ / c_;
         const Real q = a_, k = b_, n = c_;
         if (!(x < n)) {
             throw isotherm_error(error_code::outside_domain,

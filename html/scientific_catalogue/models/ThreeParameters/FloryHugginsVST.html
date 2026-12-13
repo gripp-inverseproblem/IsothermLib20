@@ -451,11 +451,16 @@
 \[x=\frac{q_{\max}}{K_H}\frac{\theta}{1-\theta}\exp\left(\frac{\alpha^2\theta}{1+\alpha\theta}\right)\]</div>
 <p>The 3 adjustable parameters are: <code class="docutils literal notranslate"><span class="pre">q_max</span></code>, <code class="docutils literal notranslate"><span class="pre">K_H</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>.
 The independent variable is <code class="docutils literal notranslate"><span class="pre">concentration</span></code>.</p>
-<p>Positive q_max, K_H and alpha. The implicit forward relation is monotone for alpha&gt;0; bisection returns the unique theta in (0,1).</p>
+<p>Positive <span class="math notranslate nohighlight">\(q_{\max}\)</span> and <span class="math notranslate nohighlight">\(K_H\)</span>. The parameter <span class="math notranslate nohighlight">\(\alpha\)</span> is the
+ratio of the sizes of adsorbate and vacancy minus one, so <span class="math notranslate nohighlight">\(\alpha&gt;-1\)</span>;
+<span class="math notranslate nohighlight">\(\alpha=0\)</span> gives the Langmuir isotherm. The logarithm of the forward
+relation has slope <span class="math notranslate nohighlight">\(1/[\theta(1-\theta)]+\alpha^2/(1+\alpha\theta)^2&gt;0\)</span> for
+every <span class="math notranslate nohighlight">\(\alpha&gt;-1\)</span>, and bisection returns the unique <span class="math notranslate nohighlight">\(\theta\)</span> in
+<span class="math notranslate nohighlight">\((0,1)\)</span>.</p>
 <p>FH-VST is not equivalent to the coverage-only FloryHuggins model; the activity coefficient is part of vacancy solution theory.</p>
 <p>The implementation requires the following admissible parameter and input domain:</p>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K_{\mathrm{H}}&gt;0,\quad \alpha&gt;0,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad K_{\mathrm{H}}&gt;0,\quad \alpha&gt;-1,\quad C_e\geq0.\]</div>
 <p>At <span class="math notranslate nohighlight">\(C_e=0\)</span> the derivative is the limit of <span class="math notranslate nohighlight">\(q/C_e\)</span>, <span class="math notranslate nohighlight">\(K_H\)</span>, which
 the implementation returns instead of rejecting the point.</p>
 </section>
@@ -512,7 +517,7 @@ the implementation returns instead of rejecting the point.</p>
 <section id="validation-and-limitations">
 <h2>Validation and limitations</h2>
 <div class="math notranslate nohighlight">
-\[q_{\mathrm{max}}&gt;0,\quad K_{\mathrm{H}}&gt;0,\quad \alpha&gt;0,\quad C_e\geq0.\]</div>
+\[q_{\mathrm{max}}&gt;0,\quad K_{\mathrm{H}}&gt;0,\quad \alpha&gt;-1,\quad C_e\geq0.\]</div>
 </section>
 </section>
 

@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : ViethSladek.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : Vieth–Sladek dual-mode expression (Henry term plus saturating Langmuir term).
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -31,7 +31,7 @@ public:
     ViethSladek(Real p1, Real p2, Real p3) : a_(p1), b_(p2), c_(p3) {
         require_positive(a_, "ViethSladek a");
         require_positive(b_, "ViethSladek b");
-        require_positive(c_, "ViethSladek c");
+        require_nonnegative(c_, "ViethSladek c"); // H = 0 gives Langmuir
     }
 
     [[nodiscard]] Real evaluate(Real x) const {
@@ -41,7 +41,7 @@ public:
         return n * x + q * k * x / (1.0 + k * x);
     }
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
         const Real q = a_, k = b_, n = c_;
         return n + q * k / std::pow(1.0 + k * x, 2.0);
     }

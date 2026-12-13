@@ -22,6 +22,7 @@
 //==============================================================================
 #include "isotherm/core/traits.hpp"
 #include "isotherm/core/type.hpp"
+#include "isotherm/core/origin.hpp"
 #include "isotherm/core/validation.hpp"
 
 namespace isotherm::models {
@@ -53,7 +54,8 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "concentration for the derivative");
+        require_nonnegative(x, "concentration for the derivative");
+        if (x == 0.0) return power_law_slope_at_zero(qmax_, k2_, "FritzSchlunderIV");
         const Real z = k1_ * std::pow(x, k3_);
         return evaluate(x) / x * (k2_ - k3_ * z / (1.0 + z));
     }

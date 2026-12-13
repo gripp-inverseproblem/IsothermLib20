@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : Temkin.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Temkin scientific model, domains, plots and C++20 usage.
    
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -77,7 +77,13 @@ Chu (2021) and Mudhoo (2025). The logarithm requires :math:`K_TC_e` to be
 dimensionless, but this condition alone does not establish the dimensional
 consistency of the loading: the prefactor :math:`RT/b_T` must also have
 units consistent with :math:`q_e`. In particular, if :math:`b_T` is an
-energy per mole, :math:`RT/b_T` is dimensionless. The implemented expression
+energy per mole, :math:`RT/b_T` is dimensionless. For the uptake returned by
+this class to have the units of :math:`q_e`, :math:`b_T` must be expressed as
+an energy per mole divided by a unit of uptake (for example J mol⁻¹ per
+mol kg⁻¹); the energy part must match the units selected for :math:`R`. If a
+fractional coverage is intended instead, the returned value must be
+multiplied by a capacity and is only meaningful where it remains below one.
+The implemented expression
 has neither a linear low-concentration limit nor a finite saturation
 limit. The historical papers supply context and must not be read as
 verification of the particular parameter convention used in this class.

@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : GAB.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : GAB mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -45,7 +45,8 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "independent variable for derivative");
+        require_nonnegative(x, "independent variable for derivative");
+        if (x == 0.0) return qm_ * c_ * k_;
         if (x > 1.0) throw isotherm_error(error_code::outside_domain, "Water activity exceeds one");
         const Real d1 = 1.0 - k_ * x;
         const Real d2 = 1.0 + (c_ - 1.0) * k_ * x;

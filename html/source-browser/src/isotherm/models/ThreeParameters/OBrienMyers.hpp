@@ -1,7 +1,7 @@
 //==============================================================================
 // Name        : OBrienMyers.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
+// Version     : 2.1.0
 // Description : OBrienMyers mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -31,7 +31,7 @@ public:
     OBrienMyers(Real p1, Real p2, Real p3) : qmax_(p1), b_(p2), sigma_(p3) {
         require_positive(qmax_, "q_max");
         require_positive(b_, "b");
-        require_positive(sigma_, "sigma");
+        require_nonnegative(sigma_, "sigma"); // sigma = 0 gives Langmuir
         if (sigma_ >= 1.0) throw isotherm_error(error_code::outside_domain, "OBrienMyers requires sigma < 1");
     }
 
@@ -45,7 +45,7 @@ public:
     }
 
     [[nodiscard]] Real derivative(Real x) const {
-        require_positive(x, "independent variable for derivative");
+        require_nonnegative(x, "independent variable for derivative");
         
         const Real z = b_ * x;
         return qmax_ * b_ * (1.0 / std::pow(1.0 + z, 2.0) +

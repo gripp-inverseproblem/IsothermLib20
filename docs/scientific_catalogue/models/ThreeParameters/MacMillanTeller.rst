@@ -2,7 +2,7 @@
    ==============================================================================
    Name        : MacMillanTeller.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
+   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -37,6 +37,14 @@ the concentration-based expression is cited here from the later review.
 
 Mathematical formulation
 ------------------------
+
+.. note::
+
+   Only the combination :math:`q_{\max}^3K` and :math:`c_s` affect the uptake:
+   multiplying :math:`q_{\max}` by :math:`\lambda` and dividing :math:`K` by
+   :math:`\lambda^3` leaves :math:`q` unchanged. One of the two parameters must
+   therefore be fixed when parameters are estimated. With this combination the
+   equation is the Frenkel–Halsey–Hill form with exponent 3.
 
 .. math::
 
