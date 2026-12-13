@@ -56,7 +56,17 @@ public:
         require_positive(x, "independent variable for derivative");
         
         const Real theta = evaluate(x) / qmax_;
-        return qmax_ / (x * log_wilson_derivative(theta));
+        // Near saturation 1 - theta is recovered from the equilibrium relation,
+        // because forming it by subtraction loses relative accuracy.
+        Real complement = 1.0 - theta;
+        if (theta >= 0.5) {
+            const Real u = 1.0 - (1.0 - lv1_) * theta;
+            const Real v = l1v_ + (1.0 - l1v_) * theta;
+            const Real log_f = std::log(l1v_) + std::log(u) - std::log(v)
+                               - lv1_ * (1.0 - lv1_) * theta / u - (1.0 - l1v_) * theta / v;
+            complement = qmax_ * theta * std::exp(log_f) / (kh_ * x);
+        }
+        return qmax_ / (x * log_wilson_derivative(theta, complement));
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 4> parameters() const noexcept {
@@ -81,10 +91,10 @@ private:
                - lv1_ * (1.0 - lv1_) * theta / u
                - (1.0 - l1v_) * theta / v;
     }
-    [[nodiscard]] Real log_wilson_derivative(Real theta) const {
+    [[nodiscard]] Real log_wilson_derivative(Real theta, Real complement) const {
         const Real u = 1.0 - (1.0 - lv1_) * theta;
         const Real v = l1v_ + (1.0 - l1v_) * theta;
-        return 1.0 / (theta * (1.0 - theta))
+        return 1.0 / (theta * complement)
                - (1.0 - lv1_) / u - (1.0 - l1v_) / v
                - lv1_ * (1.0 - lv1_) / (u * u)
                - l1v_ * (1.0 - l1v_) / (v * v);

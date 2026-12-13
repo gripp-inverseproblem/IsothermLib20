@@ -57,7 +57,11 @@ public:
         require_positive(x, "independent variable for derivative");
         
         const Real theta = evaluate(x) / qmax_;
-        const Real d = 1.0 / (theta * (1.0 - theta)) +
+        // Near saturation 1 - theta is recovered from the equilibrium relation,
+        // because forming it by subtraction loses relative accuracy.
+        const Real complement = theta < 0.5 ? 1.0 - theta
+            : qmax_ * theta * std::exp(alpha_ * alpha_ * theta / (1.0 + alpha_ * theta)) / (kh_ * x);
+        const Real d = 1.0 / (theta * complement) +
                          alpha_ * alpha_ / std::pow(1.0 + alpha_ * theta, 2.0);
         return qmax_ / (x * d);
     }

@@ -46,7 +46,11 @@ public:
         require_positive(temperature, "temperature in kelvin");
         const Real interaction = c_ / (gas_constant_ * temperature);
         const Real theta = coverage(x, temperature);
-        const Real log_slope = 1.0 / theta + 1.0 / (1.0 - theta) + interaction;
+        // Near saturation 1 - theta is recovered from the equilibrium relation,
+        // because forming it by subtraction loses relative accuracy.
+        const Real complement = theta < 0.5 ? 1.0 - theta
+                                            : theta * std::exp(interaction * theta) / (b_ * x);
+        const Real log_slope = 1.0 / theta + 1.0 / complement + interaction;
         return a_ / (x * log_slope);
     }
 

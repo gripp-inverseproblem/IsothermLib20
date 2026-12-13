@@ -42,7 +42,11 @@ public:
         require_positive(x, "concentration for the derivative");
         const Real theta = coverage(x);
         const Real n = c_;
-        const Real log_slope = 1.0 / theta - n / (1.0 + n * theta) + 1.0 / (1.0 - theta);
+        // Near saturation 1 - theta is recovered from the equilibrium relation,
+        // because forming it by subtraction loses relative accuracy.
+        const Real complement = theta < 0.5 ? 1.0 - theta
+                                            : theta / ((1.0 + n * theta) * b_ * x);
+        const Real log_slope = 1.0 / theta - n / (1.0 + n * theta) + 1.0 / complement;
         return a_ / (x * log_slope);
     }
 

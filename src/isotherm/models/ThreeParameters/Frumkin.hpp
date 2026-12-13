@@ -56,8 +56,12 @@ public:
         require_positive(x, "independent variable for derivative");
         
         const Real theta = evaluate(x) / qmax_;
-        return qmax_ * theta * (1.0 - theta)
-               / (x * (1.0 - g_ * theta * (1.0 - theta)));
+        // Near saturation 1 - theta is recovered from the equilibrium relation,
+        // because forming it by subtraction loses relative accuracy.
+        const Real complement = theta < 0.5 ? 1.0 - theta
+                                            : theta * std::exp(-g_ * theta) / (k_ * x);
+        return qmax_ * theta * complement
+               / (x * (1.0 - g_ * theta * complement));
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {
