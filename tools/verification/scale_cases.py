@@ -63,6 +63,13 @@ def cases():
     tp = [F(1.8586777738380342), F(0.59277293390915442), F(2.8393357325237552)]
     add("TothUptakeOverflow", "m::Toth{1.8586777738380342, 0.59277293390915442, 2.8393357325237552}", "1e110", None, "q",
         lambda x: tp[0] * x / (1 / tp[1] + x ** tp[2]) ** (1 / tp[2]))
+    # K x^n overflows while ln K + n ln x is moderate, so the factor 1/n of the
+    # logarithmic form matters.
+    add("TothFallbackModerateArgument", "m::Toth{1.0, 1e-318, 4.0}", "1e80", None, "q",
+        lambda x, k=F(1e-318), n=F(4): x / (1 / k + x ** n) ** (1 / n))
+    # q K is subnormal and K x < 1, which exercises the logistic for negative arguments.
+    add("KhanSlopeSubnormalScale", "m::Khan{1e-300, 1e-10, 0.65}", "1e9", None, "d",
+        lambda x, q=F(1e-300), k=F(1e-10), n=F(0.65): q * k * (1 + (1 - n) * k * x) / (1 + k * x) ** (n + 1))
     kp = [F(0.81465098076325748), F(1.1647763374114983), F(0.65260031599841839)]
     khan = lambda x: kp[0] * kp[1] * (1 + (1 - kp[2]) * kp[1] * x) / (1 + kp[1] * x) ** (kp[2] + 1)
     add("KhanSlopeOverflow", "m::Khan{0.81465098076325748, 1.1647763374114983, 0.65260031599841839}",

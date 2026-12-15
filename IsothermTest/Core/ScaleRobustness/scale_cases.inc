@@ -14,6 +14,8 @@
     {"FreundlichSlopeUnderflow", [] { return m::Freundlich{1.0, 0.5}; }, 1e-200, 0.0, false, true, 1.9999999999999999642e-200},
     {"DubininRadushkevichUptakeUnderflow", [] { return m::DubininRadushkevich{1e200, 1e-6}; }, 1.1895071793016512e-05, 300.0, true, false, 3.6678745841777084713e-148},
     {"TothUptakeOverflow", [] { return m::Toth{1.8586777738380342, 0.59277293390915442, 2.8393357325237552}; }, 1e110, 0.0, false, false, 1.8586777738380342306},
+    {"TothFallbackModerateArgument", [] { return m::Toth{1.0, 1e-318, 4.0}; }, 1e80, 0.0, false, false, 9.975155056665347683e-1},
+    {"KhanSlopeSubnormalScale", [] { return m::Khan{1e-300, 1e-10, 0.65}; }, 1e9, 0.0, false, true, 8.843871409520142222e-311},
     {"KhanSlopeOverflow", [] { return m::Khan{0.81465098076325748, 1.1647763374114983, 0.65260031599841839}; }, 1.3337832028376629e190, 0.0, false, true, 2.5068187343589878818e-125},
     {"RadkePrausnitsISlopeOverflow", [] { return m::RadkePrausnitsI{0.81465098076325748, 1.1647763374114983, 0.65260031599841839}; }, 1.3337832028376629e190, 0.0, false, true, 2.5068187343589878818e-125},
     {"HillUptakeOverflow", [] { return m::Hill{11.722096162784858, 0.46340614339292169, 4.9891706163276739}; }, 7.8407160331927014e132, 0.0, false, false, 1.1722096162784858109e+1},
