@@ -4,7 +4,7 @@ message: "If you use this software, please cite it using the metadata below."
 type: software
 title: "Isotherm++"
 version: "2.1.0"
-date-released: "2026-12-13"
+date-released: "2026-12-15"
 abstract: >-
   Isotherm++ is a header-only C++20 library of single-component adsorption
   isotherm models for mass transport simulations. Each model returns the
@@ -17,8 +17,8 @@ authors:
     given-names: "João Flávio"
     affiliation: "Instituto Politécnico, Rio de Janeiro State University"
     email: "jflavio@iprj.uerj.br"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
-repository-code: "https://github.com/gripp-inverseproblem/isotermlib20"
+    orcid: "https://orcid.org/0000-0002-0219-3198"
+repository-code: "https://github.com/gripp-inverseproblem/IsothermLib20"
 license: MIT
 keywords:
   - adsorption isotherm
