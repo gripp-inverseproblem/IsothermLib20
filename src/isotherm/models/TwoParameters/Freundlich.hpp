@@ -1,13 +1,14 @@
 //==============================================================================
 // Name        : Freundlich.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Two-parameter Freundlich formulation with strict domain validation.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
 // Licence     : MIT License (see LICENSE.txt)
 // SPDX-License-Identifier: MIT
 //==============================================================================
+
+#pragma once
 
 //==============================================================================
 // C++ standard library headers
@@ -23,6 +24,7 @@
 //==============================================================================
 
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -50,7 +52,12 @@ public:
             if (exponent_ > 1.0) throw isotherm_error(error_code::outside_domain, "Freundlich slope diverges at zero");
             return exponent_ == 1.0 ? coefficient_ : 0.0;
         }
-        return evaluate(concentration) / (exponent_ * concentration);
+        const Real q = evaluate(concentration);
+        const Real direct = q / (exponent_ * concentration);
+        if (numerics::all_normal(q, direct)) return direct;
+        // q can underflow while the slope K_F C^(1/n - 1)/n is representable.
+        return std::exp(std::log(coefficient_) - std::log(exponent_) +
+                        (1.0 / exponent_ - 1.0) * std::log(concentration));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

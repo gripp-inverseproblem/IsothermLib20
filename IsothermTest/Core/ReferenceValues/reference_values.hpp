@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : reference_values.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.1
 // Description : 160-digit reference uptakes and derivatives for every model.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

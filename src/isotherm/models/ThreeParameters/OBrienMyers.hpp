@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : OBrienMyers.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : OBrienMyers mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +21,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -40,17 +40,31 @@ public:
         
         if (x == 0.0) return 0.0;
         const Real z = b_ * x;
-        return qmax_ * (z / (1.0 + z) + sigma_ * sigma_ *
-               z * (1.0 - z) / (2.0 * std::pow(1.0 + z, 3.0)));
+        const Real cube = std::pow(1.0 + z, 3.0);
+        const Real direct = qmax_ * (z / (1.0 + z) + sigma_ * sigma_ *
+               z * (1.0 - z) / (2.0 * cube));
+        if (numerics::all_normal(z, cube, direct)) return direct;
+        // With f = z/(1+z) and g = 1/(1+z): q = q_max f (1 + sigma^2 (g - f) g/2).
+        const Real lz = std::log(b_) + std::log(x);
+        const Real f = numerics::logistic(lz), g = numerics::logistic(-lz);
+        return std::exp(std::log(qmax_) - numerics::softplus(-lz) +
+                        std::log1p(0.5 * sigma_ * sigma_ * (g - f) * g));
     }
 
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "independent variable for derivative");
         
         const Real z = b_ * x;
-        return qmax_ * b_ * (1.0 / std::pow(1.0 + z, 2.0) +
+        const Real quartic = std::pow(1.0 + z, 4.0);
+        const Real direct = qmax_ * b_ * (1.0 / std::pow(1.0 + z, 2.0) +
                sigma_ * sigma_ * (1.0 - 4.0*z + z*z) /
-               (2.0 * std::pow(1.0 + z, 4.0)));
+               (2.0 * quartic));
+        if (std::isfinite(z * z) && numerics::all_normal(quartic, direct)) return direct;
+        // q_max b g^2 (1 + sigma^2 (g^2 - 4 f g + f^2)/2), f = z/(1+z), g = 1/(1+z).
+        const Real lz = std::log(b_) + std::log(x);
+        const Real f = numerics::logistic(lz), g = numerics::logistic(-lz);
+        return std::exp(std::log(qmax_) + std::log(b_) - 2.0 * numerics::softplus(lz) +
+                        std::log1p(0.5 * sigma_ * sigma_ * (g * g - 4.0 * f * g + f * f)));
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {

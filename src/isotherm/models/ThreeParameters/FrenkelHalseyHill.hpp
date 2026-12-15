@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : FrenkelHalseyHill.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Concentration-based, three-parameter FHH multilayer isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

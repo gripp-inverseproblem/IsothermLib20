@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : DualSiteLangmuir.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : DualSiteLangmuir mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +21,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -40,16 +40,14 @@ public:
         require_nonnegative(x, "independent variable");
         
         if (x == 0.0) return 0.0;
-        return q1_ * (k1_ * x) / (1.0 + k1_ * x)
-             + q2_ * (k2_ * x) / (1.0 + k2_ * x);
+        return numerics::langmuir_term(q1_, k1_, x) + numerics::langmuir_term(q2_, k2_, x);
     }
 
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "independent variable for derivative");
         if (x == 0.0) return q1_ * k1_ + q2_ * k2_;
         
-        return q1_ * k1_ / std::pow(1.0 + k1_ * x, 2.0)
-             + q2_ * k2_ / std::pow(1.0 + k2_ * x, 2.0);
+        return numerics::langmuir_slope(q1_, k1_, x) + numerics::langmuir_slope(q2_, k2_, x);
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 4> parameters() const noexcept {

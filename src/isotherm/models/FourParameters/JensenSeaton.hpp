@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : JensenSeaton.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : JensenSeaton mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +21,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -41,7 +41,10 @@ public:
         
         if (x == 0.0) return 0.0;
         const Real a = k_ * x / (qm_ * (1.0 + kk_ * x));
-        return k_ * x / std::pow(1.0 + std::pow(a, t_), 1.0 / t_);
+        const Real at = std::pow(a, t_);
+        const Real direct = k_ * x / std::pow(1.0 + at, 1.0 / t_);
+        if (std::isfinite(at) && numerics::all_normal(k_ * x, direct)) return direct;
+        return std::exp(std::log(k_) + std::log(x) - numerics::softplus(t_ * log_ratio(x)) / t_);
     }
 
     [[nodiscard]] Real derivative(Real x) const {
@@ -50,7 +53,14 @@ public:
         
         const Real a = k_ * x / (qm_ * (1.0 + kk_ * x));
         const Real v = std::pow(a, t_);
-        return evaluate(x) / x * (1.0 - v / ((1.0 + v) * (1.0 + kk_ * x)));
+        const Real q = evaluate(x);
+        const Real direct = q / x * (1.0 - v / ((1.0 + v) * (1.0 + kk_ * x)));
+        if (std::isfinite(v) && numerics::all_normal(q, direct)) return direct;
+        // 1 - s1 s2 with s1 = v/(1+v), s2 = 1/(1 + k x), as the positive sum (1 - s1) + s1 (1 - s2).
+        const Real lv = t_ * log_ratio(x);
+        const Real lkx = std::log(kk_) + std::log(x);
+        const Real factor = numerics::logistic(-lv) + numerics::logistic(lv) * numerics::logistic(lkx);
+        return std::exp(std::log(k_) - numerics::softplus(lv) / t_ + std::log(factor));
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 4> parameters() const noexcept {
@@ -63,6 +73,11 @@ public:
     }
 
 private:
+    /** @brief ln[K C/(q_m (1 + k C))], formed without K C or k C. */
+    [[nodiscard]] Real log_ratio(Real x) const {
+        const Real log_x = std::log(x);
+        return std::log(k_) + log_x - std::log(qm_) - numerics::softplus(std::log(kk_) + log_x);
+    }
     Real k_;
     Real qm_;
     Real kk_;

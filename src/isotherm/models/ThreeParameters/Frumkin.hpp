@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Frumkin.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Frumkin mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +21,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -64,8 +64,14 @@ public:
         // because forming it by subtraction loses relative accuracy.
         const Real complement = theta < 0.5 ? 1.0 - theta
                                             : theta * std::exp(-g_ * theta) / (k_ * x);
-        return qmax_ * theta * complement
+        const Real direct = qmax_ * theta * complement
                / (x * (1.0 - g_ * theta * complement));
+        if (numerics::all_normal(direct)) return direct;
+        const Real log_complement = theta < 0.5
+            ? std::log1p(-theta)
+            : std::log(theta) - g_ * theta - std::log(k_) - std::log(x);
+        return std::exp(std::log(qmax_) + std::log(theta) + log_complement - std::log(x) -
+                        std::log1p(-g_ * theta * complement));
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {

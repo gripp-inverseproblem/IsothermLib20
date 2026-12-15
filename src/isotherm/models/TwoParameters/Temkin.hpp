@@ -1,13 +1,14 @@
 //==============================================================================
 // Name        : Temkin.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Two-parameter Temkin formulation with strict domain validation.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
 // Licence     : MIT License (see LICENSE.txt)
 // SPDX-License-Identifier: MIT
 //==============================================================================
+
+#pragma once
 
 //==============================================================================
 // C++ standard library headers
@@ -55,7 +56,7 @@ public:
         require_positive(concentration, "equilibrium concentration");
         require_positive(temperature, "temperature in kelvin");
         if (std::log(affinity_) + std::log(concentration) < 0.0) throw isotherm_error(error_code::outside_domain, "Temkin uptake would be negative (K*C < 1)");
-        return gas_constant_ * temperature / (energy_constant_ * concentration);
+        return (gas_constant_ * temperature / energy_constant_) / concentration;
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

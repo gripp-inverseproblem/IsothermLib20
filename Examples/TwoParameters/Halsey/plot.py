@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : plot.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.1.0
 # Description : Plot C++20 model outputs without reimplementing any isotherm or sensitivity.
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
 # Licence     : MIT License (see LICENSE.txt)

@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : FritzSchlunderIV.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Legacy four-parameter Fritz–Schlunder response.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/origin.hpp"
 #include "isotherm/core/validation.hpp"
@@ -50,14 +50,25 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         if (x == 0.0) return 0.0;
         const Real z = k1_ * std::pow(x, k3_);
-        return qmax_ * std::pow(x, k2_) / (1.0 + z);
+        const Real xk = std::pow(x, k2_);
+        const Real direct = qmax_ * xk / (1.0 + z);
+        if (std::isfinite(z) && numerics::all_normal(xk, direct)) return direct;
+        const Real log_x = std::log(x);
+        return std::exp(std::log(qmax_) + k2_ * log_x - numerics::softplus(std::log(k1_) + k3_ * log_x));
     }
 
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
         if (x == 0.0) return power_law_slope_at_zero(qmax_, k2_, "FritzSchlunderIV");
         const Real z = k1_ * std::pow(x, k3_);
-        return evaluate(x) / x * (k2_ - k3_ * z / (1.0 + z));
+        const Real q = evaluate(x);
+        const Real direct = q / x * (k2_ - k3_ * z / (1.0 + z));
+        if (std::isfinite(z) && numerics::all_normal(q, direct)) return direct;
+        const Real log_x = std::log(x);
+        const Real w = std::log(k1_) + k3_ * log_x;
+        const Real factor = numerics::affine_logistic(k2_, k3_, w);
+        return numerics::signed_exp(factor, std::log(qmax_) + (k2_ - 1.0) * log_x - numerics::softplus(w) +
+                                          std::log(std::fabs(factor)));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_contract.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : GoogleTest validation of the C++20 model contracts.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

@@ -2,7 +2,6 @@
    ==============================================================================
    Name        : index.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.1.0
    Description : Scope and evidence of current software tests.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

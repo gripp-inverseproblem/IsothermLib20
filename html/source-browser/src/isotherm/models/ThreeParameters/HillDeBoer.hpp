@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : HillDeBoer.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Implicit Hill–de Boer equation; W/(RT) < 27/4 ensures a unique monotone root.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/gas_constant.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/traits.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
@@ -48,7 +48,9 @@ public:
         if (x == 0.0) return a_ * b_; // theta ~ K x as x -> 0
         const Real theta = coverage(x, temperature);
         const Real log_slope = 1.0 / theta + 1.0 / (1.0 - theta) + 1.0 / std::pow(1.0 - theta, 2.0) - interaction;
-        return a_ / (x * log_slope);
+        const Real direct = a_ / (x * log_slope);
+        if (numerics::all_normal(direct)) return direct;
+        return std::exp(std::log(a_) - std::log(x) - std::log(log_slope));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

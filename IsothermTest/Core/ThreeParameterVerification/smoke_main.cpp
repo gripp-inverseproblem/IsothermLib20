@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : smoke_main.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : GoogleTest-independent reference verification of 22 three-parameter models.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

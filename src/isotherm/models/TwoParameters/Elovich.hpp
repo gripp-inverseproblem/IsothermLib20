@@ -1,13 +1,14 @@
 //==============================================================================
 // Name        : Elovich.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Two-parameter Elovich formulation with strict domain validation.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
 // Licence     : MIT License (see LICENSE.txt)
 // SPDX-License-Identifier: MIT
 //==============================================================================
+
+#pragma once
 
 //==============================================================================
 // C++ standard library headers
@@ -23,6 +24,7 @@
 //==============================================================================
 
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -65,7 +67,9 @@ public:
         if (concentration == 0.0) return reference_uptake_ * affinity_;
         const Real uptake = evaluate(concentration);
         const Real theta = uptake / reference_uptake_;
-        return uptake / (concentration * (1.0 + theta));
+        const Real direct = uptake / (concentration * (1.0 + theta));
+        if (numerics::all_normal(direct)) return direct;
+        return std::exp(std::log(uptake) - std::log(concentration) - std::log1p(theta));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

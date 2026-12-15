@@ -30,7 +30,7 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/isotherm.css?v=bd7ef4a9" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/isotherm.css?v=7d9cfa6b" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -475,7 +475,14 @@ and only if</p>
 \[g(q)=1+Aq+2Bq^2+3Cq^3&gt;0\quad\text{for all } q&gt;0,\]</div>
 <p>because <span class="math notranslate nohighlight">\(\mathrm{d}\ln x/\mathrm{d}\ln q=g(q)\)</span>. The constructor checks
 this condition at the positive stationary points of <span class="math notranslate nohighlight">\(g\)</span> and from the
-signs of the leading coefficients. With <span class="math notranslate nohighlight">\(A=B=C=0\)</span> the equation reduces
+signs of the leading coefficients. The stationary points solve
+<span class="math notranslate nohighlight">\(9Cq^2+4Bq+A=0\)</span>; the coefficients are scaled by their largest magnitude
+and the root that the usual quadratic formula would lose to cancellation is
+obtained from the product of the roots, so the check remains reliable when
+<span class="math notranslate nohighlight">\(|AC|\ll B^2\)</span> (before version 2.1.0 such coefficient sets could be
+accepted although <span class="math notranslate nohighlight">\(g\)</span> became negative). The uptake is bracketed in
+<span class="math notranslate nohighlight">\(\ln q\)</span> and then bisected in <span class="math notranslate nohighlight">\(q\)</span>, so neither <span class="math notranslate nohighlight">\(K_Hx\)</span> nor
+<span class="math notranslate nohighlight">\(q\)</span> has to be representable while the bracket is built. With <span class="math notranslate nohighlight">\(A=B=C=0\)</span> the equation reduces
 to Henry’s law. The derivative at <span class="math notranslate nohighlight">\(x=0\)</span> is <span class="math notranslate nohighlight">\(K_H\)</span>.</p>
 <p>Unlike the pressure-explicit literature equation, the public evaluate(x) returns uptake, so an inverse solution is necessary.</p>
 <p>Parameter and concentration restrictions:</p>

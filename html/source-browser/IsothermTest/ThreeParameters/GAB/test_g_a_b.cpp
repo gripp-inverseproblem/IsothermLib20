@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_g_a_b.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Mathematical and domain verification for GAB.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

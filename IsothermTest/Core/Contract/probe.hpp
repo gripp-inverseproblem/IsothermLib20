@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : probe.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Independent model types used to test static contracts.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

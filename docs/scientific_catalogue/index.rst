@@ -2,7 +2,6 @@
    ==============================================================================
    Name        : index.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
    Description : Navigation by number of mathematical model parameters.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

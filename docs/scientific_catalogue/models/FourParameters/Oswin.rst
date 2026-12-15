@@ -2,7 +2,6 @@
    ==============================================================================
    Name        : Oswin.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.1.0
    Description : Four-parameter temperature-dependent extension of the Oswin isotherm.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

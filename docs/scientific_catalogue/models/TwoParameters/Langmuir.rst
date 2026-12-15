@@ -2,7 +2,6 @@
    ==============================================================================
    Name        : Langmuir.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
    Description : Langmuir scientific documentation and numerical parameter sensitivities.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

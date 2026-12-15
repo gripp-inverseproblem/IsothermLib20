@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : verify_reference.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.1.0
 # Description : Independent 160-digit reference and point-by-point comparison.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

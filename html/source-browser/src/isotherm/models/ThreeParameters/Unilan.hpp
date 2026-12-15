@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Unilan.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : UNILAN uniform-energy-distribution model. The heterogeneity parameter a must be positive.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -44,9 +44,15 @@ public:
         if (x == 0.0) return 0.0;
         // ln[(1 + a e^s)/(1 + a e^-s)] = log1p(2 a sinh(s)/(1 + a e^-s)), a = k * x,
         // has no cancellation for small s; s = 0 is the Langmuir limit.
+        // Below 1e-100 the heterogeneity correction is O(s^2), far under the unit
+        // roundoff, and q/(2s) would overflow for subnormal s: use the Langmuir limit.
+        if (n < 1e-100) return numerics::langmuir_term(q, k, x);
         const Real a = k * x;
-        if (n == 0.0) return q * a / (1.0 + a);
-        return (q / (2.0 * n)) * std::log1p(2.0 * a * std::sinh(n) / (1.0 + a * std::exp(-n)));
+        // For a > 1 divide by a, so that K C itself need not be representable.
+        const Real ratio = a <= 1.0
+            ? 2.0 * a * std::sinh(n) / (1.0 + a * std::exp(-n))
+            : 2.0 * std::sinh(n) / (1.0 / a + std::exp(-n));
+        return (q / (2.0 * n)) * std::log1p(ratio);
     }
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
@@ -54,8 +60,12 @@ public:
         const Real sinhc = n == 0.0 ? 1.0 : std::sinh(n) / n;
         // Difference of the two fractions written as one quotient to avoid
         // cancellation at high concentration.
-        return q * k * sinhc
-               / ((1.0 + k * x * std::exp(n)) * (1.0 + k * x * std::exp(-n)));
+        const Real den = (1.0 + k * x * std::exp(n)) * (1.0 + k * x * std::exp(-n));
+        const Real direct = q * k * sinhc / den;
+        if (numerics::all_normal(den, direct)) return direct;
+        const Real z = std::log(k) + std::log(x);
+        return std::exp(std::log(q) + std::log(k) + std::log(sinhc) - numerics::softplus(z + n) -
+                        numerics::softplus(z - n));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

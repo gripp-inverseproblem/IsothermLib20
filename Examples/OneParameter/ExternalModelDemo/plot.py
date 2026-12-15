@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : plot.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Generate the example CSV and SVG graph.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

@@ -2,7 +2,6 @@
    ==============================================================================
    Name        : Henry.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.0.0
    Description : Scientific background, validation and example for Henry adsorption.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

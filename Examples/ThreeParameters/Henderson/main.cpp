@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : main.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Henderson three-parameter thermal-section data via compiled C++20 models.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

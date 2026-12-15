@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : MarczewskiJaroniec.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Legacy Marczewski–Jaroniec heterogeneous-surface equation.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -45,7 +45,10 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         if (x == 0.0) return 0.0;
         const Real z = std::pow(k1_ * x, k2_);
-        return qmax_ * std::pow(z / (1.0 + z), k3_ / k2_);
+        const Real direct = qmax_ * std::pow(z / (1.0 + z), k3_ / k2_);
+        if (std::isfinite(z) && numerics::all_normal(k1_ * x, z, direct)) return direct;
+        const Real w = k2_ * (std::log(k1_) + std::log(x));
+        return std::exp(std::log(qmax_) - (k3_ / k2_) * numerics::softplus(-w));
     }
 
     [[nodiscard]] Real derivative(Real x) const {
@@ -57,7 +60,12 @@ public:
                                  "MarczewskiJaroniec derivative is unbounded at zero when K3 < 1");
         }
         const Real z = std::pow(k1_ * x, k2_);
-        return evaluate(x) * k3_ / (x * (1.0 + z));
+        const Real q = evaluate(x);
+        const Real direct = q * k3_ / (x * (1.0 + z));
+        if (std::isfinite(z) && numerics::all_normal(q, direct)) return direct;
+        const Real w = k2_ * (std::log(k1_) + std::log(x));
+        return std::exp(std::log(qmax_) - (k3_ / k2_) * numerics::softplus(-w) + std::log(k3_) -
+                        std::log(x) - numerics::softplus(w));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

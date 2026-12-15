@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Henry.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Henry adsorption isotherm with a validated one-parameter model.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

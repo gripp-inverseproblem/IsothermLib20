@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : plot.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Plot Elovich compiled uptake, derivative and sensitivities.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

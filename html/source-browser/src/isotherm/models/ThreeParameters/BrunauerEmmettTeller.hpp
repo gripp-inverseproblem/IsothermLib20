@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : BrunauerEmmettTeller.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : BET form using an adjustable saturation concentration; c_e must remain below c_s.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : plot.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Plot the CSV files of the FixedBed example (Fig. 2 of the paper).
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
 # Licence     : MIT License (see LICENSE.txt)

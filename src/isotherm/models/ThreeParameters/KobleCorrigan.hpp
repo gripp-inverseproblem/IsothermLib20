@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : KobleCorrigan.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Koble–Corrigan form, related algebraically to Langmuir–Freundlich.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/origin.hpp"
 #include "isotherm/core/validation.hpp"
@@ -39,13 +39,25 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         const Real q = a_, k = b_, n = c_;
         if (x == 0.0) return 0.0;
-        return q * std::pow(x, n) / (1.0 + k * std::pow(x, n));
+        const Real xn = std::pow(x, n);
+        const Real direct = q * xn / (1.0 + k * xn);
+        if (numerics::all_normal(xn, k * xn, direct)) return direct;
+        // A x^n/(1 + B x^n) = (A/B) u/(1 + u), u = B x^n.
+        const Real z = std::log(k) + n * std::log(x);
+        return std::exp(std::log(q) - std::log(k) - numerics::softplus(-z));
     }
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
         if (x == 0.0) return power_law_slope_at_zero(a_, c_, "KobleCorrigan");
         const Real q = a_, k = b_, n = c_;
-        return q * n * std::pow(x, n - 1.0) / std::pow(1.0 + k * std::pow(x, n), 2.0);
+        const Real kxn = k * std::pow(x, n);
+        const Real xm = std::pow(x, n - 1.0);
+        const Real den = std::pow(1.0 + kxn, 2.0);
+        const Real direct = q * n * xm / den;
+        if (std::isfinite(kxn) && numerics::all_normal(xm, den, direct)) return direct;
+        const Real log_x = std::log(x);
+        const Real z = std::log(k) + n * log_x;
+        return std::exp(std::log(q) + std::log(n) + (n - 1.0) * log_x - 2.0 * numerics::softplus(z));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

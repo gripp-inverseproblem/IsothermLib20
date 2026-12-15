@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Toth.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Toth heterogeneous-surface model in the legacy parameter convention.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -38,13 +38,23 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         const Real q = a_, k = b_, n = c_;
         if (x == 0.0) return 0.0;
-        return q * x / std::pow(1.0 / k + std::pow(x, n), 1.0 / n);
+        const Real xn = std::pow(x, n);
+        const Real direct = q * x / std::pow(1.0 / k + xn, 1.0 / n);
+        if (std::isfinite(xn) && numerics::all_normal(direct)) return direct;
+        // q x/(1/K + x^n)^(1/n) = q (1 + e^(-z))^(-1/n), z = ln K + n ln x.
+        const Real z = std::log(k) + n * std::log(x);
+        return std::exp(std::log(q) - numerics::softplus(-z) / n);
     }
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
         if (x == 0.0) return a_ * std::pow(b_, 1.0 / c_);
         const Real q = a_, k = b_, n = c_;
-        return q / k / std::pow(1.0 / k + std::pow(x, n), 1.0 + 1.0 / n);
+        const Real xn = std::pow(x, n);
+        const Real direct = q / k / std::pow(1.0 / k + xn, 1.0 + 1.0 / n);
+        if (std::isfinite(xn) && numerics::all_normal(direct)) return direct;
+        const Real log_k = std::log(k);
+        const Real log_sum = numerics::log_add_exp(-log_k, n * std::log(x)); // ln(1/K + x^n)
+        return std::exp(std::log(q) - log_k - (1.0 + 1.0 / n) * log_sum);
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

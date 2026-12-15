@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_langmuir.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Independent mathematical and domain tests of the Langmuir model.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

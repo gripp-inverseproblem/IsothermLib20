@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : verify_tables.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.1.0
 # Description : Builds the verification CSV and LaTeX tables.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_equivalences.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Check algebraic equivalences and implicit occupancy residuals.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

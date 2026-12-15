@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : FowlerGuggenheim.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Implicit Fowler–Guggenheim branch with non-negative interaction energy. Temperature is an independent input.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/gas_constant.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/traits.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
@@ -52,7 +52,14 @@ public:
         const Real complement = theta < 0.5 ? 1.0 - theta
                                             : theta * std::exp(interaction * theta) / (b_ * x);
         const Real log_slope = 1.0 / theta + 1.0 / complement + interaction;
-        return a_ / (x * log_slope);
+        const Real direct = a_ / (x * log_slope);
+        if (numerics::all_normal(direct)) return direct;
+        // Multiply the log slope by 1 - theta, which keeps it bounded near saturation.
+        const Real log_complement = theta < 0.5
+            ? std::log1p(-theta)
+            : std::log(theta) + interaction * theta - std::log(b_) - std::log(x);
+        const Real scaled = complement / theta + 1.0 + interaction * complement;
+        return std::exp(std::log(a_) + log_complement - std::log(x) - std::log(scaled));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

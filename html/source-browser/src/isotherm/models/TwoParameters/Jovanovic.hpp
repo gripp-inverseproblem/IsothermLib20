@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Jovanovic.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Two-parameter, saturating Jovanovic monolayer isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

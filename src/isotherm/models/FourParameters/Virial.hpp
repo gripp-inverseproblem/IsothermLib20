@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Virial.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Virial mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -17,6 +16,7 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <limits>
 #include <string_view>
 //==============================================================================
 // Isotherm++ headers
@@ -49,19 +49,34 @@ public:
 
     [[nodiscard]] Real evaluate(Real x) const {
         require_nonnegative(x, "independent variable");
-        
         if (x == 0.0) return 0.0;
+        // Bracket the root in t = ln q, so that neither K_H x nor q itself has
+        // to be representable while the bracket is built, then bisect on q.
         const Real lx = std::log(x) + std::log(kh_);
-        const auto response = [&](Real q) { return std::log(q) + q * (a_ + q * (b_ + q * c_)); };
-        Real lo = 0.0, hi = std::max(1.0, kh_ * x);
-        // With negative coefficients the root can exceed K_H x: widen the bracket.
-        while (response(hi) < lx) {
-            lo = hi;
-            hi *= 2.0;
-            if (!std::isfinite(hi)) throw isotherm_error(error_code::no_convergence, "Virial bracket overflow");
+        const Real t_max = std::log(std::numeric_limits<Real>::max());
+        const Real t_min = std::log(std::numeric_limits<Real>::denorm_min());
+        Real t_hi = std::clamp(lx, t_min, t_max);
+        Real t_lo = t_hi;
+        Real step = 1.0;
+        if (response(std::exp(t_hi)) < lx) {
+            for (;;) {
+                t_lo = t_hi;
+                t_hi = std::min(t_hi + step, t_max);
+                step *= 2.0;
+                if (!(response(std::exp(t_hi)) < lx)) break;
+                if (t_hi == t_max) return std::numeric_limits<Real>::infinity(); // q above the double range
+            }
+        } else {
+            for (;;) {
+                t_hi = t_lo;
+                t_lo = std::max(t_lo - step, t_min);
+                step *= 2.0;
+                if (response(std::exp(t_lo)) < lx) break;
+                if (t_lo == t_min) return 0.0; // q below the smallest subnormal
+            }
         }
-        // Bisect to full double resolution: a fixed iteration count cannot resolve
-        // roots far below the initial bracket width (e.g. K*C = 1e-60).
+        // Bisect on q to full double resolution.
+        Real lo = std::exp(t_lo), hi = std::exp(t_hi);
         for (int i = 0; i < 2200; ++i) {
             const Real q = lo + (hi - lo) * 0.5;
             if (q == lo || q == hi) break;
@@ -71,11 +86,20 @@ public:
         return lo + (hi - lo) * 0.5;
     }
 
+    /** @brief dq/dx = K_H exp(-P(q)) / g(q), with P(q) = A q + B q^2 + C q^3. */
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "independent variable for derivative");
         if (x == 0.0) return kh_; // q ~ K_H x as x -> 0
         const Real q = evaluate(x);
-        return q / (x * slope_factor(q));
+        if (!std::isfinite(q)) return q;
+        // Written without q/x: q can underflow while the slope stays representable.
+        const Real p = polynomial(q);
+        const Real damping = std::exp(-p);
+        if (std::isnormal(damping)) {
+            const Real slope = kh_ * damping;
+            if (std::isnormal(slope)) return slope / slope_factor(q);
+        }
+        return std::exp(std::log(kh_) - p) / slope_factor(q);
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 4> parameters() const noexcept {
@@ -88,26 +112,43 @@ public:
     }
 
 private:
+    [[nodiscard]] Real polynomial(Real q) const {
+        return q * (a_ + q * (b_ + q * c_));
+    }
+    /** ln x(q) - ln K_H, increasing in q when the constructor accepts the coefficients. */
+    [[nodiscard]] Real response(Real q) const {
+        if (q == 0.0) return -std::numeric_limits<Real>::infinity();
+        return std::log(q) + polynomial(q);
+    }
     [[nodiscard]] Real slope_factor(Real q) const {
         return 1.0 + q * (a_ + q * (2.0 * b_ + q * 3.0 * c_));
     }
     // g(0) = 1, so g > 0 on (0, inf) holds if the leading behaviour is
     // non-negative and g is positive at every positive stationary point.
+    // The stationary points solve 9C q^2 + 4B q + A = 0. The coefficients are
+    // scaled by their largest magnitude, so the discriminant cannot overflow,
+    // and the root affected by cancellation is taken from Vieta's relation.
     [[nodiscard]] bool monotone() const {
         if (c_ < 0.0) return false;
         if (c_ == 0.0 && b_ < 0.0) return false;
         if (c_ == 0.0 && b_ == 0.0) return a_ >= 0.0;
-        // g'(q) = A + 4B q + 9C q^2
         Real roots[2];
         int count = 0;
         if (c_ == 0.0) {
             roots[count++] = -a_ / (4.0 * b_);
         } else {
-            const Real disc = 16.0 * b_ * b_ - 36.0 * a_ * c_;
+            const Real scale = std::max({std::fabs(a_), 4.0 * std::fabs(b_), 9.0 * c_});
+            const Real qa = 9.0 * c_ / scale, qb = 4.0 * b_ / scale, qc = a_ / scale;
+            const Real disc = qb * qb - 4.0 * qa * qc;
             if (disc >= 0.0) {
                 const Real s = std::sqrt(disc);
-                roots[count++] = (-4.0 * b_ - s) / (18.0 * c_);
-                roots[count++] = (-4.0 * b_ + s) / (18.0 * c_);
+                const Real t = -0.5 * (qb + std::copysign(s, qb));
+                if (t != 0.0) {
+                    roots[count++] = t / qa;
+                    roots[count++] = qc / t;
+                } else {
+                    roots[count++] = 0.0; // qb = 0 and qc = 0: double root at zero
+                }
             }
         }
         for (int i = 0; i < count; ++i) {

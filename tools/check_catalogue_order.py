@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : check_catalogue_order.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Validate catalogue grouping, order and path coverage.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

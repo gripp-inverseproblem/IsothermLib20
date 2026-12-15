@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : smoke_main.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.1
 // Description : GoogleTest-independent comparison with 160-digit references.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

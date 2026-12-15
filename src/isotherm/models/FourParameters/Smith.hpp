@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Smith.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Modified Smith moisture sorption versus temperature at fixed activity.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

@@ -2,7 +2,6 @@
    ==============================================================================
    Name        : DubininRadushkevich.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.1.0
    Description : Classical Dubinin–Radushkevich equation and C++20 usage.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

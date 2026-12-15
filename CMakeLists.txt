@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : CMakeLists.txt
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.1.0
 # Description : Build configuration and dependency discovery.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -10,7 +9,14 @@
 #==============================================================================
 
 cmake_minimum_required(VERSION 3.28)
-project(IsothermPP VERSION 2.1.0 DESCRIPTION "Adsorption isotherm models and scientific catalogue" LANGUAGES CXX)
+# The release number has a single source, src/isotherm/version.hpp.
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/src/isotherm/version.hpp" _isotherm_version_lines
+     REGEX "^#define ISOTHERM_VERSION_(MAJOR|MINOR|PATCH) [0-9]+$")
+foreach(_part MAJOR MINOR PATCH)
+    string(REGEX MATCH "ISOTHERM_VERSION_${_part} ([0-9]+)" _match "${_isotherm_version_lines}")
+    set(_isotherm_version_${_part} "${CMAKE_MATCH_1}")
+endforeach()
+project(IsothermPP VERSION ${_isotherm_version_MAJOR}.${_isotherm_version_MINOR}.${_isotherm_version_PATCH} DESCRIPTION "Adsorption isotherm models and scientific catalogue" LANGUAGES CXX)
 
 list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(ConfigUtils)
@@ -37,6 +43,8 @@ if(ISOTHERM_BUILD_TESTS)
     if(Python3_Interpreter_FOUND)
         add_test(NAME source_headers
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_source_headers.py")
+        add_test(NAME version_consistency
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_version.py")
         add_test(NAME catalogue_order
             COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_catalogue_order.py")
         add_test(NAME model_coverage

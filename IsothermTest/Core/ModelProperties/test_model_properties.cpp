@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_model_properties.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Monotonicity, sign and identity tests that do not depend on references.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

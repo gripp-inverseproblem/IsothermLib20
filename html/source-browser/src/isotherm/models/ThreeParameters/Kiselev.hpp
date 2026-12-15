@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Kiselev.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Implicit Kiselev occupancy relation solved with a bracketed method.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 #include "isotherm/models/ThreeParameters/detail/coverage_solver.hpp"
@@ -48,7 +48,14 @@ public:
         const Real complement = theta < 0.5 ? 1.0 - theta
                                             : theta / ((1.0 + n * theta) * b_ * x);
         const Real log_slope = 1.0 / theta - n / (1.0 + n * theta) + 1.0 / complement;
-        return a_ / (x * log_slope);
+        const Real direct = a_ / (x * log_slope);
+        if (numerics::all_normal(direct)) return direct;
+        // Multiply the log slope by 1 - theta, which keeps it bounded near saturation.
+        const Real log_complement = theta < 0.5
+            ? std::log1p(-theta)
+            : std::log(theta) - std::log1p(n * theta) - std::log(b_) - std::log(x);
+        const Real scaled = complement / theta - n * complement / (1.0 + n * theta) + 1.0;
+        return std::exp(std::log(a_) + log_complement - std::log(x) - std::log(scaled));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

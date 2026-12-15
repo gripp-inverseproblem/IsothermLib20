@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Baudu.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Legacy Baudu expression with a positive low-concentration limit.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/origin.hpp"
 #include "isotherm/core/validation.hpp"
@@ -45,14 +45,26 @@ public:
         if (x == 0.0) return 0.0;
         const Real p = 1.0 - k2_ + k3_;
         const Real z = k1_ * std::pow(x, 1.0 - k2_);
-        return qmax_ * k1_ * std::pow(x, p) / (1.0 + z);
+        const Real xp = std::pow(x, p);
+        const Real direct = qmax_ * k1_ * xp / (1.0 + z);
+        if (std::isfinite(z) && numerics::all_normal(xp, direct)) return direct;
+        const Real log_x = std::log(x);
+        const Real w = std::log(k1_) + (1.0 - k2_) * log_x;
+        return std::exp(std::log(qmax_) + std::log(k1_) + p * log_x - numerics::softplus(w));
     }
 
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
         if (x == 0.0) return baudu_slope_at_zero();
         const Real z = k1_ * std::pow(x, 1.0 - k2_);
-        return evaluate(x) / x * (k3_ + (1.0 - k2_) / (1.0 + z));
+        const Real q = evaluate(x);
+        const Real direct = q / x * (k3_ + (1.0 - k2_) / (1.0 + z));
+        if (std::isfinite(z) && numerics::all_normal(q, direct)) return direct;
+        const Real log_x = std::log(x);
+        const Real w = std::log(k1_) + (1.0 - k2_) * log_x;
+        const Real factor = k3_ + (1.0 - k2_) * numerics::logistic(-w);
+        return numerics::signed_exp(factor, std::log(qmax_) + std::log(k1_) + (k3_ - k2_) * log_x -
+                                          numerics::softplus(w) + std::log(std::fabs(factor)));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

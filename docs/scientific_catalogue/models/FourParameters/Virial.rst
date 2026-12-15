@@ -2,7 +2,6 @@
    ============================================================================
    Name        : Virial.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.1.0
    Description : Scientific equation, numerical domain and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -69,7 +68,14 @@ and only if
 
 because :math:`\mathrm{d}\ln x/\mathrm{d}\ln q=g(q)`. The constructor checks
 this condition at the positive stationary points of :math:`g` and from the
-signs of the leading coefficients. With :math:`A=B=C=0` the equation reduces
+signs of the leading coefficients. The stationary points solve
+:math:`9Cq^2+4Bq+A=0`; the coefficients are scaled by their largest magnitude
+and the root that the usual quadratic formula would lose to cancellation is
+obtained from the product of the roots, so the check remains reliable when
+:math:`|AC|\ll B^2` (before version 2.1.0 such coefficient sets could be
+accepted although :math:`g` became negative). The uptake is bracketed in
+:math:`\ln q` and then bisected in :math:`q`, so neither :math:`K_Hx` nor
+:math:`q` has to be representable while the bracket is built. With :math:`A=B=C=0` the equation reduces
 to Henry's law. The derivative at :math:`x=0` is :math:`K_H`.
 
 Unlike the pressure-explicit literature equation, the public evaluate(x) returns uptake, so an inverse solution is necessary.

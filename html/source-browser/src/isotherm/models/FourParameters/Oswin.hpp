@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Oswin.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Four-parameter temperature-dependent extension of Oswin.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -23,6 +22,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -59,7 +59,9 @@ public:
         }
         if (water_activity == Real{0}) return Real{0};
         const Real ratio = water_activity / (Real{1} - water_activity);
-        return amplitude * std::pow(ratio, Real{1} / exponent_denom);
+        const Real direct = amplitude * std::pow(ratio, Real{1} / exponent_denom);
+        if (numerics::all_normal(direct)) return direct;
+        return std::exp(std::log(amplitude) + log_ratio(water_activity) / exponent_denom);
     }
 
     [[nodiscard]] Real derivative(Real water_activity,
@@ -76,8 +78,13 @@ public:
         }
         const Real value = evaluate(water_activity, temperature_k);
         const Real exponent_denom = denominator_at(temperature_k);
-        return value / (exponent_denom * water_activity
+        const Real direct = value / (exponent_denom * water_activity
                         * (Real{1} - water_activity));
+        if (numerics::all_normal(value, direct)) return direct;
+        // The uptake can underflow while the slope is representable.
+        return std::exp(std::log(amplitude_at(temperature_k)) +
+                        log_ratio(water_activity) / exponent_denom - std::log(exponent_denom) -
+                        std::log(water_activity) - std::log1p(-water_activity));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */
@@ -91,6 +98,10 @@ public:
     }
 
 private:
+    /** @brief ln[a_w/(1 - a_w)]. */
+    [[nodiscard]] static Real log_ratio(Real water_activity) {
+        return std::log(water_activity) - std::log1p(-water_activity);
+    }
     [[nodiscard]] Real amplitude_at(Real temperature_k) const {
         require_positive(temperature_k, "absolute temperature in kelvin");
         const Real amplitude = a_ + b_ * temperature_k;

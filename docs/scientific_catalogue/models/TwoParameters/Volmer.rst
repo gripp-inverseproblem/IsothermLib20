@@ -2,7 +2,6 @@
    ==============================================================================
    Name        : Volmer.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.1.0
    Description : Volmer scientific documentation and numerical parameter sensitivities.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

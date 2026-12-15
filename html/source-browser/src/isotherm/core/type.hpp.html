@@ -31,18 +31,23 @@ a { color:var(--teal); } a:hover { text-decoration:underline; }
 </style></head><body><header><h1>C++ source: type.hpp</h1></header><main class="main"><p class="path">src/isotherm/core/type.hpp</p><div class="card"><div class="browse"><a href="../../../index.html">Source index</a><a href="type.hpp">Original C++ file</a></div><div style="overflow-x:auto"><table class="code-table"><tr id="L1"><td class="line-no"><a href="#L1">1</a></td><td class="code-text"><span class="t-comment">//==============================================================================</span></td></tr>
 <tr id="L2"><td class="line-no"><a href="#L2">2</a></td><td class="code-text"><span class="t-comment">// Name        : type.hpp</span></td></tr>
 <tr id="L3"><td class="line-no"><a href="#L3">3</a></td><td class="code-text"><span class="t-comment">// Authors     : Joao Flavio Vasconcellos</span></td></tr>
-<tr id="L4"><td class="line-no"><a href="#L4">4</a></td><td class="code-text"><span class="t-comment">// Version     : 2.0.0</span></td></tr>
-<tr id="L5"><td class="line-no"><a href="#L5">5</a></td><td class="code-text"><span class="t-comment">// Description : Central floating-point type for Isotherm++ numerical values.</span></td></tr>
-<tr id="L6"><td class="line-no"><a href="#L6">6</a></td><td class="code-text"><span class="t-comment">//</span></td></tr>
-<tr id="L7"><td class="line-no"><a href="#L7">7</a></td><td class="code-text"><span class="t-comment">// Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos</span></td></tr>
-<tr id="L8"><td class="line-no"><a href="#L8">8</a></td><td class="code-text"><span class="t-comment">// Licence     : MIT License (see LICENSE.txt)</span></td></tr>
-<tr id="L9"><td class="line-no"><a href="#L9">9</a></td><td class="code-text"><span class="t-comment">// SPDX-License-Identifier: MIT</span></td></tr>
-<tr id="L10"><td class="line-no"><a href="#L10">10</a></td><td class="code-text"><span class="t-comment">//==============================================================================</span></td></tr>
-<tr id="L11"><td class="line-no"><a href="#L11">11</a></td><td class="code-text">&#8203;</td></tr>
-<tr id="L12"><td class="line-no"><a href="#L12">12</a></td><td class="code-text"><span class="t-comment">#</span><span class="t-comment">pragma once</span></td></tr>
-<tr id="L13"><td class="line-no"><a href="#L13">13</a></td><td class="code-text">&#8203;</td></tr>
-<tr id="L14"><td class="line-no"><a href="#L14">14</a></td><td class="code-text"><span class="t-keyword">namespace</span> <span class="t-name">isotherm</span> {</td></tr>
-<tr id="L15"><td class="line-no"><a href="#L15">15</a></td><td class="code-text">&#8203;</td></tr>
-<tr id="L16"><td class="line-no"><a href="#L16">16</a></td><td class="code-text"><span class="t-keyword">using</span> <span class="t-name"><a href="#L16" title="Definition of Real">Real</a></span> <span class="t-operator">=</span> <span class="t-keyword">double</span>;</td></tr>
-<tr id="L17"><td class="line-no"><a href="#L17">17</a></td><td class="code-text">&#8203;</td></tr>
-<tr id="L18"><td class="line-no"><a href="#L18">18</a></td><td class="code-text">} <span class="t-comment">// namespace isotherm</span></td></tr></table></div></div></main></body></html>
+<tr id="L4"><td class="line-no"><a href="#L4">4</a></td><td class="code-text"><span class="t-comment">// Description : Central floating-point type for Isotherm++ numerical values.</span></td></tr>
+<tr id="L5"><td class="line-no"><a href="#L5">5</a></td><td class="code-text"><span class="t-comment">//</span></td></tr>
+<tr id="L6"><td class="line-no"><a href="#L6">6</a></td><td class="code-text"><span class="t-comment">// Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos</span></td></tr>
+<tr id="L7"><td class="line-no"><a href="#L7">7</a></td><td class="code-text"><span class="t-comment">// Licence     : MIT License (see LICENSE.txt)</span></td></tr>
+<tr id="L8"><td class="line-no"><a href="#L8">8</a></td><td class="code-text"><span class="t-comment">// SPDX-License-Identifier: MIT</span></td></tr>
+<tr id="L9"><td class="line-no"><a href="#L9">9</a></td><td class="code-text"><span class="t-comment">//==============================================================================</span></td></tr>
+<tr id="L10"><td class="line-no"><a href="#L10">10</a></td><td class="code-text">&#8203;</td></tr>
+<tr id="L11"><td class="line-no"><a href="#L11">11</a></td><td class="code-text"><span class="t-comment">#</span><span class="t-comment">pragma once</span></td></tr>
+<tr id="L12"><td class="line-no"><a href="#L12">12</a></td><td class="code-text">&#8203;</td></tr>
+<tr id="L13"><td class="line-no"><a href="#L13">13</a></td><td class="code-text"><span class="t-comment">// Parameter and result validation relies on std::isfinite and std::isnan,</span></td></tr>
+<tr id="L14"><td class="line-no"><a href="#L14">14</a></td><td class="code-text"><span class="t-comment">// which -ffast-math and -ffinite-math-only allow the compiler to remove.</span></td></tr>
+<tr id="L15"><td class="line-no"><a href="#L15">15</a></td><td class="code-text"><span class="t-comment">#</span><span class="t-comment">if defined(__FAST_MATH__) || defined(__FINITE_MATH_ONLY__) &amp;&amp; __FINITE_MATH_ONLY__</span></td></tr>
+<tr id="L16"><td class="line-no"><a href="#L16">16</a></td><td class="code-text"><span class="t-comment">#</span><span class="t-comment">error &quot;Isotherm++ must not be compiled with -ffast-math or -ffinite-math-only: they disable its validation of non-finite values.&quot;</span></td></tr>
+<tr id="L17"><td class="line-no"><a href="#L17">17</a></td><td class="code-text"><span class="t-comment">#</span><span class="t-comment">endif</span></td></tr>
+<tr id="L18"><td class="line-no"><a href="#L18">18</a></td><td class="code-text">&#8203;</td></tr>
+<tr id="L19"><td class="line-no"><a href="#L19">19</a></td><td class="code-text"><span class="t-keyword">namespace</span> <span class="t-name">isotherm</span> {</td></tr>
+<tr id="L20"><td class="line-no"><a href="#L20">20</a></td><td class="code-text">&#8203;</td></tr>
+<tr id="L21"><td class="line-no"><a href="#L21">21</a></td><td class="code-text"><span class="t-keyword">using</span> <span class="t-name"><a href="#L21" title="Definition of Real">Real</a></span> <span class="t-operator">=</span> <span class="t-keyword">double</span>;</td></tr>
+<tr id="L22"><td class="line-no"><a href="#L22">22</a></td><td class="code-text">&#8203;</td></tr>
+<tr id="L23"><td class="line-no"><a href="#L23">23</a></td><td class="code-text">} <span class="t-comment">// namespace isotherm</span></td></tr></table></div></div></main></body></html>

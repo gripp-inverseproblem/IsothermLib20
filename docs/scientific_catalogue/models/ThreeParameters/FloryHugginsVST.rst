@@ -2,7 +2,6 @@
    ============================================================================
    Name        : FloryHugginsVST.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.1.0
    Description : Scientific equation, numerical domain and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

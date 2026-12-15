@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : verify_driver.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Prints library uptake and derivative for the verification grids.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

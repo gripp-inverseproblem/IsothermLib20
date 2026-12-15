@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : main.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Generate scientific CSV observations from compiled MarczewskiJaroniec C++20 code.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

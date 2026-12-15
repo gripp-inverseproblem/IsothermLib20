@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Sips.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Legacy Sips expression; equivalent to Langmuir–Freundlich after exponent and affinity reparameterisation.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/origin.hpp"
 #include "isotherm/core/validation.hpp"
@@ -39,13 +39,24 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         const Real q = a_, k = b_, n = c_;
         if (x == 0.0) return 0.0;
-        return q * std::pow(k * x, 1.0 / n) / (1.0 + std::pow(k * x, 1.0 / n));
+        const Real kx = k * x;
+        const Real u = std::pow(kx, 1.0 / n);
+        const Real direct = q * u / (1.0 + u);
+        if (numerics::all_normal(kx, u, direct)) return direct;
+        const Real z = (std::log(k) + std::log(x)) / n;
+        return std::exp(std::log(q) - numerics::softplus(-z));
     }
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
         if (x == 0.0) return power_law_slope_at_zero(a_ * std::pow(b_, 1.0 / c_), 1.0 / c_, "Sips");
         const Real q = a_, k = b_, n = c_;
-        return q * std::pow(k * x, 1.0 / n) / (n * x * std::pow(1.0 + std::pow(k * x, 1.0 / n), 2.0));
+        const Real kx = k * x;
+        const Real u = std::pow(kx, 1.0 / n);
+        const Real den = n * x * std::pow(1.0 + u, 2.0);
+        const Real direct = q * u / den;
+        if (numerics::all_normal(kx, u, den, direct)) return direct;
+        const Real z = (std::log(k) + std::log(x)) / n;
+        return std::exp(std::log(q) + z - std::log(n) - std::log(x) - 2.0 * numerics::softplus(z));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */
