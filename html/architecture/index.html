@@ -41,6 +41,7 @@
     <script src="../_static/documentation_options.js?v=4217084a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'architecture/index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../_static/external_links.js?v=22565783"></script>
@@ -372,6 +373,23 @@ validate the independent variable and reject non-finite results, and
 which read parameters or return a new, validated model with replaced values.
 Individual model implementations remain responsible for their physical domain
 and parameter restrictions.</p>
+<p>The signature concepts do not distinguish a concentration from a relative
+pressure, a water activity or a temperature. <code class="docutils literal notranslate"><span class="pre">isotherm_in&lt;Model,</span> <span class="pre">V&gt;</span></code> and its
+shorthand <code class="docutils literal notranslate"><span class="pre">concentration_isotherm&lt;Model&gt;</span></code> add that condition from
+<code class="docutils literal notranslate"><span class="pre">model_traits&lt;Model&gt;::variable</span></code>, so a solver that adds
+<span class="math notranslate nohighlight">\(\mathrm{d}q/\mathrm{d}C\)</span> to a storage term can reject, at compile time,
+a model whose independent variable is temperature:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">template</span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">Model</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">requires</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">differentiable_scalar_isotherm</span><span class="o">&lt;</span><span class="n">Model</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">             </span><span class="n">isotherm</span><span class="o">::</span><span class="n">concentration_isotherm</span><span class="o">&lt;</span><span class="n">Model</span><span class="o">&gt;</span>
+<span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">capacity</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Model</span><span class="o">&amp;</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">c</span><span class="p">,</span>
+<span class="w">                        </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">eps</span><span class="p">,</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">Real</span><span class="w"> </span><span class="n">rho</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">eps</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rho</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">isotherm</span><span class="o">::</span><span class="n">derivative</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The concepts check the kind of variable, not its units, which remain the
+responsibility of the caller.</p>
 </section>
 <section id="derivatives-and-implicit-models">
 <h2>Derivatives and implicit models</h2>

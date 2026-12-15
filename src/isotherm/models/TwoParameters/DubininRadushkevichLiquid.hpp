@@ -56,13 +56,13 @@ public:
         require_positive(temperature, "temperature in kelvin");
         if (concentration == 0.0) return 0.0;
         const Real epsilon = gas_constant_ * temperature * polanyi_log(concentration);
-        const Real value = evaluate(concentration, temperature);
-        // Form the derivative from logarithmic uptake to avoid 0 * infinity.
-        if (value == 0.0) return 0.0;
+        // Work with ln q rather than q: the slope can be a normal number
+        // where q itself underflows.
+        const Real log_value = std::log(capacity_) - energy_coefficient_ * epsilon * epsilon;
         const Real log_slope = std::log(2.0) + std::log(energy_coefficient_) +
             std::log(epsilon) + std::log(gas_constant_) + std::log(temperature) -
             std::log(concentration) - std::log1p(concentration);
-        return std::exp(std::log(value) + log_slope);
+        return std::exp(log_value + log_slope);
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

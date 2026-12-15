@@ -66,13 +66,14 @@ public:
         if (relative_pressure == 0.0) return 0.0;
         const Real log_term = minus_log(relative_pressure);
         if (log_term == 0.0) return 0.0;
-        const Real value = evaluate(relative_pressure, temperature);
-        // Form the derivative from logarithmic uptake to avoid 0 * infinity.
-        if (value == 0.0) return 0.0;
+        // Work with ln q rather than q: the slope can be a normal number
+        // where q itself underflows, for example near x = 1e-20.
         const Real rt = gas_constant_ * temperature;
+        const Real epsilon = rt * log_term;
+        const Real log_value = std::log(capacity_) - energy_coefficient_ * epsilon * epsilon;
         const Real log_slope = std::log(2.0) + std::log(energy_coefficient_) +
             2.0 * std::log(rt) + std::log(log_term) - std::log(relative_pressure);
-        return std::exp(std::log(value) + log_slope);
+        return std::exp(log_value + log_slope);
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

@@ -2,7 +2,7 @@
 #==============================================================================
 # Name        : verify_tables.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.1
+# Version     : 2.1.0
 # Description : Builds the verification CSV and LaTeX tables.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -13,9 +13,11 @@
 """Build the verification CSV and LaTeX tables from results.json."""
 import csv
 import json
+import re
 import statistics as st
 import sys
 from mpmath import mpf
+from pathlib import Path
 
 import verify_reference as R
 
@@ -23,14 +25,32 @@ U = 2.0 ** -53
 rows = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "results.json"))
 impl = set(R.IMPL)
 
+# Case metadata: the C++ class, its constructor arguments in the order of
+# model_traits::parameter_names and the temperature (0 when not used), so
+# that each row can be reproduced without other files.
+_registry = {name: (cls, args.replace(" ", "")) for name, cls, args in re.findall(
+    r'r\["(\w+)"\] = (?:scalar|thermal)\(m::(\w+)\{([^}]*)\}\);',
+    (Path(__file__).resolve().parent / "verify_driver.cpp").read_text())}
+_temps = {name: t for name, t, _ in R.grids()}
+with open("verification_cases.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["case", "class", "parameters", "temperature_K", "equation"])
+    for name in sorted(_registry):
+        cls, args = _registry[name]
+        w.writerow([name, cls, args.replace(",", ";"), _temps[name],
+                    "implicit" if name in impl else "explicit"])
+
 with open("verification_points.csv", "w", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["model", "equation", "x", "q_lib", "q_ref", "rel_err_q",
-                "dqdx_lib", "dqdx_ref", "rel_err_dqdx", "below_normal_range"])
+    w.writerow(["case", "equation", "x", "q_lib", "q_ref", "rel_err_q",
+                "dqdx_lib", "dqdx_ref", "rel_err_dqdx", "below_normal_range",
+                "class", "parameters", "temperature_K"])
     for r in rows:
+        cls, args = _registry[r["model"]]
         w.writerow([r["model"], "implicit" if r["model"] in impl else "explicit", r["x"],
                     r["q_lib"], r["q_ref"], f"{r['eq']:.3e}", r["d_lib"], r["d_ref"],
-                    f"{r['ed']:.3e}", int(r["underflow"])])
+                    f"{r['ed']:.3e}", int(r["underflow"]), cls, args.replace(",", ";"),
+                    _temps[r["model"]]])
 
 
 def kappa(r):
