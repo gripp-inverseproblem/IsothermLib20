@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_parameters.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Read and replace access to the parameters of every model.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

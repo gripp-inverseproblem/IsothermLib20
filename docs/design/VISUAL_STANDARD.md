@@ -2,7 +2,6 @@
 ==============================================================================
 Name        : VISUAL_STANDARD.md
 Authors     : Joao Flavio Vasconcellos
-Version     : 2.0.0
 Description : Approved scientific documentation colour and layout identity.
 
 Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

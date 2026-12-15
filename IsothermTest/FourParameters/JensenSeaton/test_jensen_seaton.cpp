@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_jensen_seaton.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Mathematical and domain verification for JensenSeaton.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

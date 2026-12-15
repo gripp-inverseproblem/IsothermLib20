@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : check_remaining_models.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Validate traits and types in other parameter groups.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

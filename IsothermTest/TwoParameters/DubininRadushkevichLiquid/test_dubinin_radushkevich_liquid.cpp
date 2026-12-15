@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_dubinin_radushkevich_liquid.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Independent numerical and domain tests of DubininRadushkevichLiquid.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

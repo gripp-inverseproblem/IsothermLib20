@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Langmuir.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Numerically stable, two-parameter Langmuir adsorption model.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -25,6 +24,7 @@
 //==============================================================================
 
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -52,22 +52,13 @@ public:
     /** @brief Evaluate Langmuir uptake at a non-negative concentration. */
     [[nodiscard]] Real evaluate(Real concentration) const {
         require_nonnegative(concentration, "equilibrium concentration");
-        const Real scaled = affinity_ * concentration;
-        if (std::isinf(scaled)) {
-            return capacity_;
-        }
-        return capacity_ * (scaled / (1.0 + scaled));
+        return numerics::langmuir_term(capacity_, affinity_, concentration);
     }
 
     /** @brief Analytical concentration derivative dq/dC. */
     [[nodiscard]] Real derivative(Real concentration) const {
         require_nonnegative(concentration, "equilibrium concentration");
-        const Real scaled = affinity_ * concentration;
-        if (std::isinf(scaled)) {
-            return 0.0;
-        }
-        const Real inv = 1.0 / (1.0 + scaled);
-        return (capacity_ * inv) * (affinity_ * inv);
+        return numerics::langmuir_slope(capacity_, affinity_, concentration);
     }
 
     [[nodiscard]] Real capacity() const noexcept { return capacity_; }

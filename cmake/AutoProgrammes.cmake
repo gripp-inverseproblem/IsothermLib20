@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : AutoProgrammes.cmake
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Discover model examples and tests without manual CMake edits.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

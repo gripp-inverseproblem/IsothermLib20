@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Jossens.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Loading-implicit Jossens isotherm C = (q/H) exp(F q^p).
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/error.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/traits.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
@@ -54,7 +54,10 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         if (x == 0.0) return h_;
         const Real q = solve_uptake(x);
-        return q / (x * (1.0 + f_ * p_ * std::pow(q, p_)));
+        const Real direct = q / (x * (1.0 + f_ * p_ * std::pow(q, p_)));
+        if (numerics::all_normal(direct)) return direct;
+        const Real log_q = std::log(q);
+        return std::exp(log_q - std::log(x) - numerics::softplus(std::log(f_ * p_) + p_ * log_q));
     }
 
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {

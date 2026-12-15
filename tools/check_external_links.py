@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : check_external_links.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Check offline syntax of external catalogue hyperlinks.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : build_source_browser.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Generate offline C++ source pages with verified symbol links.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -51,6 +50,8 @@ BASE_FILES = (
     "src/isotherm/core/evaluation.hpp",
     "src/isotherm/core/parameters.hpp",
     "src/isotherm/core/origin.hpp",
+    "src/isotherm/core/numerics.hpp",
+    "src/isotherm/version.hpp",
     "src/isotherm/models/OneParameter/Henry.hpp",
     "Examples/OneParameter/Henry/main.cpp",
     "IsothermTest/OneParameter/Henry/test_henry.cpp",

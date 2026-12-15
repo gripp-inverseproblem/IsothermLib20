@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : ConfigOptions.cmake
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Isotherm++ 2.0 project configuration.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

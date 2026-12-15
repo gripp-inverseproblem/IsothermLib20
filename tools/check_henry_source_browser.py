@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : check_henry_source_browser.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Validate generated Henry source pages and raw files.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

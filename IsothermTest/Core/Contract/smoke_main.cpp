@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : smoke_main.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Standalone CTest verification of the model core.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

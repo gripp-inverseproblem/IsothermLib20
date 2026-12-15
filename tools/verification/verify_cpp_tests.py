@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : verify_cpp_tests.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.1
 # Description : Writes the 160-digit reference values as a C++ test header.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -48,7 +47,6 @@ out = []
 out.append("""//==============================================================================
 // Name        : reference_values.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.1
 // Description : 160-digit reference uptakes and derivatives for every model.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

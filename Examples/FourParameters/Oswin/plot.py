@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : plot.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Plot C++20 results for four-parameter extended Oswin.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_reference_values.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.1
 // Description : GoogleTest comparison of every model with 160-digit references.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

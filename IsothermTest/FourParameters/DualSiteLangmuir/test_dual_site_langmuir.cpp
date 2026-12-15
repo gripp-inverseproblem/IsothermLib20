@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_dual_site_langmuir.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Mathematical and domain verification for DualSiteLangmuir.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

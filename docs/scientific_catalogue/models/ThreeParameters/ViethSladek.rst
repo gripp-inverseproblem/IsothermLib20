@@ -2,7 +2,6 @@
    ==============================================================================
    Name        : ViethSladek.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.1.0
    Description : Model equation, validity, code example and reproducible figures.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

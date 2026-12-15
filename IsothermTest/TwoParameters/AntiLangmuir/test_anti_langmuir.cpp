@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_anti_langmuir.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Mathematical and domain verification for AntiLangmuir.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

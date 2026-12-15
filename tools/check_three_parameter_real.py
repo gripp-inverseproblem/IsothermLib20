@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : check_three_parameter_real.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Check shared Real type in three-parameter APIs.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

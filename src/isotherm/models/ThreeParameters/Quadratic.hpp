@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Quadratic.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Quadratic mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +21,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -40,7 +40,11 @@ public:
         
         if (x == 0.0) return 0.0;
         const Real d = 1.0 + ka_ * x + kb_ * x * x;
-        return qmax_ * x * (ka_ + 2.0 * kb_ * x) / d;
+        const Real direct = qmax_ * x * (ka_ + 2.0 * kb_ * x) / d;
+        if (std::isfinite(d) && numerics::all_normal(direct)) return direct;
+        // Divide numerator and denominator by x^2, y = 1/x, so that x^2 is not formed.
+        const Real y = 1.0 / x;
+        return qmax_ * (ka_ * y + 2.0 * kb_) / ((y + ka_) * y + kb_);
     }
 
     [[nodiscard]] Real derivative(Real x) const {
@@ -50,7 +54,12 @@ public:
         // Simplified numerator: the x^3 and x terms of N'D - ND' cancel
         // exactly, so they are not formed in floating point.
         const Real d = 1.0 + ka_ * x + kb_ * x * x;
-        return qmax_ * (ka_ + 4.0 * kb_ * x + ka_ * kb_ * x * x) / (d * d);
+        const Real direct = qmax_ * (ka_ + 4.0 * kb_ * x + ka_ * kb_ * x * x) / (d * d);
+        if (std::isfinite(d * d) && numerics::all_normal(direct)) return direct;
+        // Same quotient divided by x^4, y = 1/x; the factor y^2 is applied last.
+        const Real y = 1.0 / x;
+        const Real dy = (y + ka_) * y + kb_;
+        return (qmax_ * ((ka_ * y + 4.0 * kb_) * y + ka_ * kb_) / (dy * dy)) * y * y;
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {

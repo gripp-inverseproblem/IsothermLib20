@@ -2,7 +2,6 @@
 ==============================================================================
 Name        : README.md
 Authors     : Joao Flavio Vasconcellos
-Version     : 2.1.0
 Description : Overview, installation and use of the Isotherm++ 2.0 library.
 
 Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -114,6 +113,26 @@ the same member functions and a `model_traits` specialisation; see
 
 Invalid parameters or inputs raise `isotherm::isotherm_error` with an error
 code. The library never terminates the host program.
+
+The free functions `evaluate` and `derivative` also reject a non-finite
+result. The member functions `m.evaluate(x)` and `m.derivative(x)` skip that
+check and may return NaN or infinity where the exact result lies outside the
+double range; use the free functions unless that check is done by the caller.
+`evaluate_into` requires the input and output spans not to overlap partially;
+identical spans are allowed.
+
+Each model evaluates its formula directly and, when an intermediate product or
+power overflows or underflows although the result itself is representable,
+falls back to an equivalent expression in logarithms. The library therefore
+returns zero only where the exact result is below the smallest subnormal.
+
+Isotherm++ relies on `std::isfinite` and `std::isnan` for validation. Do not
+compile it with `-ffast-math` or `-ffinite-math-only`, which allow the compiler
+to remove those checks; the headers stop the compilation with an error if
+either option is detected.
+
+The release number is defined once, in `src/isotherm/version.hpp`, and is
+available as `isotherm::version`.
 
 ## Requirements
 

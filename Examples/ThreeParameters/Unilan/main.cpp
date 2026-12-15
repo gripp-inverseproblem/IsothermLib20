@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : main.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Generate reproducible CSV observations using compiled Unilan.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

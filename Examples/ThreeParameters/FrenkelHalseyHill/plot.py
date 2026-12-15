@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : plot.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Scientific SVG figures from the compiled FHH C++20 example.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

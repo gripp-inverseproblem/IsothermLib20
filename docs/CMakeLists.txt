@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : CMakeLists.txt
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Discover Sphinx in the selected Python environment and build
 #               matching Sphinx HTML and HTML/CSS PDF documentation.
 #

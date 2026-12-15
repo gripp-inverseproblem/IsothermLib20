@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : build_print_pdf.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Compose the Sphinx HTML pages into an A4 CSS-rendered PDF.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

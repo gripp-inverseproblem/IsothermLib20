@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Henderson.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Henderson moisture sorption at fixed water activity versus absolute temperature.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

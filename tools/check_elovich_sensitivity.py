@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : check_elovich_sensitivity.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Check the compiled Elovich example numerically.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

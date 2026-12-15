@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_fowler_guggenheim.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Independent reference, derivative and domain tests for FowlerGuggenheim.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

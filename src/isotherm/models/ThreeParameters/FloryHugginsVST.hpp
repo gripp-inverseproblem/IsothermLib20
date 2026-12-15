@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : FloryHugginsVST.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : FloryHugginsVST mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +21,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -68,7 +68,15 @@ public:
             : qmax_ * theta * std::exp(alpha_ * alpha_ * theta / (1.0 + alpha_ * theta)) / (kh_ * x);
         const Real d = 1.0 / (theta * complement) +
                          alpha_ * alpha_ / std::pow(1.0 + alpha_ * theta, 2.0);
-        return qmax_ / (x * d);
+        const Real direct = qmax_ / (x * d);
+        if (numerics::all_normal(direct)) return direct;
+        // Multiply d by 1 - theta, which keeps it bounded near saturation.
+        const Real log_complement = theta < 0.5
+            ? std::log1p(-theta)
+            : std::log(qmax_) + std::log(theta) + alpha_ * alpha_ * theta / (1.0 + alpha_ * theta) -
+              std::log(kh_) - std::log(x);
+        const Real scaled = 1.0 / theta + complement * alpha_ * alpha_ / std::pow(1.0 + alpha_ * theta, 2.0);
+        return std::exp(std::log(qmax_) + log_complement - std::log(x) - std::log(scaled));
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {

@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : FloryHuggins.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : FloryHuggins mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +21,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -59,7 +59,13 @@ public:
         // because forming it by subtraction loses relative accuracy.
         const Real complement = theta < 0.5 ? 1.0 - theta
                                             : std::pow(theta / (k_ * x), 1.0 / n_);
-        return qmax_ * theta * complement / (x * (1.0 + (n_ - 1.0) * theta));
+        const Real direct = qmax_ * theta * complement / (x * (1.0 + (n_ - 1.0) * theta));
+        if (numerics::all_normal(direct)) return direct;
+        const Real log_complement = theta < 0.5
+            ? std::log1p(-theta)
+            : (std::log(theta) - std::log(k_) - std::log(x)) / n_;
+        return std::exp(std::log(qmax_) + std::log(theta) + log_complement - std::log(x) -
+                        std::log1p((n_ - 1.0) * theta));
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {

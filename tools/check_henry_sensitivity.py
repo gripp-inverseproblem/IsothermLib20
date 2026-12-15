@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : check_henry_sensitivity.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Check the compiled Henry example against references.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

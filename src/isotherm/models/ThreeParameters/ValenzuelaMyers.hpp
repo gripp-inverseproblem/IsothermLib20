@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : ValenzuelaMyers.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Valenzuela–Myers integrated heterogeneity equation; reciprocal affinity in log terms.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

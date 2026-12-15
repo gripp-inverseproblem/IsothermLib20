@@ -2,7 +2,6 @@
    ==============================================================================
    Name        : index.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.1.0
    Description : User installation and C++ integration guide.
 
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

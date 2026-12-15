@@ -2,7 +2,6 @@
    ==============================================================================
    Name        : index.rst
    Authors     : Joao Flavio Vasconcellos
-   Version     : 2.1.0
    Description : Isotherm++ 2.0 project source and documentation.
    
    Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -62,6 +61,31 @@ compute the adsorbed amount numerically, in most cases by bisection on an
 interval that contains the root, to the resolution of double precision; the
 derivative then follows from implicit differentiation at that value.
 
+Numerical policy
+----------------
+
+A formula that is correct in exact arithmetic can fail in double precision
+when an intermediate leaves the representable range while the result does not:
+:math:`x^n` can overflow in the denominator of a saturating isotherm, or a
+product such as :math:`KC` can underflow before it is multiplied by a large
+capacity. Each model therefore evaluates its formula as written, which is the
+most accurate route for ordinary arguments, and accepts the result when it and
+the intermediates that can leave the range are normal numbers. Otherwise it
+falls back to an equivalent expression in logarithms, built from the helpers
+in ``isotherm/core/numerics.hpp``: a softplus :math:`\ln(1+e^z)`, a logistic
+function evaluated on the side where the exponential cannot overflow, and
+:math:`\ln(e^a+e^b)`. The fallback loses about :math:`|\ln y|` units in the last
+place of a result :math:`y`, so it is used only where the direct formula has
+already failed. A result is zero only where the exact value is below the
+smallest subnormal number. The test programme ``ScaleRobustness`` holds
+arguments of this kind with 400-digit references from
+``tools/verification/scale_cases.py``.
+
+The validation relies on ``std::isfinite`` and ``std::isnan``. The library
+must not be compiled with ``-ffast-math`` or ``-ffinite-math-only``, which let
+the compiler remove those checks; ``isotherm/core/type.hpp`` stops the
+compilation with an error when either option is detected.
+
 Data and units
 --------------
 
@@ -75,7 +99,16 @@ Error handling
 --------------
 
 Errors are raised as ``isotherm_error`` exceptions with explicit codes.
-No library operation calls ``exit`` or terminates the host application.
+No library operation calls ``exit`` or terminates the host application. The
+free function ``parameters`` is ``noexcept`` only when the model's own
+``parameters`` member is, so a user-defined model that throws there does not
+terminate the program.
+
+The free functions ``evaluate`` and ``derivative`` reject a non-finite result;
+the member functions of the models do not, and may return NaN or infinity
+where the exact result lies outside the double range. ``evaluate_into``
+requires its input and output spans not to overlap partially; identical spans
+are allowed.
 Bulk evaluations write incrementally and do not provide rollback if a
 later point fails.
 

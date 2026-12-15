@@ -1,13 +1,14 @@
 //==============================================================================
 // Name        : DubininRadushkevich.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Classical Dubinin–Radushkevich equation in relative pressure.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
 // Licence     : MIT License (see LICENSE.txt)
 // SPDX-License-Identifier: MIT
 //==============================================================================
+
+#pragma once
 
 //==============================================================================
 // C++ standard library headers
@@ -23,6 +24,7 @@
 //==============================================================================
 
 #include "isotherm/core/gas_constant.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/traits.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
@@ -56,7 +58,12 @@ public:
         require_positive(temperature, "temperature in kelvin");
         if (relative_pressure == 0.0) return 0.0;
         const Real epsilon = gas_constant_ * temperature * minus_log(relative_pressure);
-        return capacity_ * std::exp(-energy_coefficient_ * epsilon * epsilon);
+        const Real exponent = energy_coefficient_ * epsilon * epsilon;
+        const Real factor = std::exp(-exponent);
+        const Real direct = capacity_ * factor;
+        if (numerics::all_normal(factor, direct)) return direct;
+        // The exponential can underflow before it is multiplied by q_s.
+        return std::exp(std::log(capacity_) - exponent);
     }
 
     /** @brief dq/dx = 2 beta epsilon RT q / x; zero at x = 0 and at x = 1. */

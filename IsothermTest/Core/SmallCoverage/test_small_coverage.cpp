@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_small_coverage.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Bisection-based implicit models at extreme concentrations.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

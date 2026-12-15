@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_sips.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Independent reference, derivative and domain tests for Sips.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

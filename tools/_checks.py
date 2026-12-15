@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : _checks.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.0.0
 # Description : Shared consistency assertions for repository and CSV checks.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

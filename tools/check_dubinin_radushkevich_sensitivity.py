@@ -2,7 +2,6 @@
 #==============================================================================
 # Name        : check_dubinin_radushkevich_sensitivity.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.1.0
 # Description : Check the Dubinin-Radushkevich CSV sensitivities.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

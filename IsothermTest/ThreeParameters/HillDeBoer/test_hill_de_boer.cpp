@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_hill_de_boer.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Independent reference, derivative and domain tests for HillDeBoer.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

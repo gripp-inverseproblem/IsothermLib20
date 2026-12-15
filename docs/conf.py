@@ -1,7 +1,6 @@
 #==============================================================================
 # Name        : conf.py
 # Authors     : Joao Flavio Vasconcellos
-# Version     : 2.1.0
 # Description : Shared Sphinx configuration for an HTML/CSS scientific manual.
 #
 # Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -13,9 +12,15 @@
 
 from __future__ import annotations
 
+import re
+from pathlib import Path
+
 project = "Isotherm++"
-version = "2.1"
-release = "2.1.0"
+# The release number is read from its single source, src/isotherm/version.hpp.
+_header = (Path(__file__).resolve().parents[1] / "src/isotherm/version.hpp").read_text(encoding="utf-8")
+release = ".".join(re.search(rf"^#define ISOTHERM_VERSION_{part} (\d+)$", _header, re.M).group(1)
+                   for part in ("MAJOR", "MINOR", "PATCH"))
+version = release.rsplit(".", 1)[0]
 author = "Joao Flavio Vasconcellos"
 copyright = "2026, Joao Flavio Vasconcellos"
 language = "en"
