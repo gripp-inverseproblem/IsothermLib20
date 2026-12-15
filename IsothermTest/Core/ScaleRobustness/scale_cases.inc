@@ -1,5 +1,5 @@
 //==============================================================================
-// Name        : scale_cases.hpp
+// Name        : scale_cases.inc
 // Authors     : Joao Flavio Vasconcellos
 // Description : References for arguments whose intermediates leave the double range.
 //

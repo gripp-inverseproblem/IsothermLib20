@@ -128,7 +128,7 @@ for name, ctor, arg, temp, qty, fun in cases():
                 f'{"true" if qty == "d" else "false"}, {mp.nstr(value, 20, min_fixed=0, max_fixed=0)}}},')
 
 header = f"""//==============================================================================
-// Name        : scale_cases.hpp
+// Name        : scale_cases.inc
 // Authors     : Joao Flavio Vasconcellos
 // Description : References for arguments whose intermediates leave the double range.
 //
