@@ -42,6 +42,19 @@ namespace m = isotherm::models;
 // and sorption decreases with temperature; they are not isotherms in x.
 const std::set<std::string_view> kFunctionsOfTemperature{"Henderson", "Smith"};
 
+// Catalogued cases whose right derivative at x = 0 is unbounded, from the
+// behaviour of the uptake near zero:
+//   Freundlich (n = 2): q ~ K x^(1/2); Sips (n = 1.3): q ~ c x^(1/1.3);
+//   Baudu: q ~ c x^0.9625; Fritz-Schlunder IV: q ~ c x^0.779;
+//   Fritz-Schlunder V: q ~ c x^0.0746; Marczewski-Jaroniec (m = 0.082):
+//   q ~ c x^0.082; Oswin (C + D T = 2.0): q ~ c a_w^0.5;
+//   Halsey, Frenkel-Halsey-Hill, MacMillan-Teller, Harkins-Jura: q decays
+//   only as a power of 1/ln(1/x), so q/x -> infinity.
+const std::set<std::string_view> kUnboundedAtZero{
+    "Freundlich", "Sips", "Baudu", "FritzSchlunderIV", "FritzSchlunderV",
+    "MarczewskiJaroniec", "Oswin", "Halsey", "FrenkelHalseyHill",
+    "MacMillanTeller", "HarkinJura"};
+
 class ModelProperties : public ::testing::TestWithParam<Case> {};
 
 // Properties of every catalogued parameter set, evaluated on a dense grid
@@ -98,8 +111,14 @@ TEST_P(ModelProperties, DerivativeAtZeroIsTheLimitOrRejected) {
         if (slope == 0.0) EXPECT_LT(ratio, 1e-3) << c.name;
         else EXPECT_NEAR(ratio, slope, 1e-6 * slope) << c.name;
     } else {
-        EXPECT_GT(ratio, ratio_far) << c.name << " rejects a slope that does not diverge";
+        EXPECT_GT(ratio, ratio_far) << c.name;
     }
+    // A growing q(x)/x does not prove divergence (it also grows for Langmuir),
+    // so the cases with an unbounded slope at zero are listed explicitly, each
+    // with the reason, and the rejection must match the list exactly.
+    EXPECT_EQ(!finite, kUnboundedAtZero.contains(c.name))
+        << c.name << (finite ? " returns a slope that should diverge"
+                             : " rejects a slope that should be finite");
 }
 
 INSTANTIATE_TEST_SUITE_P(AllModels, ModelProperties,
@@ -201,6 +220,32 @@ TEST(ModelIdentities, DubininAstakhovWithExponentTwoIsDubininRadushkevich) {
 
 // Boundaries of the admissible domains: the last admissible value is accepted
 // and the first inadmissible one rejected.
+// Regression tests for values that a reference computed at the catalogued
+// points would not reach.
+TEST(ModelNumerics, DubininRadushkevichSlopeWhereUptakeUnderflows) {
+    // q = 5.13e-326 rounds to zero, but dq/dx = 1.6724299e-304 is a normal number.
+    const m::DubininRadushkevich dr{2.7, 5.754822026271385e-8};
+    EXPECT_EQ(isotherm::evaluate(dr, 1e-20, 298.15), 0.0);
+    EXPECT_NEAR(isotherm::derivative(dr, 1e-20, 298.15), 1.6724298540600131e-304, 1e-12 * 1.67e-304);
+}
+
+TEST(ModelNumerics, RadkePrausnitsIIIAtVerySmallConcentration) {
+    // The form A K C/(K + C^(1-n)) avoids the overflow of C^(n-1).
+    const m::RadkePrausnitsIII rp{5.0, 0.65, 0.0};
+    EXPECT_NEAR(isotherm::evaluate(rp, 1e-200), 5e-200, 1e-14 * 5e-200);
+    EXPECT_NEAR(isotherm::derivative(rp, 1e-200), 5.0, 1e-14 * 5.0);
+    EXPECT_NEAR(isotherm::derivative(m::RadkePrausnitsIII{5.0, 0.65, 0.7}, 1e-300), 5.0, 1e-12);
+}
+
+// The variable concepts reject a model whose independent variable is not the
+// one a solver expects, which the signature concepts cannot do.
+static_assert(isotherm::concentration_isotherm<m::Langmuir>);
+static_assert(isotherm::concentration_isotherm<m::FowlerGuggenheim>);
+static_assert(!isotherm::concentration_isotherm<m::Smith>);
+static_assert(!isotherm::concentration_isotherm<m::Henderson>);
+static_assert(!isotherm::concentration_isotherm<m::Halsey>);
+static_assert(isotherm::isotherm_in<m::Halsey, isotherm::independent_variable::relative_pressure>);
+
 TEST(ModelDomains, CriticalInteractionParameters) {
     constexpr Real temperature = 298.15;
     const Real rt = isotherm::molar_gas_constant() * temperature;

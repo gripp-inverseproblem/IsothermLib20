@@ -72,4 +72,20 @@ concept differentiable_thermal_isotherm = thermal_isotherm<T> &&
 
 template<class T>
 concept isotherm_model = scalar_isotherm<T> || thermal_isotherm<T>;
+
+/**
+ * @brief Model whose independent variable is the quantity V.
+ *
+ * The signature concepts above do not distinguish a concentration from a
+ * relative pressure, a water activity or a temperature. A solver that adds
+ * dq/dC to a storage term should constrain its template with this concept
+ * (or concentration_isotherm) so that, for example, a model whose variable
+ * is temperature is rejected at compile time. Units are not checked.
+ */
+template<class T, independent_variable V>
+concept isotherm_in = isotherm_model<T> && model_traits<T>::variable == V;
+
+/** @brief Model whose independent variable is a liquid-phase concentration. */
+template<class T>
+concept concentration_isotherm = isotherm_in<T, independent_variable::concentration>;
 } // namespace isotherm

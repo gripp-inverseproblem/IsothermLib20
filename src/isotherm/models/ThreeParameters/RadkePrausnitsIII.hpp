@@ -45,13 +45,18 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         const Real q = a_, k = b_, n = c_;
         if (x == 0.0) return 0.0;
-        return q * k * std::pow(x, n) / (1.0 + k * std::pow(x, n - 1.0));
+        // Equivalent to A K C^n/(1 + K C^(n-1)) without the negative power of C,
+        // which overflows at small C when n < 1.
+        return q * k * x / (k + std::pow(x, 1.0 - n));
     }
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
         const Real q = a_, k = b_, n = c_;
-        if (x == 0.0) return n < 1.0 ? q : q * k / (1.0 + k); // q ~ A C (n < 1)
-        return q * k * std::pow(x, n - 1.0) * (n + k * std::pow(x, n - 1.0)) / std::pow(1.0 + k * std::pow(x, n - 1.0), 2.0);
+        // dq/dC = A K (K + n C^(1-n))/(K + C^(1-n))^2, which at C = 0 gives A
+        // for n < 1 and A K/(1 + K) for n = 1.
+        const Real s = std::pow(x, 1.0 - n);
+        const Real d = k + s;
+        return q * k * (k + n * s) / (d * d);
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */
