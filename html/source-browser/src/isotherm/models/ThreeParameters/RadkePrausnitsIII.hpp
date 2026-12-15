@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : RadkePrausnitsIII.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Legacy Radke–Prausnitz III form with a concentration power in the denominator.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -47,7 +47,12 @@ public:
         if (x == 0.0) return 0.0;
         // Equivalent to A K C^n/(1 + K C^(n-1)) without the negative power of C,
         // which overflows at small C when n < 1.
-        return q * k * x / (k + std::pow(x, 1.0 - n));
+        const Real s = std::pow(x, 1.0 - n);
+        const Real direct = q * k * x / (k + s);
+        if (std::isfinite(s) && numerics::all_normal(direct)) return direct;
+        // A x/(1 + e^v), v = (1 - n) ln C - ln K.
+        const Real v = (1.0 - n) * std::log(x) - std::log(k);
+        return std::exp(std::log(q) + std::log(x) - numerics::softplus(v));
     }
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
@@ -56,7 +61,14 @@ public:
         // for n < 1 and A K/(1 + K) for n = 1.
         const Real s = std::pow(x, 1.0 - n);
         const Real d = k + s;
-        return q * k * (k + n * s) / (d * d);
+        const Real direct = q * k * (k + n * s) / (d * d);
+        if (std::isfinite(s) && numerics::all_normal(d * d, direct)) return direct;
+        // A (n u + 1)/(1 + u)^2 with u = e^v = C^(1-n)/K, written as positive terms.
+        const Real v = (1.0 - n) * std::log(x) - std::log(k);
+        const Real log_tail = (n == 0.0)
+            ? -numerics::softplus(v)
+            : std::log(n * numerics::logistic(v) + numerics::logistic(-v));
+        return std::exp(std::log(q) - numerics::softplus(v) + log_tail);
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_marczewski_jaroniec.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Independent mathematical and domain tests for MarczewskiJaroniec.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

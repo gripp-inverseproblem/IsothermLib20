@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_valenzuela_myers.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Independent reference, derivative and domain tests for ValenzuelaMyers.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

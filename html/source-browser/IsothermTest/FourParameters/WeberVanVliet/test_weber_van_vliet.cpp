@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_weber_van_vliet.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Independent mathematical and domain tests for WeberVanVliet.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

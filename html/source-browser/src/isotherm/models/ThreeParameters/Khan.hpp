@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Khan.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Power-denominator Khan form; large concentrations may exhibit a turnover for n > 1.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -44,13 +44,26 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         const Real q = a_, k = b_, n = c_;
         if (x == 0.0) return 0.0;
-        return q * (k * x) / std::pow(1.0 + k * x, n);
+        const Real kx = k * x;
+        const Real den = std::pow(1.0 + kx, n);
+        const Real direct = q * kx / den;
+        if (numerics::all_normal(kx, den, direct)) return direct;
+        const Real z = std::log(k) + std::log(x);
+        return std::exp(std::log(q) + z - n * numerics::softplus(z));
     }
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
         if (x == 0.0) return a_ * b_;
         const Real q = a_, k = b_, n = c_;
-        return q * k * (1.0 + (1.0 - n) * k * x) / std::pow(1.0 + k * x, n + 1.0);
+        const Real kx = k * x;
+        const Real den = std::pow(1.0 + kx, n + 1.0);
+        const Real direct = q * k * (1.0 + (1.0 - n) * kx) / den;
+        if (std::isfinite(kx) && numerics::all_normal(den, direct)) return direct;
+        // q K (1 - n u/(1 + u))/(1 + u)^n, u = K x; the factor changes sign for n > 1.
+        const Real z = std::log(k) + std::log(x);
+        const Real factor = numerics::affine_logistic(1.0, n, z);
+        return numerics::signed_exp(factor, std::log(q) + std::log(k) + std::log(std::fabs(factor)) -
+                                          n * numerics::softplus(z));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : DubininAstakhov.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : DubininAstakhov mathematical adsorption/sorption isotherm.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -22,6 +21,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -40,7 +40,11 @@ public:
         if (x > 1.0) throw isotherm_error(error_code::outside_domain, "Relative pressure exceeds one");
         if (x == 0.0) return 0.0;
         const Real t = -std::log(x);
-        return qmax_ * std::exp(-d_ * std::pow(t, n_));
+        const Real exponent = d_ * std::pow(t, n_);
+        const Real factor = std::exp(-exponent);
+        const Real direct = qmax_ * factor;
+        if (numerics::all_normal(factor, direct) || factor == 1.0) return direct;
+        return std::exp(std::log(qmax_) - exponent);
     }
 
     [[nodiscard]] Real derivative(Real x) const {
@@ -48,7 +52,15 @@ public:
         if (x == 0.0) return 0.0; // q vanishes faster than any power of x
         if (x > 1.0) throw isotherm_error(error_code::outside_domain, "Relative pressure exceeds one");
         const Real t = -std::log(x);
-        return evaluate(x) * d_ * n_ * std::pow(t, n_ - 1.0) / x;
+        const Real q = evaluate(x);
+        const Real tm = std::pow(t, n_ - 1.0);
+        const Real direct = q * d_ * n_ * tm / x;
+        if (std::isfinite(tm) && numerics::all_normal(q, direct)) return direct;
+        if (t == 0.0) return direct; // x = 1: the slope is zero for n > 1
+        // q can underflow, and 1/x overflow, while the slope is representable.
+        const Real log_t = std::log(t);
+        return std::exp(std::log(qmax_) - d_ * std::pow(t, n_) + std::log(d_) + std::log(n_) +
+                        (n_ - 1.0) * log_t + t);
     }
     /** @brief Parameters in the order of model_traits::parameter_names. */
     [[nodiscard]] std::array<Real, 3> parameters() const noexcept {

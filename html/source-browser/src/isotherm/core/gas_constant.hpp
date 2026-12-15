@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : gas_constant.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Molar gas constant expressed in selected consistent energy units.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

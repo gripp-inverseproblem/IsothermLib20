@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : BrouersSotolongo.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Weibull-type saturating expression as implemented in the legacy code.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/origin.hpp"
 #include "isotherm/core/validation.hpp"
@@ -45,7 +45,15 @@ public:
         require_nonnegative(x, "concentration for the derivative");
         if (x == 0.0) return power_law_slope_at_zero(a_ * b_, c_, "BrouersSotolongo");
         const Real q = a_, k = b_, n = c_;
-        return q * k * n * std::pow(x, n - 1.0) * std::exp(-k * std::pow(x, n));
+        const Real kxn = k * std::pow(x, n);
+        const Real xm = std::pow(x, n - 1.0);
+        const Real damping = std::exp(-kxn);
+        const Real direct = q * k * n * xm * damping;
+        if (std::isfinite(xm) && numerics::all_normal(direct)) return direct;
+        // x^(n-1) can overflow where exp(-K x^n) underflows; combine them in logarithms.
+        const Real log_x = std::log(x);
+        const Real exponent = std::exp(std::log(k) + n * log_x);
+        return std::exp(std::log(q) + std::log(k) + std::log(n) + (n - 1.0) * log_x - exponent);
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

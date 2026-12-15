@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : RedlichPeterson.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Redlich–Peterson equation q = A C/(1 + B C^n).
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -44,13 +44,24 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         const Real q = a_, k = b_, n = c_;
         if (x == 0.0) return 0.0;
-        return q * x / (1.0 + k * std::pow(x, n));
+        const Real xn = std::pow(x, n);
+        const Real direct = q * x / (1.0 + k * xn);
+        if (numerics::all_normal(xn, direct) && std::isfinite(k * xn)) return direct;
+        const Real w = std::log(k) + n * std::log(x);
+        return std::exp(std::log(q) + std::log(x) - numerics::softplus(w));
     }
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
         if (x == 0.0) return a_;
         const Real q = a_, k = b_, n = c_;
-        return q * (1.0 + (1.0 - n) * k * std::pow(x, n)) / std::pow(1.0 + k * std::pow(x, n), 2.0);
+        const Real kxn = k * std::pow(x, n);
+        const Real den = std::pow(1.0 + kxn, 2.0);
+        const Real direct = q * (1.0 + (1.0 - n) * kxn) / den;
+        if (std::isfinite(kxn) && numerics::all_normal(den, direct)) return direct;
+        // A (1 - n u/(1 + u))/(1 + u), u = B x^n.
+        const Real w = std::log(k) + n * std::log(x);
+        const Real factor = numerics::affine_logistic(1.0, n, w);
+        return numerics::signed_exp(factor, std::log(q) + std::log(std::fabs(factor)) - numerics::softplus(w));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

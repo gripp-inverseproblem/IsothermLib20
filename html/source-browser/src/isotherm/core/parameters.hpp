@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : parameters.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Generic read and replace access to model parameters.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -56,7 +55,8 @@ concept parameterised_model = detail::described_model<Model> &&
 
 /** @brief All parameters, in the order of model_traits::parameter_names. */
 template<parameterised_model Model>
-[[nodiscard]] parameter_array<Model> parameters(const Model& model) noexcept {
+[[nodiscard]] parameter_array<Model> parameters(const Model& model)
+    noexcept(noexcept(model.parameters())) {
     return model.parameters();
 }
 

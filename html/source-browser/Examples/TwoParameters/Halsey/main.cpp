@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : main.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : C++20 uptake, independent-variable derivative and numerical parameter sensitivities for Halsey.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

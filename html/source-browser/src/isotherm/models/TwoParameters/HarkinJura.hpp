@@ -1,13 +1,14 @@
 //==============================================================================
 // Name        : HarkinJura.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Two-parameter HarkinJura formulation with strict domain validation.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
 // Licence     : MIT License (see LICENSE.txt)
 // SPDX-License-Identifier: MIT
 //==============================================================================
+
+#pragma once
 
 //==============================================================================
 // C++ standard library headers

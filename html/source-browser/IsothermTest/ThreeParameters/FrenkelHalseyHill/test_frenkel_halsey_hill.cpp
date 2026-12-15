@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_frenkel_halsey_hill.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Concentration FHH: references, derivative, domain and traits.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

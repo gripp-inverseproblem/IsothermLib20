@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : Hill.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Hill cooperative binding curve in the historical parameterisation.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/origin.hpp"
 #include "isotherm/core/validation.hpp"
@@ -39,13 +39,24 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         const Real q = a_, k = b_, n = c_;
         if (x == 0.0) return 0.0;
-        return q * std::pow(x, n) / (k + std::pow(x, n));
+        const Real xn = std::pow(x, n);
+        const Real direct = q * xn / (k + xn);
+        if (numerics::all_normal(xn, direct)) return direct;
+        const Real z = n * std::log(x) - std::log(k);
+        return std::exp(std::log(q) - numerics::softplus(-z));
     }
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
         if (x == 0.0) return power_law_slope_at_zero(a_ / b_, c_, "Hill");
         const Real q = a_, k = b_, n = c_;
-        return q * n * k * std::pow(x, n - 1.0) / std::pow(k + std::pow(x, n), 2.0);
+        const Real xn = std::pow(x, n);
+        const Real xm = std::pow(x, n - 1.0);
+        const Real den = std::pow(k + xn, 2.0);
+        const Real direct = q * n * k * xm / den;
+        if (std::isfinite(xn) && numerics::all_normal(xm, den, direct)) return direct;
+        const Real log_x = std::log(x), log_k = std::log(k);
+        return std::exp(std::log(q) + std::log(n) + log_k + (n - 1.0) * log_x -
+                        2.0 * numerics::log_add_exp(log_k, n * log_x));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : WeberVanVliet.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Implicit Weber–Van Vliet concentration-response law.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

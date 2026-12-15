@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : coverage_solver.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.0.0
 // Description : Bracketed log-activity solver for implicit occupancy equations.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

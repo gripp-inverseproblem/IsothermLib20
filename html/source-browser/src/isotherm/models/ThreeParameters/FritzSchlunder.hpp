@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : FritzSchlunder.hpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Three-parameter legacy Fritz–Schlunder formula, algebraically linked to Redlich–Peterson.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
@@ -21,6 +20,7 @@
 // Isotherm++ headers
 //==============================================================================
 #include "isotherm/core/traits.hpp"
+#include "isotherm/core/numerics.hpp"
 #include "isotherm/core/type.hpp"
 #include "isotherm/core/validation.hpp"
 
@@ -44,13 +44,23 @@ public:
         require_nonnegative(x, "equilibrium concentration");
         const Real q = a_, k = b_, n = c_;
         if (x == 0.0) return 0.0;
-        return q * k * x / (1.0 + q * std::pow(x, n));
+        const Real xn = std::pow(x, n);
+        const Real direct = q * k * x / (1.0 + q * xn);
+        if (numerics::all_normal(xn, direct) && std::isfinite(q * xn)) return direct;
+        const Real w = std::log(q) + n * std::log(x);
+        return std::exp(std::log(q) + std::log(k) + std::log(x) - numerics::softplus(w));
     }
     [[nodiscard]] Real derivative(Real x) const {
         require_nonnegative(x, "concentration for the derivative");
         if (x == 0.0) return a_ * b_;
         const Real q = a_, k = b_, n = c_;
-        return (q * k / (1.0 + q * std::pow(x, n))) * (1.0 - n * (q * std::pow(x, n)) / (1.0 + q * std::pow(x, n)));
+        const Real qxn = q * std::pow(x, n);
+        const Real direct = (q * k / (1.0 + qxn)) * (1.0 - n * qxn / (1.0 + qxn));
+        if (std::isfinite(qxn) && numerics::all_normal(direct)) return direct;
+        const Real w = std::log(q) + n * std::log(x);
+        const Real factor = numerics::affine_logistic(1.0, n, w);
+        return numerics::signed_exp(factor, std::log(q) + std::log(k) + std::log(std::fabs(factor)) -
+                                          numerics::softplus(w));
     }
 
     /** @brief Parameters in the order of model_traits::parameter_names. */

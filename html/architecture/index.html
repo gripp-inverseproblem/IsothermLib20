@@ -30,7 +30,7 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
-    <link rel="stylesheet" type="text/css" href="../_static/isotherm.css?v=bd7ef4a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/isotherm.css?v=7d9cfa6b" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -398,6 +398,29 @@ compute the adsorbed amount numerically, in most cases by bisection on an
 interval that contains the root, to the resolution of double precision; the
 derivative then follows from implicit differentiation at that value.</p>
 </section>
+<section id="numerical-policy">
+<h2>Numerical policy</h2>
+<p>A formula that is correct in exact arithmetic can fail in double precision
+when an intermediate leaves the representable range while the result does not:
+<span class="math notranslate nohighlight">\(x^n\)</span> can overflow in the denominator of a saturating isotherm, or a
+product such as <span class="math notranslate nohighlight">\(KC\)</span> can underflow before it is multiplied by a large
+capacity. Each model therefore evaluates its formula as written, which is the
+most accurate route for ordinary arguments, and accepts the result when it and
+the intermediates that can leave the range are normal numbers. Otherwise it
+falls back to an equivalent expression in logarithms, built from the helpers
+in <code class="docutils literal notranslate"><span class="pre">isotherm/core/numerics.hpp</span></code>: a softplus <span class="math notranslate nohighlight">\(\ln(1+e^z)\)</span>, a logistic
+function evaluated on the side where the exponential cannot overflow, and
+<span class="math notranslate nohighlight">\(\ln(e^a+e^b)\)</span>. The fallback loses about <span class="math notranslate nohighlight">\(|\ln y|\)</span> units in the last
+place of a result <span class="math notranslate nohighlight">\(y\)</span>, so it is used only where the direct formula has
+already failed. A result is zero only where the exact value is below the
+smallest subnormal number. The test programme <code class="docutils literal notranslate"><span class="pre">ScaleRobustness</span></code> holds
+arguments of this kind with 400-digit references from
+<code class="docutils literal notranslate"><span class="pre">tools/verification/scale_cases.py</span></code>.</p>
+<p>The validation relies on <code class="docutils literal notranslate"><span class="pre">std::isfinite</span></code> and <code class="docutils literal notranslate"><span class="pre">std::isnan</span></code>. The library
+must not be compiled with <code class="docutils literal notranslate"><span class="pre">-ffast-math</span></code> or <code class="docutils literal notranslate"><span class="pre">-ffinite-math-only</span></code>, which let
+the compiler remove those checks; <code class="docutils literal notranslate"><span class="pre">isotherm/core/type.hpp</span></code> stops the
+compilation with an error when either option is detected.</p>
+</section>
 <section id="data-and-units">
 <h2>Data and units</h2>
 <p>The scalar independent variable must be interpreted using the model’s
@@ -409,7 +432,15 @@ temperature in kelvin as an additional argument.</p>
 <section id="error-handling">
 <h2>Error handling</h2>
 <p>Errors are raised as <code class="docutils literal notranslate"><span class="pre">isotherm_error</span></code> exceptions with explicit codes.
-No library operation calls <code class="docutils literal notranslate"><span class="pre">exit</span></code> or terminates the host application.
+No library operation calls <code class="docutils literal notranslate"><span class="pre">exit</span></code> or terminates the host application. The
+free function <code class="docutils literal notranslate"><span class="pre">parameters</span></code> is <code class="docutils literal notranslate"><span class="pre">noexcept</span></code> only when the model’s own
+<code class="docutils literal notranslate"><span class="pre">parameters</span></code> member is, so a user-defined model that throws there does not
+terminate the program.</p>
+<p>The free functions <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> and <code class="docutils literal notranslate"><span class="pre">derivative</span></code> reject a non-finite result;
+the member functions of the models do not, and may return NaN or infinity
+where the exact result lies outside the double range. <code class="docutils literal notranslate"><span class="pre">evaluate_into</span></code>
+requires its input and output spans not to overlap partially; identical spans
+are allowed.
 Bulk evaluations write incrementally and do not provide rollback if a
 later point fails.</p>
 </section>
@@ -470,6 +501,7 @@ the user, through the parameter functions described above.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#core-principles">Core principles</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#derivatives-and-implicit-models">Derivatives and implicit models</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-policy">Numerical policy</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-and-units">Data and units</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#error-handling">Error handling</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-scope">Current scope</a></li>

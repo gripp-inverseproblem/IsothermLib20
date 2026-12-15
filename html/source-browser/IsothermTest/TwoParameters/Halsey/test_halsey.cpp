@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_halsey.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Independent numerical and domain tests of Halsey.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos

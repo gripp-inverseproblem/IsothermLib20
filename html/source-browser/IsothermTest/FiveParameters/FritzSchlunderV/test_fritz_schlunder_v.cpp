@@ -1,7 +1,6 @@
 //==============================================================================
 // Name        : test_fritz_schlunder_v.cpp
 // Authors     : Joao Flavio Vasconcellos
-// Version     : 2.1.0
 // Description : Mathematical and domain verification for FritzSchlunderV.
 //
 // Copyright   : Copyright (C) 2026 Joao Flavio Vasconcellos
